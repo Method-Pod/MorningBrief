@@ -70,11 +70,14 @@ export function ConectarIphone({
   open,
   onClose,
   aoMudar,
+  resumo = [],
 }: {
   open: boolean;
   onClose: () => void;
   /** Os calendários de fora mudaram: o calendário recarrega os eventos deles. */
   aoMudar: () => void;
+  /** Quantos eventos cada calendário de fora mandou (da última leitura do Calendário). */
+  resumo?: { id: string; total: number }[];
 }) {
   const supabase = React.useMemo(() => createClient(), []);
   const confirm = useConfirm();
@@ -291,7 +294,16 @@ export function ConectarIphone({
                   <span className="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-brand-400" />
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[13px]">{c.nome}</b>
-                    <span className="block truncate text-[11.5px] text-fg-mute">{hostDe(c.url)}</span>
+                    <span className="block truncate text-[11.5px] text-fg-mute">
+                      {hostDe(c.url)}
+                      {(() => {
+                        const r = resumo.find((x) => x.id === c.id);
+                        if (!r) return null;
+                        return r.total === 0
+                          ? " · o iCloud mandou vazio"
+                          : ` · ${r.total} evento${r.total > 1 ? "s" : ""} no calendário`;
+                      })()}
+                    </span>
                   </span>
                   <button
                     type="button"

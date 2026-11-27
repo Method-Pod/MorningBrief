@@ -138,6 +138,9 @@ export default function CalendarioPage() {
   const [iphone, setIphone] = React.useState(false);
   const [externos, setExternos] = React.useState<EventoExterno[]>([]);
   const [errosExternos, setErrosExternos] = React.useState<{ nome: string; erro: string }[]>([]);
+  const [resumoExternos, setResumoExternos] = React.useState<
+    { id: string; nome: string; total: number; noIntervalo: number }[]
+  >([]);
   const [versaoExternos, setVersaoExternos] = React.useState(0);
   const confirm = useConfirm();
   const notice = useNotice();
@@ -233,10 +236,17 @@ export default function CalendarioPage() {
     const ctrl = new AbortController();
     fetch(`/api/calendarios-externos?de=${deExternos}&ate=${ateExternos}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : { eventos: [], erros: [] }))
-      .then((j: { eventos?: EventoExterno[]; erros?: { nome: string; erro: string }[] }) => {
-        setExternos(j.eventos ?? []);
-        setErrosExternos(j.erros ?? []);
-      })
+      .then(
+        (j: {
+          eventos?: EventoExterno[];
+          erros?: { nome: string; erro: string }[];
+          resumo?: { id: string; nome: string; total: number; noIntervalo: number }[];
+        }) => {
+          setExternos(j.eventos ?? []);
+          setErrosExternos(j.erros ?? []);
+          setResumoExternos(j.resumo ?? []);
+        }
+      )
       .catch(() => {
         /* cancelada pela troca de mês, ou sem rede: a grade fica com o que é daqui */
       });
@@ -649,6 +659,17 @@ export default function CalendarioPage() {
               duplo clique num dia cria evento
             </span>
           </div>
+          {resumoExternos.some((r) => r.total === 0) && (
+            <p className="border-t border-line-soft px-4 py-2.5 text-[11px] text-warn">
+              O iCloud mandou{" "}
+              {resumoExternos
+                .filter((r) => r.total === 0)
+                .map((r) => `"${r.nome}"`)
+                .join(", ")}{" "}
+              sem nenhum evento. Confira se é o calendário onde ficam os seus eventos; se acabou de ligar o
+              Calendário Público, espere alguns minutos.
+            </p>
+          )}
           {errosExternos.length > 0 && (
             <p className="border-t border-line-soft px-4 py-2.5 text-[11px] text-warn">
               Não carregou do iPhone:{" "}
@@ -1043,6 +1064,7 @@ export default function CalendarioPage() {
         open={iphone}
         onClose={() => setIphone(false)}
         aoMudar={() => setVersaoExternos((v) => v + 1)}
+        resumo={resumoExternos}
       />
       {confirm.node}
       {notice.node}

@@ -27,9 +27,11 @@ async function baixar(url: string): Promise<string> {
     signal: AbortSignal.timeout(8000),
     redirect: "follow",
     headers: { Accept: "text/calendar, */*;q=0.5" },
-    /* O iCloud publica com atraso de minutos; buscar a cada abertura da tela
-       só gastaria. Cinco minutos de cache no servidor, por endereço. */
-    next: { revalidate: 300 },
+    /* O iCloud já publica com atraso de minutos; buscar a cada abertura da
+       tela só gastaria. Dois minutos de cache no servidor, por endereço --
+       curto, porque logo depois de ligar o Calendário Público o iCloud pode
+       mandar o arquivo ainda vazio, e esse vazio não pode ficar preso aqui. */
+    next: { revalidate: 120 },
   });
   if (!resp.ok) throw new Error(resp.status === 404 ? "o link não existe mais" : `o servidor respondeu ${resp.status}`);
   /* Depois de redirecionar, o destino também tem de ser um servidor aceito. */
@@ -58,7 +60,7 @@ export async function GET(req: Request) {
     .order("criado_em");
   /* Sem a tabela (SQL não rodado) não há calendário de fora: lista vazia, e a
      tela do calendário segue normal. */
-  if (error) return NextResponse.json({ eventos: [], erros: [] });
+  if (error) return NextResponse.json({ eventos: [], erros: [], resumo: [] });
 
   const [ay, am, ad] = de.split("-").map(Number);
   const [by, bm, bd] = ate.split("-").map(Number);
@@ -67,12 +69,25 @@ export async function GET(req: Request) {
 
   const eventos: EventoExterno[] = [];
   const erros: { id: string; nome: string; erro: string }[] = [];
+  /* Quantos eventos o arquivo inteiro tem, e quantos caíram no intervalo.
+     É o que separa "o iCloud mandou vazio" (calendário errado, ou ainda
+     publicando) de "tem eventos, só não neste mês" -- sem isso, os dois
+     aparecem igual: nada na grade. */
+  const resumo: { id: string; nome: string; total: number; noIntervalo: number }[] = [];
   await Promise.all(
     (calendarios ?? []).map(async (c) => {
       const url = normalizarEndereco(c.url);
       if (!url) return erros.push({ id: c.id, nome: c.nome, erro: "link não aceito" });
       try {
-        eventos.push(...lerIcs(await baixar(url), { id: c.id, nome: c.nome }, inicio, fim));
+        const texto = await baixar(url);
+        const lidos = lerIcs(texto, { id: c.id, nome: c.nome }, inicio, fim);
+        eventos.push(...lidos);
+        resumo.push({
+          id: c.id,
+          nome: c.nome,
+          total: texto.match(/^BEGIN:VEVENT/gm)?.length ?? 0,
+          noIntervalo: lidos.length,
+        });
       } catch (e) {
         const msg = e instanceof Error && e.name !== "TimeoutError" ? e.message : "demorou demais para responder";
         erros.push({ id: c.id, nome: c.nome, erro: msg });
@@ -81,5 +96,5 @@ export async function GET(req: Request) {
   );
 
   eventos.sort((a, b) => a.inicio.localeCompare(b.inicio));
-  return NextResponse.json({ eventos, erros }, { headers: { "Cache-Control": "private, no-store" } });
+  return NextResponse.json({ eventos, erros, resumo }, { headers: { "Cache-Control": "private, no-store" } });
 }
