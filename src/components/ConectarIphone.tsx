@@ -237,7 +237,9 @@ export function ConectarIphone({
               <Link2 size={15} className="text-brand-400" />
               <span className="min-w-0 flex-1">
                 <b className="block truncate text-[13px] tnum">Ligado · {link.prefixo}…</b>
-                <span className="block truncate text-[11.5px] text-fg-mute">
+                {/* Quebra em vez de cortar: no celular o "leu em" é justamente o
+                    pedaço que sumia, e é ele que diz se a assinatura funcionou. */}
+                <span className="block text-[11.5px] leading-snug text-fg-mute">
                   desde {dateTimeBR(link.criado_em)} ·{" "}
                   {link.lido_em ? `o iPhone leu em ${dateTimeBR(link.lido_em)}` : "o iPhone ainda não leu"}
                 </span>
@@ -306,11 +308,22 @@ export function ConectarIphone({
 
           {!semTabela && (
             <form onSubmit={adicionar} className="flex flex-col gap-3.5 rounded-[18px] bg-ink-800 p-4">
+              {/* "Assinados" foi onde ele procurou: lá fica o próprio Morning
+                  Brief assinado, e calendário assinado não tem a opção. Dizer
+                  o grupo certo antes do passo evita a volta. */}
               <ol className="list-decimal space-y-1 pl-4 text-[12.5px] leading-relaxed text-fg-dim">
                 <li>No iPhone, abra o app Calendário e toque em Calendários, embaixo.</li>
-                <li>Toque no ⓘ ao lado do calendário e ligue Calendário Público.</li>
+                <li>
+                  No grupo <b className="text-fg">iCloud</b>, toque no ⓘ ao lado do calendário e ligue Calendário
+                  Público.
+                </li>
                 <li>Toque em Compartilhar Link…, depois em Copiar, e cole aqui.</li>
               </ol>
+              <p className="rounded-[12px] bg-fg/[0.05] px-3 py-2.5 text-[11.5px] leading-relaxed text-fg-mute">
+                Os de <b className="text-fg-dim">Assinados</b> (como o próprio Morning Brief) e os de{" "}
+                <b className="text-fg-dim">No Meu iPhone</b> não têm essa opção. Não aparece o grupo iCloud? Em Ajustes ›
+                seu nome › iCloud, ligue Calendários (às vezes fica em Mostrar Tudo) e crie os eventos do iPhone nele.
+              </p>
               <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
                 <Field label="Nome">
                   <Input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={60} />
@@ -334,8 +347,7 @@ export function ConectarIphone({
                 </Button>
               </div>
               <p className="text-[11.5px] leading-relaxed text-fg-mute">
-                Só calendários do iCloud têm essa opção. O link do Google Agenda (endereço secreto no formato
-                iCal) também funciona.
+                O link do Google Agenda (endereço secreto no formato iCal) também funciona.
               </p>
             </form>
           )}
