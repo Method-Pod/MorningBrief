@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/components/icones";
 import { brl, valorDigitado } from "@/lib/format";
 import {
   corDoRotulo,

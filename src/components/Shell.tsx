@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { BuscaGlobal } from "./BuscaGlobal";
 import { Marca } from "./Marca";
 import * as React from "react";
-import { ListPlus, Moon, Receipt, Search, Sun } from "lucide-react";
+import { ListPlus, Moon, Receipt, Search, Sun } from "@/components/icones";
 import { ROTAS_CRESCIMENTO } from "./AbasCrescimento";
 import { Iniciais, useAvatar } from "./Avatar";
 import { naRota } from "@/lib/rota";

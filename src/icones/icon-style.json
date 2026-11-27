@@ -1,0 +1,120 @@
+{
+  "name": "morning-brief-vidro",
+  "grid": 24,
+  "live": 22,
+  "paint": "stroke",
+  "prefix": "ic",
+  "stroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 4,
+    "inner": 2
+  },
+  "tones": {
+    "line": {
+      "fallbackOpacity": 1
+    },
+    "veil": {
+      "fallbackOpacity": 0.24
+    }
+  },
+  "palette": {
+    "light": {
+      "default": {
+        "line": "#666E74",
+        "veil": "#666E743D"
+      },
+      "hover": {
+        "line": "#14181A",
+        "veil": "#14181A3D"
+      },
+      "active": {
+        "line": {
+          "hex": "#7E28E7",
+          "token": "--a"
+        },
+        "veil": "#7E28E73D"
+      },
+      "disabled": {
+        "line": "#C8CFD2",
+        "veil": "#C8CFD23D"
+      }
+    },
+    "dark": {
+      "default": {
+        "line": "#95928C",
+        "veil": "#95928C3D"
+      },
+      "hover": {
+        "line": "#F0EFEC",
+        "veil": "#F0EFEC3D"
+      },
+      "active": {
+        "line": {
+          "hex": "#CB91FF",
+          "token": "--a-text-esc"
+        },
+        "veil": "#CB91FF3D"
+      },
+      "disabled": {
+        "line": "#4A4658",
+        "veil": "#4A46583D"
+      }
+    }
+  },
+  "sizes": [
+    12,
+    14,
+    16,
+    20,
+    24
+  ],
+  "darkMode": "class",
+  "darkSelector": [
+    "[data-tema=\"escuro\"]"
+  ],
+  "context": {
+    "font": "Urbanist, ui-sans-serif, system-ui, sans-serif",
+    "radius": 14,
+    "brand": "#7E28E7",
+    "onBrand": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "sidebar": "#E2DEEB",
+    "text": "#14181A",
+    "border": "#DCD8E4",
+    "surfaceDark": "#1B1725",
+    "sidebarDark": "#0E0C13",
+    "textDark": "#F0EFEC",
+    "borderDark": "#2E2A3A"
+  },
+  "rationale": [
+    {
+      "decision": "linha 1.75, pontas e juncoes redondas",
+      "because": "pedido dele na amostra: mais fino que o Lucide 2; a fonte e a Urbanist, geometrica",
+      "source": "src/app/layout.tsx (next/font); scan: lucide-react"
+    },
+    {
+      "decision": "area viva 22 (de 1 a 23)",
+      "because": "mesmo tamanho ocupado pelos icones atuais: os ~400 size= do app foram acertados para eles",
+      "source": ".icon-work/reference"
+    },
+    {
+      "decision": "cantos 4 por fora, 2 por dentro",
+      "because": "a UI e muito arredondada (rounded-full x167); pedido dele: mais arredondado",
+      "source": "scan: rounded classes"
+    },
+    {
+      "decision": "cor = currentColor",
+      "because": "o icone herda a cor de quem o usa (texto apagado, roxo, branco no botao, vermelho no excluir)",
+      "source": "className text-* nos 48 arquivos"
+    },
+    {
+      "decision": "veu translucido (24%) no corpo",
+      "because": "o app e de vidro: cartoes translucidos sobre lavanda; o icone repete o material",
+      "source": "src/app/globals.css:41 (--a-sink, sup-cartao 0.94)"
+    }
+  ]
+}

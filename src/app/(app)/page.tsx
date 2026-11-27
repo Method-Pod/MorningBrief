@@ -15,7 +15,7 @@ import {
   Trash2,
   Wallet,
   Zap,
-} from "lucide-react";
+} from "@/components/icones";
 import { Clima } from "@/components/Clima";
 import { CartaoRevisao, EnergiaDoDia } from "@/components/RevisaoDaSemana";
 import { Contador } from "@/components/Contador";

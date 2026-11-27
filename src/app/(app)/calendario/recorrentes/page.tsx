@@ -9,7 +9,7 @@ import {
   Pencil,
   Repeat2,
   Trash2,
-} from "lucide-react";
+} from "@/components/icones";
 
 import { createClient } from "@/lib/supabase/client";
 import { useEstadoCacheado, temCache } from "@/lib/cachePagina";

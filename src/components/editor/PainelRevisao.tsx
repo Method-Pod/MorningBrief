@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, SpellCheck2, X } from "lucide-react";
+import { Check, SpellCheck2, X } from "@/components/icones";
 import { cx } from "../ui";
 import type { Achado } from "./revisao";
 import { useBordasRolagem } from "../bordasRolagem";

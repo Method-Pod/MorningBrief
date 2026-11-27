@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ListChecks, Plus, Trash2 } from "lucide-react";
+import { Check, ListChecks, Plus, Trash2 } from "@/components/icones";
 import { type TaskItem } from "@/lib/types";
 import { Button, Input, cx } from "./ui";
 import { useBordasRolagem } from "./bordasRolagem";

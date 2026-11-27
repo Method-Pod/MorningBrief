@@ -26,7 +26,7 @@ import {
   Minus,
   Quote,
   Type,
-} from "lucide-react";
+} from "@/components/icones";
 import { Destaque, type TomDestaque } from "./Destaque";
 import { MenuBarra, type EstadoMenu, type ItemMenu } from "./MenuBarra";
 import { Barra, useBarraAberta } from "./Barra";

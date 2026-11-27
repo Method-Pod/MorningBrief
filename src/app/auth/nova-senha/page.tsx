@@ -9,7 +9,7 @@ import {
   Eye,
   EyeOff,
   Loader2,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 
 /*

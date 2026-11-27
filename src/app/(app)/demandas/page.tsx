@@ -20,7 +20,7 @@ import {
   Archive,
   ArchiveRestore,
   LayoutTemplate,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import {
   EscolherModelo,

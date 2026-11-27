@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/icones";
 import type { Bill } from "@/lib/types";
 import { brl, dataCurta, daysUntil, todayISO } from "@/lib/format";
 import { cx } from "./ui";

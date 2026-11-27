@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Link2, Plus, Trash2 } from "lucide-react";
+import { Link2, Plus, Trash2 } from "@/components/icones";
 import { normalizarLink, rotuloDeLink } from "@/lib/format";
 import { Button, Input, cx } from "./ui";
 

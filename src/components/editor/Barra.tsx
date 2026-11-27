@@ -24,7 +24,7 @@ import {
   SpellCheck2,
   Strikethrough,
   Type,
-} from "lucide-react";
+} from "@/components/icones";
 import { cx } from "../ui";
 
 /**

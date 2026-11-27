@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw } from "@/components/icones";
 import { brl, dataCurta, valorDigitado } from "@/lib/format";
 import { mesesAdiante } from "./ContasExtras";
 import { Input, cx } from "./ui";

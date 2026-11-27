@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BookOpen, CalendarRange, CheckCircle2, ChevronLeft, ChevronRight, Hourglass, Sparkles, Zap } from "lucide-react";
+import { BookOpen, CalendarRange, CheckCircle2, ChevronLeft, ChevronRight, Hourglass, Sparkles, Zap } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { brl, dataCurta, todayISO } from "@/lib/format";
 import { diaDeManutencao } from "@/lib/viradaDoDia";

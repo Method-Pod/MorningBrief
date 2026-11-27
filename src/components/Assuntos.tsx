@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Plus, Tag, Trash2 } from "lucide-react";
+import { Plus, Tag, Trash2 } from "@/components/icones";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import type { Subject } from "@/lib/types";

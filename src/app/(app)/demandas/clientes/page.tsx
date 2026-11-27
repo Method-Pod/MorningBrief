@@ -10,7 +10,7 @@ import {
   Plus,
   Trash2,
   Users,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import { NADA_GRAVADO } from "@/lib/erros";

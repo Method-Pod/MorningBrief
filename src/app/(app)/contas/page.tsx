@@ -20,7 +20,7 @@ import {
   Tag,
   Trash2,
   Wallet,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { temCache, useEstadoCacheado } from "@/lib/cachePagina";
 import {

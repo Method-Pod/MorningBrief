@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { FolderOpen, Plus, Trash2 } from "lucide-react";
+import { FolderOpen, Plus, Trash2 } from "@/components/icones";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import type { Colecao } from "@/lib/types";

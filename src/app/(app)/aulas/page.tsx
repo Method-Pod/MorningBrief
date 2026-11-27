@@ -24,7 +24,7 @@ import {
   Trash2,
   Tv,
   Youtube,
-} from "lucide-react";
+} from "@/components/icones";
 import { montarListaDeAulas, type ItemDaLista } from "@/lib/pastasDeAulas";
 import { createClient } from "@/lib/supabase/client";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";

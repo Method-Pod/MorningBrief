@@ -10,7 +10,7 @@ import {
   Repeat2,
   Trash2,
   Archive,
-} from "lucide-react";
+} from "@/components/icones";
 
 import { Badge, cx } from "@/components/ui";
 import { MenuSuspenso } from "@/components/MenuSuspenso";

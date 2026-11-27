@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, MoreVertical } from "lucide-react";
+import { ChevronDown, MoreVertical } from "@/components/icones";
 import { cx } from "./ui";
 
 /**

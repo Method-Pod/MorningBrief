@@ -15,7 +15,7 @@ import {
   Repeat2,
   Trash2,
   Wallet,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { temCache, useEstadoCacheado } from "@/lib/cachePagina";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";

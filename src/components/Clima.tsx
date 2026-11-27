@@ -12,7 +12,7 @@ import {
   MapPin,
   Sun,
   SunDim,
-} from "lucide-react";
+} from "@/components/icones";
 import { Input, cx } from "./ui";
 
 /**

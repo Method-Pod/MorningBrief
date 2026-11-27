@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Check, Loader2, Pin, PinOff, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Pin, PinOff, Trash2 } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { NADA_GRAVADO, recadoDeErro } from "@/lib/erros";
 import type { Note } from "@/lib/types";

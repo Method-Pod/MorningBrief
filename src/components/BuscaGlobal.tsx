@@ -14,7 +14,7 @@ import {
   Users,
   Wallet,
   FileText,
-} from "lucide-react";
+} from "@/components/icones";
 
 import { createClient } from "@/lib/supabase/client";
 import { cx } from "./ui";

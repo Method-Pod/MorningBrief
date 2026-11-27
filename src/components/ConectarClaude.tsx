@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ClipboardCopy, KeyRound, ShieldOff } from "lucide-react";
+import { Check, ClipboardCopy, KeyRound, ShieldOff } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { dateTimeBR } from "@/lib/format";
 import { naoExiste } from "@/lib/saudeDoBanco";

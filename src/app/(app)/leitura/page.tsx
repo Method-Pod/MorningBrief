@@ -14,7 +14,7 @@ import {
   Search,
   Target,
   Trash2,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import {

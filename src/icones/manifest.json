@@ -1,0 +1,1125 @@
+{
+  "name": "@morning-brief/icones",
+  "style": "morning-brief-vidro",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "plus",
+      "label": "Adicionar",
+      "group": "acoes",
+      "tags": [
+        "novo",
+        "mais"
+      ],
+      "component": "PlusIcon"
+    },
+    {
+      "name": "minus",
+      "label": "Remover",
+      "group": "acoes",
+      "tags": [
+        "menos",
+        "divisoria"
+      ],
+      "component": "MinusIcon"
+    },
+    {
+      "name": "x",
+      "label": "Fechar",
+      "group": "acoes",
+      "tags": [
+        "fechar",
+        "cancelar"
+      ],
+      "component": "XIcon"
+    },
+    {
+      "name": "check",
+      "label": "Feito",
+      "group": "acoes",
+      "tags": [
+        "ok",
+        "concluido"
+      ],
+      "component": "CheckIcon"
+    },
+    {
+      "name": "trash",
+      "label": "Excluir",
+      "group": "acoes",
+      "tags": [
+        "lixeira",
+        "apagar"
+      ],
+      "component": "TrashIcon"
+    },
+    {
+      "name": "pencil",
+      "label": "Editar",
+      "group": "acoes",
+      "tags": [
+        "editar",
+        "lapis"
+      ],
+      "component": "PencilIcon"
+    },
+    {
+      "name": "search",
+      "label": "Buscar",
+      "group": "acoes",
+      "tags": [
+        "procurar",
+        "lupa"
+      ],
+      "component": "SearchIcon"
+    },
+    {
+      "name": "clipboard-copy",
+      "label": "Copiar",
+      "group": "acoes",
+      "tags": [
+        "copiar",
+        "area de transferencia"
+      ],
+      "component": "ClipboardCopyIcon"
+    },
+    {
+      "name": "download",
+      "label": "Baixar",
+      "group": "acoes",
+      "tags": [
+        "exportar",
+        "salvar"
+      ],
+      "component": "DownloadIcon"
+    },
+    {
+      "name": "external-link",
+      "label": "Abrir fora",
+      "group": "acoes",
+      "tags": [
+        "link",
+        "nova aba"
+      ],
+      "component": "ExternalLinkIcon"
+    },
+    {
+      "name": "send",
+      "label": "Enviar",
+      "group": "acoes",
+      "tags": [
+        "telegram",
+        "mandar"
+      ],
+      "component": "SendIcon"
+    },
+    {
+      "name": "log-out",
+      "label": "Sair",
+      "group": "acoes",
+      "tags": [
+        "sair",
+        "logout"
+      ],
+      "component": "LogOutIcon"
+    },
+    {
+      "name": "power",
+      "label": "Ligar e desligar",
+      "group": "acoes",
+      "tags": [
+        "ativar",
+        "desativar"
+      ],
+      "component": "PowerIcon"
+    },
+    {
+      "name": "rotate-cw",
+      "label": "Girar",
+      "group": "acoes",
+      "tags": [
+        "refazer",
+        "girar"
+      ],
+      "component": "RotateCwIcon"
+    },
+    {
+      "name": "rotate-ccw",
+      "label": "Desfazer",
+      "group": "acoes",
+      "tags": [
+        "voltar",
+        "desfazer"
+      ],
+      "component": "RotateCcwIcon"
+    },
+    {
+      "name": "refresh-cw",
+      "label": "Atualizar",
+      "group": "acoes",
+      "tags": [
+        "recarregar",
+        "sincronizar"
+      ],
+      "component": "RefreshCwIcon"
+    },
+    {
+      "name": "archive",
+      "label": "Arquivar",
+      "group": "acoes",
+      "tags": [
+        "guardar",
+        "caixa"
+      ],
+      "component": "ArchiveIcon"
+    },
+    {
+      "name": "archive-restore",
+      "label": "Desarquivar",
+      "group": "acoes",
+      "tags": [
+        "restaurar",
+        "voltar"
+      ],
+      "component": "ArchiveRestoreIcon"
+    },
+    {
+      "name": "pin",
+      "label": "Fixar",
+      "group": "acoes",
+      "tags": [
+        "fixar",
+        "prender"
+      ],
+      "component": "PinIcon"
+    },
+    {
+      "name": "pin-off",
+      "label": "Desafixar",
+      "group": "acoes",
+      "tags": [
+        "soltar",
+        "desafixar"
+      ],
+      "component": "PinOffIcon"
+    },
+    {
+      "name": "loader",
+      "label": "Carregando",
+      "group": "status",
+      "tags": [
+        "girando",
+        "aguarde"
+      ],
+      "component": "LoaderIcon"
+    },
+    {
+      "name": "grip-vertical",
+      "label": "Arrastar",
+      "group": "acoes",
+      "tags": [
+        "mover",
+        "ordenar"
+      ],
+      "component": "GripVerticalIcon"
+    },
+    {
+      "name": "more-vertical",
+      "label": "Mais opcoes",
+      "group": "acoes",
+      "tags": [
+        "menu",
+        "opcoes"
+      ],
+      "component": "MoreVerticalIcon"
+    },
+    {
+      "name": "sliders",
+      "label": "Ajustes",
+      "group": "acoes",
+      "tags": [
+        "filtro",
+        "ajustar"
+      ],
+      "component": "SlidersIcon"
+    },
+    {
+      "name": "link",
+      "label": "Link",
+      "group": "acoes",
+      "tags": [
+        "url",
+        "endereco"
+      ],
+      "component": "LinkIcon"
+    },
+    {
+      "name": "chevron-right",
+      "label": "Avancar",
+      "group": "navegacao",
+      "tags": [
+        "proximo",
+        "seta"
+      ],
+      "component": "ChevronRightIcon"
+    },
+    {
+      "name": "chevron-left",
+      "label": "Voltar",
+      "group": "navegacao",
+      "tags": [
+        "anterior",
+        "seta"
+      ],
+      "component": "ChevronLeftIcon"
+    },
+    {
+      "name": "chevron-down",
+      "label": "Abrir",
+      "group": "navegacao",
+      "tags": [
+        "expandir",
+        "seta"
+      ],
+      "component": "ChevronDownIcon"
+    },
+    {
+      "name": "chevrons-left",
+      "label": "Recolher",
+      "group": "navegacao",
+      "tags": [
+        "fechar",
+        "lateral"
+      ],
+      "component": "ChevronsLeftIcon"
+    },
+    {
+      "name": "arrow-left",
+      "label": "Voltar",
+      "group": "navegacao",
+      "tags": [
+        "seta",
+        "anterior"
+      ],
+      "component": "ArrowLeftIcon"
+    },
+    {
+      "name": "arrow-right",
+      "label": "Seguir",
+      "group": "navegacao",
+      "tags": [
+        "seta",
+        "proximo"
+      ],
+      "component": "ArrowRightIcon"
+    },
+    {
+      "name": "arrow-up-right",
+      "label": "Abrir",
+      "group": "navegacao",
+      "tags": [
+        "seta",
+        "ir"
+      ],
+      "component": "ArrowUpRightIcon"
+    },
+    {
+      "name": "calendar-days",
+      "label": "Calendario",
+      "group": "navegacao",
+      "tags": [
+        "agenda",
+        "data"
+      ],
+      "component": "CalendarDaysIcon"
+    },
+    {
+      "name": "calendar-clock",
+      "label": "Agendado",
+      "group": "navegacao",
+      "tags": [
+        "horario",
+        "agenda"
+      ],
+      "component": "CalendarClockIcon"
+    },
+    {
+      "name": "calendar-range",
+      "label": "Periodo",
+      "group": "navegacao",
+      "tags": [
+        "intervalo",
+        "semana"
+      ],
+      "component": "CalendarRangeIcon"
+    },
+    {
+      "name": "wallet",
+      "label": "Contas",
+      "group": "navegacao",
+      "tags": [
+        "carteira",
+        "dinheiro"
+      ],
+      "component": "WalletIcon"
+    },
+    {
+      "name": "book-open",
+      "label": "Leitura",
+      "group": "navegacao",
+      "tags": [
+        "livro",
+        "ler"
+      ],
+      "component": "BookOpenIcon"
+    },
+    {
+      "name": "library",
+      "label": "Biblioteca",
+      "group": "navegacao",
+      "tags": [
+        "estante",
+        "livros"
+      ],
+      "component": "LibraryIcon"
+    },
+    {
+      "name": "graduation-cap",
+      "label": "Aulas",
+      "group": "navegacao",
+      "tags": [
+        "curso",
+        "estudo"
+      ],
+      "component": "GraduationCapIcon"
+    },
+    {
+      "name": "users",
+      "label": "Clientes",
+      "group": "navegacao",
+      "tags": [
+        "pessoas",
+        "equipe"
+      ],
+      "component": "UsersIcon"
+    },
+    {
+      "name": "user",
+      "label": "Perfil",
+      "group": "navegacao",
+      "tags": [
+        "pessoa",
+        "conta"
+      ],
+      "component": "UserIcon"
+    },
+    {
+      "name": "building",
+      "label": "Empresa",
+      "group": "navegacao",
+      "tags": [
+        "predio",
+        "cliente"
+      ],
+      "component": "BuildingIcon"
+    },
+    {
+      "name": "folder-open",
+      "label": "Pasta",
+      "group": "navegacao",
+      "tags": [
+        "colecao",
+        "pasta"
+      ],
+      "component": "FolderOpenIcon"
+    },
+    {
+      "name": "layout-template",
+      "label": "Modelos",
+      "group": "navegacao",
+      "tags": [
+        "modelo",
+        "layout"
+      ],
+      "component": "LayoutTemplateIcon"
+    },
+    {
+      "name": "layers",
+      "label": "Camadas",
+      "group": "navegacao",
+      "tags": [
+        "grupos",
+        "pilha"
+      ],
+      "component": "LayersIcon"
+    },
+    {
+      "name": "compass",
+      "label": "Explorar",
+      "group": "navegacao",
+      "tags": [
+        "bussola",
+        "direcao"
+      ],
+      "component": "CompassIcon"
+    },
+    {
+      "name": "repeat",
+      "label": "Repete",
+      "group": "status",
+      "tags": [
+        "recorrente",
+        "repetir"
+      ],
+      "component": "RepeatIcon"
+    },
+    {
+      "name": "clock",
+      "label": "Horario",
+      "group": "status",
+      "tags": [
+        "hora",
+        "tempo"
+      ],
+      "component": "ClockIcon"
+    },
+    {
+      "name": "alert-triangle",
+      "label": "Atencao",
+      "group": "status",
+      "tags": [
+        "aviso",
+        "alerta"
+      ],
+      "component": "AlertTriangleIcon"
+    },
+    {
+      "name": "alert-circle",
+      "label": "Erro",
+      "group": "status",
+      "tags": [
+        "erro",
+        "alerta"
+      ],
+      "component": "AlertCircleIcon"
+    },
+    {
+      "name": "info",
+      "label": "Informacao",
+      "group": "status",
+      "tags": [
+        "ajuda",
+        "detalhe"
+      ],
+      "component": "InfoIcon"
+    },
+    {
+      "name": "check-circle",
+      "label": "Concluido",
+      "group": "status",
+      "tags": [
+        "ok",
+        "feito"
+      ],
+      "component": "CheckCircleIcon"
+    },
+    {
+      "name": "hourglass",
+      "label": "Aguardando",
+      "group": "status",
+      "tags": [
+        "espera",
+        "prazo"
+      ],
+      "component": "HourglassIcon"
+    },
+    {
+      "name": "target",
+      "label": "Meta",
+      "group": "status",
+      "tags": [
+        "alvo",
+        "objetivo"
+      ],
+      "component": "TargetIcon"
+    },
+    {
+      "name": "zap",
+      "label": "Energia",
+      "group": "status",
+      "tags": [
+        "raio",
+        "rapido"
+      ],
+      "component": "ZapIcon"
+    },
+    {
+      "name": "flame",
+      "label": "Sequencia",
+      "group": "status",
+      "tags": [
+        "fogo",
+        "streak"
+      ],
+      "component": "FlameIcon"
+    },
+    {
+      "name": "sparkles",
+      "label": "Destaque",
+      "group": "status",
+      "tags": [
+        "brilho",
+        "ia",
+        "claude"
+      ],
+      "component": "SparklesIcon"
+    },
+    {
+      "name": "star",
+      "label": "Favorito",
+      "group": "status",
+      "tags": [
+        "estrela",
+        "nota"
+      ],
+      "component": "StarIcon"
+    },
+    {
+      "name": "party-popper",
+      "label": "Comemorar",
+      "group": "status",
+      "tags": [
+        "festa",
+        "parabens"
+      ],
+      "component": "PartyPopperIcon"
+    },
+    {
+      "name": "shield-check",
+      "label": "Protegido",
+      "group": "status",
+      "tags": [
+        "seguro",
+        "escudo"
+      ],
+      "component": "ShieldCheckIcon"
+    },
+    {
+      "name": "shield-off",
+      "label": "Sem protecao",
+      "group": "status",
+      "tags": [
+        "inseguro",
+        "escudo"
+      ],
+      "component": "ShieldOffIcon"
+    },
+    {
+      "name": "eye",
+      "label": "Mostrar",
+      "group": "status",
+      "tags": [
+        "ver",
+        "visivel"
+      ],
+      "component": "EyeIcon"
+    },
+    {
+      "name": "eye-off",
+      "label": "Esconder",
+      "group": "status",
+      "tags": [
+        "ocultar",
+        "invisivel"
+      ],
+      "component": "EyeOffIcon"
+    },
+    {
+      "name": "bell",
+      "label": "Notificacoes",
+      "group": "status",
+      "tags": [
+        "aviso",
+        "lembrete"
+      ],
+      "component": "BellIcon"
+    },
+    {
+      "name": "lightbulb",
+      "label": "Ideia",
+      "group": "status",
+      "tags": [
+        "lampada",
+        "dica"
+      ],
+      "component": "LightbulbIcon"
+    },
+    {
+      "name": "tag",
+      "label": "Etiqueta",
+      "group": "conteudo",
+      "tags": [
+        "categoria",
+        "rotulo"
+      ],
+      "component": "TagIcon"
+    },
+    {
+      "name": "map-pin",
+      "label": "Local",
+      "group": "conteudo",
+      "tags": [
+        "lugar",
+        "endereco"
+      ],
+      "component": "MapPinIcon"
+    },
+    {
+      "name": "mail",
+      "label": "E-mail",
+      "group": "conteudo",
+      "tags": [
+        "email",
+        "mensagem"
+      ],
+      "component": "MailIcon"
+    },
+    {
+      "name": "file-text",
+      "label": "Documento",
+      "group": "conteudo",
+      "tags": [
+        "arquivo",
+        "texto"
+      ],
+      "component": "FileTextIcon"
+    },
+    {
+      "name": "sticky-note",
+      "label": "Anotacao",
+      "group": "conteudo",
+      "tags": [
+        "nota",
+        "lembrete"
+      ],
+      "component": "StickyNoteIcon"
+    },
+    {
+      "name": "receipt",
+      "label": "Recibo",
+      "group": "conteudo",
+      "tags": [
+        "conta",
+        "fatura"
+      ],
+      "component": "ReceiptIcon"
+    },
+    {
+      "name": "credit-card",
+      "label": "Cartao",
+      "group": "conteudo",
+      "tags": [
+        "cartao",
+        "credito"
+      ],
+      "component": "CreditCardIcon"
+    },
+    {
+      "name": "hand-coins",
+      "label": "Pagamento",
+      "group": "conteudo",
+      "tags": [
+        "pagar",
+        "dinheiro"
+      ],
+      "component": "HandCoinsIcon"
+    },
+    {
+      "name": "key",
+      "label": "Chave",
+      "group": "conteudo",
+      "tags": [
+        "senha",
+        "acesso"
+      ],
+      "component": "KeyIcon"
+    },
+    {
+      "name": "database-backup",
+      "label": "Copia de seguranca",
+      "group": "conteudo",
+      "tags": [
+        "backup",
+        "banco"
+      ],
+      "component": "DatabaseBackupIcon"
+    },
+    {
+      "name": "image",
+      "label": "Imagem",
+      "group": "conteudo",
+      "tags": [
+        "foto",
+        "capa"
+      ],
+      "component": "ImageIcon"
+    },
+    {
+      "name": "image-plus",
+      "label": "Adicionar imagem",
+      "group": "conteudo",
+      "tags": [
+        "foto",
+        "enviar"
+      ],
+      "component": "ImagePlusIcon"
+    },
+    {
+      "name": "camera",
+      "label": "Camera",
+      "group": "conteudo",
+      "tags": [
+        "foto",
+        "avatar"
+      ],
+      "component": "CameraIcon"
+    },
+    {
+      "name": "play",
+      "label": "Reproduzir",
+      "group": "conteudo",
+      "tags": [
+        "video",
+        "tocar"
+      ],
+      "component": "PlayIcon"
+    },
+    {
+      "name": "video",
+      "label": "Video",
+      "group": "conteudo",
+      "tags": [
+        "youtube",
+        "aula"
+      ],
+      "component": "VideoIcon"
+    },
+    {
+      "name": "list-video",
+      "label": "Playlist",
+      "group": "conteudo",
+      "tags": [
+        "aulas",
+        "lista"
+      ],
+      "component": "ListVideoIcon"
+    },
+    {
+      "name": "tv",
+      "label": "TV",
+      "group": "conteudo",
+      "tags": [
+        "serie",
+        "assistir"
+      ],
+      "component": "TvIcon"
+    },
+    {
+      "name": "monitor",
+      "label": "Computador",
+      "group": "conteudo",
+      "tags": [
+        "tela",
+        "sistema"
+      ],
+      "component": "MonitorIcon"
+    },
+    {
+      "name": "sun",
+      "label": "Sol",
+      "group": "clima",
+      "tags": [
+        "claro",
+        "ceu limpo"
+      ],
+      "component": "SunIcon"
+    },
+    {
+      "name": "sun-dim",
+      "label": "Sol entre nuvens",
+      "group": "clima",
+      "tags": [
+        "parcial",
+        "nublado"
+      ],
+      "component": "SunDimIcon"
+    },
+    {
+      "name": "moon",
+      "label": "Lua",
+      "group": "clima",
+      "tags": [
+        "escuro",
+        "noite"
+      ],
+      "component": "MoonIcon"
+    },
+    {
+      "name": "cloud",
+      "label": "Nublado",
+      "group": "clima",
+      "tags": [
+        "nuvem",
+        "tempo"
+      ],
+      "component": "CloudIcon"
+    },
+    {
+      "name": "cloud-rain",
+      "label": "Chuva",
+      "group": "clima",
+      "tags": [
+        "chuva",
+        "tempo"
+      ],
+      "component": "CloudRainIcon"
+    },
+    {
+      "name": "cloud-drizzle",
+      "label": "Garoa",
+      "group": "clima",
+      "tags": [
+        "garoa",
+        "tempo"
+      ],
+      "component": "CloudDrizzleIcon"
+    },
+    {
+      "name": "cloud-snow",
+      "label": "Neve",
+      "group": "clima",
+      "tags": [
+        "neve",
+        "frio"
+      ],
+      "component": "CloudSnowIcon"
+    },
+    {
+      "name": "cloud-lightning",
+      "label": "Tempestade",
+      "group": "clima",
+      "tags": [
+        "raio",
+        "tempestade"
+      ],
+      "component": "CloudLightningIcon"
+    },
+    {
+      "name": "cloud-fog",
+      "label": "Neblina",
+      "group": "clima",
+      "tags": [
+        "neblina",
+        "nevoa"
+      ],
+      "component": "CloudFogIcon"
+    },
+    {
+      "name": "bold",
+      "label": "Negrito",
+      "group": "editor",
+      "tags": [
+        "negrito",
+        "texto"
+      ],
+      "component": "BoldIcon"
+    },
+    {
+      "name": "italic",
+      "label": "Italico",
+      "group": "editor",
+      "tags": [
+        "italico",
+        "texto"
+      ],
+      "component": "ItalicIcon"
+    },
+    {
+      "name": "strikethrough",
+      "label": "Riscado",
+      "group": "editor",
+      "tags": [
+        "riscado",
+        "texto"
+      ],
+      "component": "StrikethroughIcon"
+    },
+    {
+      "name": "heading-1",
+      "label": "Titulo 1",
+      "group": "editor",
+      "tags": [
+        "titulo",
+        "h1"
+      ],
+      "component": "Heading1Icon"
+    },
+    {
+      "name": "heading-2",
+      "label": "Titulo 2",
+      "group": "editor",
+      "tags": [
+        "titulo",
+        "h2"
+      ],
+      "component": "Heading2Icon"
+    },
+    {
+      "name": "heading-3",
+      "label": "Titulo 3",
+      "group": "editor",
+      "tags": [
+        "titulo",
+        "h3"
+      ],
+      "component": "Heading3Icon"
+    },
+    {
+      "name": "type",
+      "label": "Texto",
+      "group": "editor",
+      "tags": [
+        "texto",
+        "fonte"
+      ],
+      "component": "TypeIcon"
+    },
+    {
+      "name": "baseline",
+      "label": "Cor do texto",
+      "group": "editor",
+      "tags": [
+        "cor",
+        "texto"
+      ],
+      "component": "BaselineIcon"
+    },
+    {
+      "name": "quote",
+      "label": "Citacao",
+      "group": "editor",
+      "tags": [
+        "citacao",
+        "aspas"
+      ],
+      "component": "QuoteIcon"
+    },
+    {
+      "name": "spell-check",
+      "label": "Revisar texto",
+      "group": "editor",
+      "tags": [
+        "ortografia",
+        "revisar"
+      ],
+      "component": "SpellCheckIcon"
+    },
+    {
+      "name": "align-left",
+      "label": "Alinhar a esquerda",
+      "group": "editor",
+      "tags": [
+        "alinhar"
+      ],
+      "component": "AlignLeftIcon"
+    },
+    {
+      "name": "align-center",
+      "label": "Centralizar",
+      "group": "editor",
+      "tags": [
+        "alinhar"
+      ],
+      "component": "AlignCenterIcon"
+    },
+    {
+      "name": "align-right",
+      "label": "Alinhar a direita",
+      "group": "editor",
+      "tags": [
+        "alinhar"
+      ],
+      "component": "AlignRightIcon"
+    },
+    {
+      "name": "align-justify",
+      "label": "Justificar",
+      "group": "editor",
+      "tags": [
+        "alinhar"
+      ],
+      "component": "AlignJustifyIcon"
+    },
+    {
+      "name": "list",
+      "label": "Lista",
+      "group": "editor",
+      "tags": [
+        "lista",
+        "itens"
+      ],
+      "component": "ListIcon"
+    },
+    {
+      "name": "list-ordered",
+      "label": "Lista numerada",
+      "group": "editor",
+      "tags": [
+        "lista",
+        "numeros"
+      ],
+      "component": "ListOrderedIcon"
+    },
+    {
+      "name": "list-todo",
+      "label": "Tarefas",
+      "group": "editor",
+      "tags": [
+        "tarefas",
+        "checklist"
+      ],
+      "component": "ListTodoIcon"
+    },
+    {
+      "name": "list-checks",
+      "label": "Checklist",
+      "group": "editor",
+      "tags": [
+        "checklist",
+        "itens"
+      ],
+      "component": "ListChecksIcon"
+    },
+    {
+      "name": "list-plus",
+      "label": "Adicionar a lista",
+      "group": "editor",
+      "tags": [
+        "nova demanda",
+        "lista"
+      ],
+      "component": "ListPlusIcon"
+    },
+    {
+      "name": "code",
+      "label": "Codigo",
+      "group": "editor",
+      "tags": [
+        "codigo",
+        "programacao"
+      ],
+      "component": "CodeIcon"
+    }
+  ]
+}

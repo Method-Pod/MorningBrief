@@ -13,7 +13,7 @@ import {
   RotateCw,
   Trash2,
   Link2,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { imagemReduzida, voltarAoOriginal } from "@/lib/imagem";
 import { reduzirImagem } from "@/lib/reduzirImagem";

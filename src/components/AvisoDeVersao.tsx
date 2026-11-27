@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw } from "@/components/icones";
 
 /**
  * Avisa quando subiu versão nova, em vez de deixar a aba velha rodando.

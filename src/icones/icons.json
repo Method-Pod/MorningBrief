@@ -1,0 +1,3773 @@
+{
+ "package": {
+  "name": "@morning-brief/icones",
+  "version": "1.0.0"
+ },
+ "framework": "react",
+ "style": "./icon-style.json",
+ "icons": [
+  {
+   "name": "plus",
+   "label": "Adicionar",
+   "group": "acoes",
+   "tags": [
+    "novo",
+    "mais"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 12h14"
+    }
+   ]
+  },
+  {
+   "name": "minus",
+   "label": "Remover",
+   "group": "acoes",
+   "tags": [
+    "menos",
+    "divisoria"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 12h14"
+    }
+   ]
+  },
+  {
+   "name": "x",
+   "label": "Fechar",
+   "group": "acoes",
+   "tags": [
+    "fechar",
+    "cancelar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 6.5l11 11"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.5 6.5l-11 11"
+    }
+   ]
+  },
+  {
+   "name": "check",
+   "label": "Feito",
+   "group": "acoes",
+   "tags": [
+    "ok",
+    "concluido"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 12.5l4.8 4.8L19.5 7"
+    }
+   ]
+  },
+  {
+   "name": "trash",
+   "label": "Excluir",
+   "group": "acoes",
+   "tags": [
+    "lixeira",
+    "apagar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M5.6 7h12.8l-.95 11.9a3 3 0 0 1-3 2.8H9.55a3 3 0 0 1-3-2.8z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 7h17"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 7V5.5A2.5 2.5 0 0 1 11.5 3h1A2.5 2.5 0 0 1 15 5.5V7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.6 7l.95 11.9a3 3 0 0 0 3 2.8h4.9a3 3 0 0 0 3-2.8L18.4 7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 11.5v5.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 11.5v5.5"
+    }
+   ]
+  },
+  {
+   "name": "pencil",
+   "label": "Editar",
+   "group": "acoes",
+   "tags": [
+    "editar",
+    "lapis"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M15.1 4.4a2.3 2.3 0 0 1 3.3 0l1.2 1.2a2.3 2.3 0 0 1 0 3.3L8.9 19.6l-3.9.9a1.2 1.2 0 0 1-1.5-1.5l.9-3.9z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.1 4.4a2.3 2.3 0 0 1 3.3 0l1.2 1.2a2.3 2.3 0 0 1 0 3.3L8.9 19.6l-3.9.9a1.2 1.2 0 0 1-1.5-1.5l.9-3.9z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.3 6.2l4.5 4.5"
+    }
+   ]
+  },
+  {
+   "name": "search",
+   "label": "Buscar",
+   "group": "acoes",
+   "tags": [
+    "procurar",
+    "lupa"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 10.5,
+     "cy": 10.5,
+     "r": 7,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 10.5,
+     "cy": 10.5,
+     "r": 7
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.6 15.6l5.4 5.4"
+    }
+   ]
+  },
+  {
+   "name": "clipboard-copy",
+   "label": "Copiar",
+   "group": "acoes",
+   "tags": [
+    "copiar",
+    "area de transferencia"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 3.5,
+     "y": 4.5,
+     "width": 12,
+     "height": 17,
+     "rx": 3,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3.5,
+     "y": 4.5,
+     "width": 12,
+     "height": 17,
+     "rx": 3
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 6.5,
+     "y": 2.5,
+     "width": 6,
+     "height": 3.5,
+     "rx": 1.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 13.5H21"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18.5 11l2.5 2.5-2.5 2.5"
+    }
+   ]
+  },
+  {
+   "name": "download",
+   "label": "Baixar",
+   "group": "acoes",
+   "tags": [
+    "exportar",
+    "salvar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 3.5v11"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 10l4.5 4.5 4.5-4.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 15.5V17a3.5 3.5 0 0 0 3.5 3.5h9A3.5 3.5 0 0 0 20 17v-1.5"
+    }
+   ]
+  },
+  {
+   "name": "external-link",
+   "label": "Abrir fora",
+   "group": "acoes",
+   "tags": [
+    "link",
+    "nova aba"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 4.5H7.5A3.5 3.5 0 0 0 4 8v8.5A3.5 3.5 0 0 0 7.5 20H16a3.5 3.5 0 0 0 3.5-3.5V14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.5 4H20v6.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20 4l-8.5 8.5"
+    }
+   ]
+  },
+  {
+   "name": "send",
+   "label": "Enviar",
+   "group": "acoes",
+   "tags": [
+    "telegram",
+    "mandar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M20.5 3.5L3.5 11l7 2.5 2.5 7z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 3.5L3.5 11l7 2.5 2.5 7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 13.5l5-5"
+    }
+   ]
+  },
+  {
+   "name": "log-out",
+   "label": "Sair",
+   "group": "acoes",
+   "tags": [
+    "sair",
+    "logout"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 12h10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 8l4 4-4 4"
+    }
+   ]
+  },
+  {
+   "name": "power",
+   "label": "Ligar e desligar",
+   "group": "acoes",
+   "tags": [
+    "ativar",
+    "desativar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 3v8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.3 6.7a7.5 7.5 0 1 1-10.6 0"
+    }
+   ]
+  },
+  {
+   "name": "rotate-cw",
+   "label": "Girar",
+   "group": "acoes",
+   "tags": [
+    "refazer",
+    "girar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20 12a8 8 0 1 1-2.5-5.8L20 8.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20 3.5v5h-5"
+    }
+   ]
+  },
+  {
+   "name": "rotate-ccw",
+   "label": "Desfazer",
+   "group": "acoes",
+   "tags": [
+    "voltar",
+    "desfazer"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 12a8 8 0 1 0 2.5-5.8L4 8.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 3.5v5h5"
+    }
+   ]
+  },
+  {
+   "name": "refresh-cw",
+   "label": "Atualizar",
+   "group": "acoes",
+   "tags": [
+    "recarregar",
+    "sincronizar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 11.5a8.5 8.5 0 0 1 14.6-5.4L20.5 8.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 3.5v5h-5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 12.5a8.5 8.5 0 0 1-14.6 5.4L3.5 15.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 20.5v-5h5"
+    }
+   ]
+  },
+  {
+   "name": "archive",
+   "label": "Arquivar",
+   "group": "acoes",
+   "tags": [
+    "guardar",
+    "caixa"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 4,
+     "width": 19,
+     "height": 5,
+     "rx": 2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 4,
+     "width": 19,
+     "height": 5,
+     "rx": 2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 9v8a3.5 3.5 0 0 0 3.5 3.5h8a3.5 3.5 0 0 0 3.5-3.5V9"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 13h4"
+    }
+   ]
+  },
+  {
+   "name": "archive-restore",
+   "label": "Desarquivar",
+   "group": "acoes",
+   "tags": [
+    "restaurar",
+    "voltar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 4,
+     "width": 19,
+     "height": 5,
+     "rx": 2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 4,
+     "width": 19,
+     "height": 5,
+     "rx": 2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 9v8a3.5 3.5 0 0 0 3.5 3.5h1.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.5 20.5H16a3.5 3.5 0 0 0 3.5-3.5V9"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 20.5v-7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 16.5l3-3 3 3"
+    }
+   ]
+  },
+  {
+   "name": "pin",
+   "label": "Fixar",
+   "group": "acoes",
+   "tags": [
+    "fixar",
+    "prender"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M10 3v5.6l-3.5 3.6a1.7 1.7 0 0 0-.5 1.2V15h12v-1.6a1.7 1.7 0 0 0-.5-1.2L14 8.6V3z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 3h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 3v5.6l-3.5 3.6a1.7 1.7 0 0 0-.5 1.2V15h12v-1.6a1.7 1.7 0 0 0-.5-1.2L14 8.6V3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 15v6"
+    }
+   ]
+  },
+  {
+   "name": "pin-off",
+   "label": "Desafixar",
+   "group": "acoes",
+   "tags": [
+    "soltar",
+    "desafixar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 3h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 3v5.6l-3.5 3.6a1.7 1.7 0 0 0-.5 1.2V15h12v-1.6a1.7 1.7 0 0 0-.5-1.2L14 8.6V3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 15v6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 3.5l17 17"
+    }
+   ]
+  },
+  {
+   "name": "loader",
+   "label": "Carregando",
+   "group": "status",
+   "tags": [
+    "girando",
+    "aguarde"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M21 12a9 9 0 1 1-6.2-8.56"
+    }
+   ]
+  },
+  {
+   "name": "grip-vertical",
+   "label": "Arrastar",
+   "group": "acoes",
+   "tags": [
+    "mover",
+    "ordenar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 5.5,
+     "r": 1.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 12,
+     "r": 1.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 18.5,
+     "r": 1.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15,
+     "cy": 5.5,
+     "r": 1.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15,
+     "cy": 12,
+     "r": 1.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15,
+     "cy": 18.5,
+     "r": 1.5,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "more-vertical",
+   "label": "Mais opcoes",
+   "group": "acoes",
+   "tags": [
+    "menu",
+    "opcoes"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 5,
+     "r": 1.6,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 1.6,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 19,
+     "r": 1.6,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "sliders",
+   "label": "Ajustes",
+   "group": "acoes",
+   "tags": [
+    "filtro",
+    "ajustar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 13,
+     "cy": 7,
+     "r": 2,
+     "paint": "fill"
+    },
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 9,
+     "cy": 17,
+     "r": 2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 7h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 7h5"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 13,
+     "cy": 7,
+     "r": 2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 17h3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11 17h9"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 17,
+     "r": 2
+    }
+   ]
+  },
+  {
+   "name": "link",
+   "label": "Link",
+   "group": "acoes",
+   "tags": [
+    "url",
+    "endereco"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 7.5H8a4.5 4.5 0 0 0 0 9h1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 7.5h1a4.5 4.5 0 0 1 0 9h-1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 12h7"
+    }
+   ]
+  },
+  {
+   "name": "chevron-right",
+   "label": "Avancar",
+   "group": "navegacao",
+   "tags": [
+    "proximo",
+    "seta"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 6l6 6-6 6"
+    }
+   ]
+  },
+  {
+   "name": "chevron-left",
+   "label": "Voltar",
+   "group": "navegacao",
+   "tags": [
+    "anterior",
+    "seta"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.5 6l-6 6 6 6"
+    }
+   ]
+  },
+  {
+   "name": "chevron-down",
+   "label": "Abrir",
+   "group": "navegacao",
+   "tags": [
+    "expandir",
+    "seta"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 9.5l6 6 6-6"
+    }
+   ]
+  },
+  {
+   "name": "chevrons-left",
+   "label": "Recolher",
+   "group": "navegacao",
+   "tags": [
+    "fechar",
+    "lateral"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11 17l-5-5 5-5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18 17l-5-5 5-5"
+    }
+   ]
+  },
+  {
+   "name": "arrow-left",
+   "label": "Voltar",
+   "group": "navegacao",
+   "tags": [
+    "seta",
+    "anterior"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M19 12H5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11 6l-6 6 6 6"
+    }
+   ]
+  },
+  {
+   "name": "arrow-right",
+   "label": "Seguir",
+   "group": "navegacao",
+   "tags": [
+    "seta",
+    "proximo"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 12h14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13 6l6 6-6 6"
+    }
+   ]
+  },
+  {
+   "name": "arrow-up-right",
+   "label": "Abrir",
+   "group": "navegacao",
+   "tags": [
+    "seta",
+    "ir"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 17L17 7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 7h9v9"
+    }
+   ]
+  },
+  {
+   "name": "calendar-days",
+   "label": "Calendario",
+   "group": "navegacao",
+   "tags": [
+    "agenda",
+    "data"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M3 10V9a4.5 4.5 0 0 1 4.5-4.5h9A4.5 4.5 0 0 1 21 9v1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 4.5,
+     "width": 18,
+     "height": 17,
+     "rx": 4.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 10h18"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 8,
+     "cy": 14,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 14,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16,
+     "cy": 14,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 8,
+     "cy": 17.5,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 17.5,
+     "r": 1.05,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "calendar-clock",
+   "label": "Agendado",
+   "group": "navegacao",
+   "tags": [
+    "horario",
+    "agenda"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 17,
+     "cy": 17,
+     "r": 4.6,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M21 11V9a4.5 4.5 0 0 0-4.5-4.5h-9A4.5 4.5 0 0 0 3 9v8a4.5 4.5 0 0 0 4.5 4.5H11"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 10h8"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 17,
+     "cy": 17,
+     "r": 4.6
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17 15v2.2l1.4 1"
+    }
+   ]
+  },
+  {
+   "name": "calendar-range",
+   "label": "Periodo",
+   "group": "navegacao",
+   "tags": [
+    "intervalo",
+    "semana"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M3 10V9a4.5 4.5 0 0 1 4.5-4.5h9A4.5 4.5 0 0 1 21 9v1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 4.5,
+     "width": 18,
+     "height": 17,
+     "rx": 4.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 2.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 10h18"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 14h5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.5 17.5h5"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "label": "Contas",
+   "group": "navegacao",
+   "tags": [
+    "carteira",
+    "dinheiro"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 3,
+     "y": 6.5,
+     "width": 18,
+     "height": 14.5,
+     "rx": 4,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 6.5l8.9-3.2a1.6 1.6 0 0 1 2.1 1.5v1.7"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 6.5,
+     "width": 18,
+     "height": 14.5,
+     "rx": 4
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M21 11h-3.3a2.75 2.75 0 0 0 0 5.5H21"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 17.7,
+     "cy": 13.75,
+     "r": 1,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "book-open",
+   "label": "Leitura",
+   "group": "navegacao",
+   "tags": [
+    "livro",
+    "ler"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 6.5C10.5 5 8.3 4.5 5.5 4.5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2.5c2.2 0 4 .6 5.5 2z",
+     "paint": "fill"
+    },
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 6.5c1.5-1.5 3.7-2 6.5-2H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2.5c-2.2 0-4 .6-5.5 2z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 6.5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 6.5C10.5 5 8.3 4.5 5.5 4.5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2.5c2.2 0 4 .6 5.5 2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 6.5c1.5-1.5 3.7-2 6.5-2H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2.5c-2.2 0-4 .6-5.5 2"
+    }
+   ]
+  },
+  {
+   "name": "library",
+   "label": "Biblioteca",
+   "group": "navegacao",
+   "tags": [
+    "estante",
+    "livros"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M13.5 5.5l2.9-.8a1 1 0 0 1 1.2.7l3.4 12.7a1 1 0 0 1-.7 1.2l-2.9.8a1 1 0 0 1-1.2-.7L12.8 6.7a1 1 0 0 1 .7-1.2z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 4v16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 4v16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.5 5.5l2.9-.8a1 1 0 0 1 1.2.7l3.4 12.7a1 1 0 0 1-.7 1.2l-2.9.8a1 1 0 0 1-1.2-.7L12.8 6.7a1 1 0 0 1 .7-1.2z"
+    }
+   ]
+  },
+  {
+   "name": "graduation-cap",
+   "label": "Aulas",
+   "group": "navegacao",
+   "tags": [
+    "curso",
+    "estudo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 4L2.5 8.8 12 13.6l9.5-4.8z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 4L2.5 8.8 12 13.6l9.5-4.8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 11.4v4.4c0 1.5 2.5 3.2 5.5 3.2s5.5-1.7 5.5-3.2v-4.4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M21.5 8.8v5"
+    }
+   ]
+  },
+  {
+   "name": "users",
+   "label": "Clientes",
+   "group": "navegacao",
+   "tags": [
+    "pessoas",
+    "equipe"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 9,
+     "cy": 8,
+     "r": 3.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 8,
+     "r": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 4.6a3.5 3.5 0 0 1 0 6.8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18 14.2a5 5 0 0 1 3 4.8v1"
+    }
+   ]
+  },
+  {
+   "name": "user",
+   "label": "Perfil",
+   "group": "navegacao",
+   "tags": [
+    "pessoa",
+    "conta"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 8,
+     "r": 4,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 8,
+     "r": 4
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 20.5V20a5.5 5.5 0 0 1 5.5-5.5h4a5.5 5.5 0 0 1 5.5 5.5v.5"
+    }
+   ]
+  },
+  {
+   "name": "building",
+   "label": "Empresa",
+   "group": "navegacao",
+   "tags": [
+    "predio",
+    "cliente"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 4.5,
+     "y": 3,
+     "width": 10,
+     "height": 18,
+     "rx": 2.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 21V5.5A2.5 2.5 0 0 1 7 3h5a2.5 2.5 0 0 1 2.5 2.5V21"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.5 9H17a2.5 2.5 0 0 1 2.5 2.5V21"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 21h18"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 8h3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 12h3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 16h3"
+    }
+   ]
+  },
+  {
+   "name": "folder-open",
+   "label": "Pasta",
+   "group": "navegacao",
+   "tags": [
+    "colecao",
+    "pasta"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M4 19.5l2.6-7.6A2 2 0 0 1 8.5 10.5h12.2a1 1 0 0 1 .95 1.3L19.6 18a2.2 2.2 0 0 1-2.1 1.5z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 19.5a1.5 1.5 0 0 1-1.5-1.5V6.5A2.5 2.5 0 0 1 5 4h3.6a2 2 0 0 1 1.4.6l1.4 1.4a2 2 0 0 0 1.4.6H17a2.5 2.5 0 0 1 2.5 2.5V10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 19.5l2.6-7.6A2 2 0 0 1 8.5 10.5h12.2a1 1 0 0 1 .95 1.3L19.6 18a2.2 2.2 0 0 1-2.1 1.5z"
+    }
+   ]
+  },
+  {
+   "name": "layout-template",
+   "label": "Modelos",
+   "group": "navegacao",
+   "tags": [
+    "modelo",
+    "layout"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 3,
+     "y": 3,
+     "width": 18,
+     "height": 7,
+     "rx": 2.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 3,
+     "width": 18,
+     "height": 7,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 13,
+     "width": 9,
+     "height": 8,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 15,
+     "y": 13,
+     "width": 6,
+     "height": 8,
+     "rx": 2.5
+    }
+   ]
+  },
+  {
+   "name": "layers",
+   "label": "Camadas",
+   "group": "navegacao",
+   "tags": [
+    "grupos",
+    "pilha"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 3.5l8.5 4.3a.6.6 0 0 1 0 1.1L12 13.2 3.5 8.9a.6.6 0 0 1 0-1.1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 3.5l8.5 4.3a.6.6 0 0 1 0 1.1L12 13.2 3.5 8.9a.6.6 0 0 1 0-1.1z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12.5l8.5 4.3 8.5-4.3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 16.5l8.5 4.3 8.5-4.3"
+    }
+   ]
+  },
+  {
+   "name": "compass",
+   "label": "Explorar",
+   "group": "navegacao",
+   "tags": [
+    "bussola",
+    "direcao"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M15.5 8.5l-1.9 5.1-5.1 1.9 1.9-5.1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 8.5l-1.9 5.1-5.1 1.9 1.9-5.1z"
+    }
+   ]
+  },
+  {
+   "name": "repeat",
+   "label": "Repete",
+   "group": "status",
+   "tags": [
+    "recorrente",
+    "repetir"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 11.5V10a3.5 3.5 0 0 1 3.5-3.5H20"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17 3.5l3 3-3 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20 12.5V14a3.5 3.5 0 0 1-3.5 3.5H4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 20.5l-3-3 3-3"
+    }
+   ]
+  },
+  {
+   "name": "clock",
+   "label": "Horario",
+   "group": "status",
+   "tags": [
+    "hora",
+    "tempo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 7v5.2l3.3 2.1"
+    }
+   ]
+  },
+  {
+   "name": "alert-triangle",
+   "label": "Atencao",
+   "group": "status",
+   "tags": [
+    "aviso",
+    "alerta"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M10.2 4.6a2.1 2.1 0 0 1 3.6 0l7.4 12.9a2.1 2.1 0 0 1-1.8 3.1H4.6a2.1 2.1 0 0 1-1.8-3.1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.2 4.6a2.1 2.1 0 0 1 3.6 0l7.4 12.9a2.1 2.1 0 0 1-1.8 3.1H4.6a2.1 2.1 0 0 1-1.8-3.1z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 9.5v4.3"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 17.2,
+     "r": 1.2,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "alert-circle",
+   "label": "Erro",
+   "group": "status",
+   "tags": [
+    "erro",
+    "alerta"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 7.5V13"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 16.3,
+     "r": 1.2,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "info",
+   "label": "Informacao",
+   "group": "status",
+   "tags": [
+    "ajuda",
+    "detalhe"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 11v5.5"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 7.8,
+     "r": 1.2,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "check-circle",
+   "label": "Concluido",
+   "group": "status",
+   "tags": [
+    "ok",
+    "feito"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 12.3l2.7 2.7 5.3-5.3"
+    }
+   ]
+  },
+  {
+   "name": "hourglass",
+   "label": "Aguardando",
+   "group": "status",
+   "tags": [
+    "espera",
+    "prazo"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 3h12"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 21h12"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 3v2.5a4 4 0 0 0 1.3 2.9L12 12l3.2-3.6a4 4 0 0 0 1.3-2.9V3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 21v-2.5a4 4 0 0 1 1.3-2.9L12 12l3.2 3.6a4 4 0 0 1 1.3 2.9V21"
+    }
+   ]
+  },
+  {
+   "name": "target",
+   "label": "Meta",
+   "group": "status",
+   "tags": [
+    "alvo",
+    "objetivo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 5.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9.5
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 5.5
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 1.6,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "zap",
+   "label": "Energia",
+   "group": "status",
+   "tags": [
+    "raio",
+    "rapido"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M13.5 2.5L4.6 13.2a.7.7 0 0 0 .5 1.2H12l-1.5 7.1 8.9-10.7a.7.7 0 0 0-.5-1.2H12z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.5 2.5L4.6 13.2a.7.7 0 0 0 .5 1.2H12l-1.5 7.1 8.9-10.7a.7.7 0 0 0-.5-1.2H12z"
+    }
+   ]
+  },
+  {
+   "name": "flame",
+   "label": "Sequencia",
+   "group": "status",
+   "tags": [
+    "fogo",
+    "streak"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-3.5-2.2-5.7-3.8-7.6-.8-1-1.5-2.4-1.7-4.4-2.3 1.3-3.6 3.5-3.6 5.9 0 .9-.6 1.6-1.4 1.6s-1.3-.6-1.3-1.4c-1.4 1.4-2.2 3.4-2.2 5.9A6.5 6.5 0 0 0 12 21.5z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-3.5-2.2-5.7-3.8-7.6-.8-1-1.5-2.4-1.7-4.4-2.3 1.3-3.6 3.5-3.6 5.9 0 .9-.6 1.6-1.4 1.6s-1.3-.6-1.3-1.4c-1.4 1.4-2.2 3.4-2.2 5.9A6.5 6.5 0 0 0 12 21.5z"
+    }
+   ]
+  },
+  {
+   "name": "sparkles",
+   "label": "Destaque",
+   "group": "status",
+   "tags": [
+    "brilho",
+    "ia",
+    "claude"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M10 3.5l1.4 4.1a3 3 0 0 0 1.9 1.9l4.1 1.4-4.1 1.4a3 3 0 0 0-1.9 1.9L10 18.3l-1.4-4.1a3 3 0 0 0-1.9-1.9L2.6 10.9l4.1-1.4a3 3 0 0 0 1.9-1.9z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 3.5l1.4 4.1a3 3 0 0 0 1.9 1.9l4.1 1.4-4.1 1.4a3 3 0 0 0-1.9 1.9L10 18.3l-1.4-4.1a3 3 0 0 0-1.9-1.9L2.6 10.9l4.1-1.4a3 3 0 0 0 1.9-1.9z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18.5 3v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 5h4"
+    }
+   ]
+  },
+  {
+   "name": "star",
+   "label": "Favorito",
+   "group": "status",
+   "tags": [
+    "estrela",
+    "nota"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 2.5L14.65 8.66 21.32 9.27 16.28 13.69 17.76 20.23 12 16.8 6.24 20.23 7.72 13.69 2.68 9.27 9.36 8.66z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 2.5L14.65 8.66 21.32 9.27 16.28 13.69 17.76 20.23 12 16.8 6.24 20.23 7.72 13.69 2.68 9.27 9.36 8.66z"
+    }
+   ]
+  },
+  {
+   "name": "party-popper",
+   "label": "Comemorar",
+   "group": "status",
+   "tags": [
+    "festa",
+    "parabens"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M4 20.5l3.6-10.4 6.8 6.8z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 20.5l3.6-10.4 6.8 6.8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13 3.5V5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 11H19"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 8.5l4-4"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 10,
+     "cy": 6.5,
+     "r": 1,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 17.5,
+     "cy": 14.5,
+     "r": 1,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "shield-check",
+   "label": "Protegido",
+   "group": "status",
+   "tags": [
+    "seguro",
+    "escudo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 21.3c-4.5-2-7.5-5.4-7.5-9.8V6.2a1.2 1.2 0 0 1 .8-1.1l5.9-2.3a2 2 0 0 1 1.6 0l5.9 2.3a1.2 1.2 0 0 1 .8 1.1v5.3c0 4.4-3 7.8-7.5 9.8z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 21.3c-4.5-2-7.5-5.4-7.5-9.8V6.2a1.2 1.2 0 0 1 .8-1.1l5.9-2.3a2 2 0 0 1 1.6 0l5.9 2.3a1.2 1.2 0 0 1 .8 1.1v5.3c0 4.4-3 7.8-7.5 9.8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.8 11.8l2.2 2.2 4.2-4.2"
+    }
+   ]
+  },
+  {
+   "name": "shield-off",
+   "label": "Sem protecao",
+   "group": "status",
+   "tags": [
+    "inseguro",
+    "escudo"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 21.3c-4.5-2-7.5-5.4-7.5-9.8V6.2a1.2 1.2 0 0 1 .8-1.1l5.9-2.3a2 2 0 0 1 1.6 0l5.9 2.3a1.2 1.2 0 0 1 .8 1.1v5.3c0 4.4-3 7.8-7.5 9.8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 3l18 18"
+    }
+   ]
+  },
+  {
+   "name": "eye",
+   "label": "Mostrar",
+   "group": "status",
+   "tags": [
+    "ver",
+    "visivel"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M2.5 12c2-4.3 5.4-7 9.5-7s7.5 2.7 9.5 7c-2 4.3-5.4 7-9.5 7s-7.5-2.7-9.5-7z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M2.5 12c2-4.3 5.4-7 9.5-7s7.5 2.7 9.5 7c-2 4.3-5.4 7-9.5 7s-7.5-2.7-9.5-7z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 3
+    }
+   ]
+  },
+  {
+   "name": "eye-off",
+   "label": "Esconder",
+   "group": "status",
+   "tags": [
+    "ocultar",
+    "invisivel"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M2.5 12c2-4.3 5.4-7 9.5-7s7.5 2.7 9.5 7c-2 4.3-5.4 7-9.5 7s-7.5-2.7-9.5-7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 4l16 16"
+    }
+   ]
+  },
+  {
+   "name": "bell",
+   "label": "Notificacoes",
+   "group": "status",
+   "tags": [
+    "aviso",
+    "lembrete"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M6 16V10.5a6 6 0 0 1 12 0V16l1.6 2.1a.6.6 0 0 1-.5 1H4.9a.6.6 0 0 1-.5-1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 16V10.5a6 6 0 0 1 12 0V16l1.6 2.1a.6.6 0 0 1-.5 1H4.9a.6.6 0 0 1-.5-1z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 21.6h4"
+    }
+   ]
+  },
+  {
+   "name": "lightbulb",
+   "label": "Ideia",
+   "group": "status",
+   "tags": [
+    "lampada",
+    "dica"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M9 17.5v-1.3c0-1-.5-1.9-1.2-2.6A6 6 0 1 1 16.2 13.6c-.7.7-1.2 1.6-1.2 2.6v1.3z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 17.5v-1.3c0-1-.5-1.9-1.2-2.6A6 6 0 1 1 16.2 13.6c-.7.7-1.2 1.6-1.2 2.6v1.3z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 20.5h5"
+    }
+   ]
+  },
+  {
+   "name": "tag",
+   "label": "Etiqueta",
+   "group": "conteudo",
+   "tags": [
+    "categoria",
+    "rotulo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M3 5.5A2 2 0 0 1 5 3.5h5.2a2 2 0 0 1 1.4.6l8.7 8.7a2 2 0 0 1 0 2.8l-5.4 5.4a2 2 0 0 1-2.8 0l-8.7-8.7A2 2 0 0 1 3 10.9z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 5.5A2 2 0 0 1 5 3.5h5.2a2 2 0 0 1 1.4.6l8.7 8.7a2 2 0 0 1 0 2.8l-5.4 5.4a2 2 0 0 1-2.8 0l-8.7-8.7A2 2 0 0 1 3 10.9z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 7.5,
+     "cy": 7.9,
+     "r": 1.4,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "map-pin",
+   "label": "Local",
+   "group": "conteudo",
+   "tags": [
+    "lugar",
+    "endereco"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 10,
+     "r": 2.5
+    }
+   ]
+  },
+  {
+   "name": "mail",
+   "label": "E-mail",
+   "group": "conteudo",
+   "tags": [
+    "email",
+    "mensagem"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 3.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 7.5l7.3 5.3a2 2 0 0 0 2.4 0l7.3-5.3"
+    }
+   ]
+  },
+  {
+   "name": "file-text",
+   "label": "Documento",
+   "group": "conteudo",
+   "tags": [
+    "arquivo",
+    "texto"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M14 2.5H7.5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V8z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 2.5H7.5a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 2.5v4a1.5 1.5 0 0 0 1.5 1.5h4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 13h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 17h5"
+    }
+   ]
+  },
+  {
+   "name": "sticky-note",
+   "label": "Anotacao",
+   "group": "conteudo",
+   "tags": [
+    "nota",
+    "lembrete"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M15.5 21H7a3.5 3.5 0 0 1-3.5-3.5v-11A3.5 3.5 0 0 1 7 3h10a3.5 3.5 0 0 1 3.5 3.5V16z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 21H7a3.5 3.5 0 0 1-3.5-3.5v-11A3.5 3.5 0 0 1 7 3h10a3.5 3.5 0 0 1 3.5 3.5V16z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 21v-3.5a1.5 1.5 0 0 1 1.5-1.5h3.5"
+    }
+   ]
+  },
+  {
+   "name": "receipt",
+   "label": "Recibo",
+   "group": "conteudo",
+   "tags": [
+    "conta",
+    "fatura"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v14.5l-2.33-1.5-2.33 1.5-2.34-1.5-2.33 1.5-2.34-1.5L5 20.5z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v14.5l-2.33-1.5-2.33 1.5-2.34-1.5-2.33 1.5-2.34-1.5L5 20.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 8h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 12h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 16h4"
+    }
+   ]
+  },
+  {
+   "name": "credit-card",
+   "label": "Cartao",
+   "group": "conteudo",
+   "tags": [
+    "cartao",
+    "credito"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 3.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M2.5 10h19"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 15h3"
+    }
+   ]
+  },
+  {
+   "name": "hand-coins",
+   "label": "Pagamento",
+   "group": "conteudo",
+   "tags": [
+    "pagar",
+    "dinheiro"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 14.5,
+     "cy": 7,
+     "r": 3.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 14.5,
+     "cy": 7,
+     "r": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 13.5h2.5l3.2 1.5h4a1.5 1.5 0 0 1 0 3H9"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12.7 18l5-2.3a1.5 1.5 0 0 1 1.8 2.3l-3.2 2.7a3 3 0 0 1-1.9.7H3"
+    }
+   ]
+  },
+  {
+   "name": "key",
+   "label": "Chave",
+   "group": "conteudo",
+   "tags": [
+    "senha",
+    "acesso"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 15,
+     "cy": 9,
+     "r": 5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15,
+     "cy": 9,
+     "r": 5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.4 12.6L3.5 20.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 17l2.2 2.2"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16.5,
+     "cy": 7.5,
+     "r": 1.2,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "database-backup",
+   "label": "Copia de seguranca",
+   "group": "conteudo",
+   "tags": [
+    "backup",
+    "banco"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "ellipse",
+     "cx": 11,
+     "cy": 5.5,
+     "rx": 7.5,
+     "ry": 3,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "ellipse",
+     "cx": 11,
+     "cy": 5.5,
+     "rx": 7.5,
+     "ry": 3
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 5.5v13c0 1.7 3.4 3 7.5 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18.5 5.5v5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12c0 1.7 3.4 3 7.5 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 17a3.5 3.5 0 1 0 1.05-2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 11.8v2.7h2.7"
+    }
+   ]
+  },
+  {
+   "name": "image",
+   "label": "Imagem",
+   "group": "conteudo",
+   "tags": [
+    "foto",
+    "capa"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 3,
+     "y": 3,
+     "width": 18,
+     "height": 18,
+     "rx": 4,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 3,
+     "width": 18,
+     "height": 18,
+     "rx": 4
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 16.5l4.6-4.6a2 2 0 0 1 2.8 0l6.6 6.6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 15l1.6-1.6a2 2 0 0 1 2.8 0l2.1 2.1"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15.5,
+     "cy": 8.5,
+     "r": 1.75
+    }
+   ]
+  },
+  {
+   "name": "image-plus",
+   "label": "Adicionar imagem",
+   "group": "conteudo",
+   "tags": [
+    "foto",
+    "enviar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 11.5v5a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4h5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 17.5l4.6-4.6a2 2 0 0 1 2.8 0l6.5 6.5"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 8.5,
+     "r": 1.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M18 2.5v6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 5.5h6"
+    }
+   ]
+  },
+  {
+   "name": "camera",
+   "label": "Camera",
+   "group": "conteudo",
+   "tags": [
+    "foto",
+    "avatar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.4-2a1.5 1.5 0 0 1 1.2-.6h3.8a1.5 1.5 0 0 1 1.2.6l1.4 2h2A2.5 2.5 0 0 1 21 8.5V17a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.4-2a1.5 1.5 0 0 1 1.2-.6h3.8a1.5 1.5 0 0 1 1.2.6l1.4 2h2A2.5 2.5 0 0 1 21 8.5V17a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 13,
+     "r": 3.5
+    }
+   ]
+  },
+  {
+   "name": "play",
+   "label": "Reproduzir",
+   "group": "conteudo",
+   "tags": [
+    "video",
+    "tocar"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 5.2a1.2 1.2 0 0 1 1.8-1l10.4 6.8a1.2 1.2 0 0 1 0 2L8.8 19.8a1.2 1.2 0 0 1-1.8-1z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 5.2a1.2 1.2 0 0 1 1.8-1l10.4 6.8a1.2 1.2 0 0 1 0 2L8.8 19.8a1.2 1.2 0 0 1-1.8-1z"
+    }
+   ]
+  },
+  {
+   "name": "video",
+   "label": "Video",
+   "group": "conteudo",
+   "tags": [
+    "youtube",
+    "aula"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 4.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 5,
+     "width": 19,
+     "height": 14,
+     "rx": 4.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 9.2v5.6a.6.6 0 0 0 .9.5l4.4-2.8a.6.6 0 0 0 0-1l-4.4-2.8a.6.6 0 0 0-.9.5z"
+    }
+   ]
+  },
+  {
+   "name": "list-video",
+   "label": "Playlist",
+   "group": "conteudo",
+   "tags": [
+    "aulas",
+    "lista"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 6h11"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 18h7"
+    },
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M15 13.2v5.6a.7.7 0 0 0 1.1.6l4.2-2.8a.7.7 0 0 0 0-1.2l-4.2-2.8a.7.7 0 0 0-1.1.6z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 13.2v5.6a.7.7 0 0 0 1.1.6l4.2-2.8a.7.7 0 0 0 0-1.2l-4.2-2.8a.7.7 0 0 0-1.1.6z"
+    }
+   ]
+  },
+  {
+   "name": "tv",
+   "label": "TV",
+   "group": "conteudo",
+   "tags": [
+    "serie",
+    "assistir"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 6.5,
+     "width": 19,
+     "height": 13.5,
+     "rx": 3.5,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 6.5,
+     "width": 19,
+     "height": 13.5,
+     "rx": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 2.5l4 4 4-4"
+    }
+   ]
+  },
+  {
+   "name": "monitor",
+   "label": "Computador",
+   "group": "conteudo",
+   "tags": [
+    "tela",
+    "sistema"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "rect",
+     "x": 2.5,
+     "y": 3.5,
+     "width": 19,
+     "height": 13,
+     "rx": 3,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 2.5,
+     "y": 3.5,
+     "width": 19,
+     "height": 13,
+     "rx": 3
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 16.5v4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 20.5h8"
+    }
+   ]
+  },
+  {
+   "name": "sun",
+   "label": "Sol",
+   "group": "clima",
+   "tags": [
+    "claro",
+    "ceu limpo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 4,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 4
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 2.5v2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 19.5v2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M2.5 12h2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M19.5 12h2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.3 5.3l1.4 1.4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.3 17.3l1.4 1.4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.3 18.7l1.4-1.4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.3 6.7l1.4-1.4"
+    }
+   ]
+  },
+  {
+   "name": "sun-dim",
+   "label": "Sol entre nuvens",
+   "group": "clima",
+   "tags": [
+    "parcial",
+    "nublado"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 4,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 4
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 4,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 20,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 4,
+     "cy": 12,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 20,
+     "cy": 12,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 6.34,
+     "cy": 6.34,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 17.66,
+     "cy": 17.66,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 6.34,
+     "cy": 17.66,
+     "r": 1.05,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 17.66,
+     "cy": 6.34,
+     "r": 1.05,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "moon",
+   "label": "Lua",
+   "group": "clima",
+   "tags": [
+    "escuro",
+    "noite"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a8 8 0 0 0 10.7 10.7z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a8 8 0 0 0 10.7 10.7z"
+    }
+   ]
+  },
+  {
+   "name": "cloud",
+   "label": "Nublado",
+   "group": "clima",
+   "tags": [
+    "nuvem",
+    "tempo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 19a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 19z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 19a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 19z"
+    }
+   ]
+  },
+  {
+   "name": "cloud-rain",
+   "label": "Chuva",
+   "group": "clima",
+   "tags": [
+    "chuva",
+    "tempo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 18l-1 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 18l-1 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 18l-1 3"
+    }
+   ]
+  },
+  {
+   "name": "cloud-drizzle",
+   "label": "Garoa",
+   "group": "clima",
+   "tags": [
+    "garoa",
+    "tempo"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 18l-.5 1.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 18l-.5 1.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 18l-.5 1.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 20.5l-.4 1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 20.5l-.4 1"
+    }
+   ]
+  },
+  {
+   "name": "cloud-snow",
+   "label": "Neve",
+   "group": "clima",
+   "tags": [
+    "neve",
+    "frio"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 8,
+     "cy": 18.5,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 18.5,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16,
+     "cy": 18.5,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 10,
+     "cy": 21,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 14,
+     "cy": 21,
+     "r": 1.2,
+     "paint": "fill"
+    }
+   ]
+  },
+  {
+   "name": "cloud-lightning",
+   "label": "Tempestade",
+   "group": "clima",
+   "tags": [
+    "raio",
+    "tempestade"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12.5 15.5l-2 3h3.5l-2 3"
+    }
+   ]
+  },
+  {
+   "name": "cloud-fog",
+   "label": "Neblina",
+   "group": "clima",
+   "tags": [
+    "neblina",
+    "nevoa"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z",
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 15a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.25 15z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 18.5h14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 21.5h10"
+    }
+   ]
+  },
+  {
+   "name": "bold",
+   "label": "Negrito",
+   "group": "editor",
+   "tags": [
+    "negrito",
+    "texto"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 12h6.5a3.75 3.75 0 0 1 0 7.5H7V4.5h5.5a3.75 3.75 0 0 1 0 7.5"
+    }
+   ]
+  },
+  {
+   "name": "italic",
+   "label": "Italico",
+   "group": "editor",
+   "tags": [
+    "italico",
+    "texto"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 4.5h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6 19.5h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 4.5l-6 15"
+    }
+   ]
+  },
+  {
+   "name": "strikethrough",
+   "label": "Riscado",
+   "group": "editor",
+   "tags": [
+    "riscado",
+    "texto"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 7.5c-.5-1.8-2.3-3-4.5-3-2.6 0-4.5 1.4-4.5 3.4 0 1.5.9 2.5 2.4 3.1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.9 13.5c.6.6 1 1.4 1 2.4 0 2.1-1.9 3.6-4.6 3.6-2.3 0-4.1-1.2-4.8-3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 12h16"
+    }
+   ]
+  },
+  {
+   "name": "heading-1",
+   "label": "Titulo 1",
+   "group": "editor",
+   "tags": [
+    "titulo",
+    "h1"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17 11l2.5-2v10"
+    }
+   ]
+  },
+  {
+   "name": "heading-2",
+   "label": "Titulo 2",
+   "group": "editor",
+   "tags": [
+    "titulo",
+    "h2"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 11.5a2.25 2.25 0 0 1 4.5 0c0 1.5-1 2.5-2.3 3.8L16.5 19h4.5"
+    }
+   ]
+  },
+  {
+   "name": "heading-3",
+   "label": "Titulo 3",
+   "group": "editor",
+   "tags": [
+    "titulo",
+    "h3"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.5 5v14"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 9.5h4l-2.4 3.3a2.9 2.9 0 1 1-2.05 4.95"
+    }
+   ]
+  },
+  {
+   "name": "type",
+   "label": "Texto",
+   "group": "editor",
+   "tags": [
+    "texto",
+    "fonte"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 7V5.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 4.5v15"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 19.5h5"
+    }
+   ]
+  },
+  {
+   "name": "baseline",
+   "label": "Cor do texto",
+   "group": "editor",
+   "tags": [
+    "cor",
+    "texto"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 16l5.5-12 5.5 12"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 11.6h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 20h16"
+    }
+   ]
+  },
+  {
+   "name": "quote",
+   "label": "Citacao",
+   "group": "editor",
+   "tags": [
+    "citacao",
+    "aspas"
+   ],
+   "shapes": [
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 7,
+     "cy": 14.5,
+     "r": 2.75,
+     "paint": "fill"
+    },
+    {
+     "tone": "veil",
+     "type": "circle",
+     "cx": 16.5,
+     "cy": 14.5,
+     "r": 2.75,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 7,
+     "cy": 14.5,
+     "r": 2.75
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.25 14.5c0-3.8 1.8-6.4 4.75-7.5"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16.5,
+     "cy": 14.5,
+     "r": 2.75
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.75 14.5c0-3.8 1.8-6.4 4.75-7.5"
+    }
+   ]
+  },
+  {
+   "name": "spell-check",
+   "label": "Revisar texto",
+   "group": "editor",
+   "tags": [
+    "ortografia",
+    "revisar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 14l4.5-10 4.5 10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.6 10.5h5.8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12.5 17l2.5 2.5 5.5-5.5"
+    }
+   ]
+  },
+  {
+   "name": "align-left",
+   "label": "Alinhar a esquerda",
+   "group": "editor",
+   "tags": [
+    "alinhar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 10h10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 14h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 18h10"
+    }
+   ]
+  },
+  {
+   "name": "align-center",
+   "label": "Centralizar",
+   "group": "editor",
+   "tags": [
+    "alinhar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 10h10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 14h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 18h10"
+    }
+   ]
+  },
+  {
+   "name": "align-right",
+   "label": "Alinhar a direita",
+   "group": "editor",
+   "tags": [
+    "alinhar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 10h10"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 14h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 18h10"
+    }
+   ]
+  },
+  {
+   "name": "align-justify",
+   "label": "Justificar",
+   "group": "editor",
+   "tags": [
+    "alinhar"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 10h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 14h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 18h16"
+    }
+   ]
+  },
+  {
+   "name": "list",
+   "label": "Lista",
+   "group": "editor",
+   "tags": [
+    "lista",
+    "itens"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 4.5,
+     "cy": 6.5,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 6.5h11"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 4.5,
+     "cy": 12,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 12h11"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 4.5,
+     "cy": 17.5,
+     "r": 1.2,
+     "paint": "fill"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 17.5h11"
+    }
+   ]
+  },
+  {
+   "name": "list-ordered",
+   "label": "Lista numerada",
+   "group": "editor",
+   "tags": [
+    "lista",
+    "numeros"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 7h9.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 12h9.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 17h9.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4.5 5l1.5-1v6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 15a1.5 1.5 0 0 1 3 0c0 .9-.6 1.4-1.3 2.1L4 19.5h3"
+    }
+   ]
+  },
+  {
+   "name": "list-todo",
+   "label": "Tarefas",
+   "group": "editor",
+   "tags": [
+    "tarefas",
+    "checklist"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 7l2 2 4-4"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3.5,
+     "y": 14,
+     "width": 6,
+     "height": 6,
+     "rx": 1.8
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13 7h7.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13 17h7.5"
+    }
+   ]
+  },
+  {
+   "name": "list-checks",
+   "label": "Checklist",
+   "group": "editor",
+   "tags": [
+    "checklist",
+    "itens"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 6.5l1.8 1.8 3.2-3.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 15.5l1.8 1.8 3.2-3.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 7h8.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 12h8.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 17h8.5"
+    }
+   ]
+  },
+  {
+   "name": "list-plus",
+   "label": "Adicionar a lista",
+   "group": "editor",
+   "tags": [
+    "nova demanda",
+    "lista"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6h12"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 12h12"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 18h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.5 15v6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.5 18h6"
+    }
+   ]
+  },
+  {
+   "name": "code",
+   "label": "Codigo",
+   "group": "editor",
+   "tags": [
+    "codigo",
+    "programacao"
+   ],
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 7l-5 5 5 5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 7l5 5-5 5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.5 5.5l-3 13"
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ChevronRight, LayoutTemplate, Plus, Trash2 } from "lucide-react";
+import { ChevronRight, LayoutTemplate, Plus, Trash2 } from "@/components/icones";
 import { modeloDaDemanda, type ModeloDeDemanda } from "@/lib/modelosDeDemanda";
 import { naoExiste } from "@/lib/saudeDoBanco";
 import { PRIORITY_LABEL, type Cliente, type Priority, type Projeto } from "@/lib/types";

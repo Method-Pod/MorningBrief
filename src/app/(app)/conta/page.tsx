@@ -18,7 +18,7 @@ import {
   Sparkles,
   Sun,
   User,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { TABELAS_DO_APP } from "@/lib/tabelasDoApp";
 import { currentUserId } from "@/lib/session";

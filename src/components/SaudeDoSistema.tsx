@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertTriangle, Check, ClipboardCopy, DatabaseBackup, Download, Trash2 } from "lucide-react";
+import { AlertTriangle, Check, ClipboardCopy, DatabaseBackup, Download, Trash2 } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { dateTimeBR } from "@/lib/format";
 import { ARQUIVOS_SQL, conferirArquivo, naoExiste, type Situacao } from "@/lib/saudeDoBanco";

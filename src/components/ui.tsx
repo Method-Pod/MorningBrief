@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, X } from "@/components/icones";
 import * as React from "react";
 import { createPortal } from "react-dom";
 

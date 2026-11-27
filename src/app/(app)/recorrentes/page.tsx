@@ -12,7 +12,7 @@ import {
   Repeat2,
   Trash2,
   Zap,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import { NADA_GRAVADO, nenhumaLinha } from "@/lib/erros";

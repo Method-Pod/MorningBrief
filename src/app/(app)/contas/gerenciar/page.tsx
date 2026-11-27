@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Layers, Pencil, Plus, Receipt, Repeat2, Search, Trash2 } from "lucide-react";
+import { ArrowLeft, Layers, Pencil, Plus, Receipt, Repeat2, Search, Trash2 } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { currentUserId, SESSION_EXPIRED } from "@/lib/session";
 import { NADA_GRAVADO } from "@/lib/erros";

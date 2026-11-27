@@ -14,7 +14,7 @@ import {
   Power,
   Repeat2,
   Trash2,
-} from "lucide-react";
+} from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { criarFilaPorChave } from "@/lib/filaPorChave";
 import { temCache, useEstadoCacheado } from "@/lib/cachePagina";

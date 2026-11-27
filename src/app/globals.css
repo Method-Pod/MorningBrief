@@ -1024,6 +1024,21 @@ body::before {
 }
 
 /*
+ * Os icones proprios (src/components/icones.tsx) herdam do <svg> a espessura
+ * e o preenchimento.
+ *
+ * O pacote gerado grava `stroke-width` e `fill="none"` em cada traco, como
+ * atributo. Atributo de apresentacao perde para qualquer regra de CSS, entao
+ * esta regra faz o traco seguir o <svg>: `strokeWidth={3}` engrossa o check do
+ * checklist, `fill-warn` enche a estrela. O veu e os pontos trazem a cor no
+ * `style` do proprio elemento, que vence esta regra -- por isso eles nao somem.
+ */
+svg.mb-ic > :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  stroke-width: inherit;
+  fill: inherit;
+}
+
+/*
  * A selecao de texto na cor do app, e nao no azul do sistema.
  *
  * O par e o mesmo do botao (accent com a tinta dele), entao o contraste ja

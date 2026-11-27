@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BookOpen, ImagePlus, Loader2, Star, Trash2 } from "lucide-react";
+import { BookOpen, ImagePlus, Loader2, Star, Trash2 } from "@/components/icones";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cx } from "./ui";
 import { imagemReduzida, voltarAoOriginal } from "@/lib/imagem";
