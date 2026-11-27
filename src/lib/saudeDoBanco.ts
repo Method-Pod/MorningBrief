@@ -55,6 +55,10 @@ export const ARQUIVOS_SQL: ArquivoSql[] = [
   { arquivo: "ABATIDAS.sql", sondas: [{ tabela: "bills", colunas: ["paid_amount"] }] },
   { arquivo: "AULAS.sql", sondas: [{ tabela: "lessons" }] },
   { arquivo: "AULAS-EXTRAS.sql", sondas: [{ tabela: "lesson_goals" }] },
+  {
+    arquivo: "CALENDARIO-IPHONE.sql",
+    sondas: [{ tabela: "agenda_links" }, { tabela: "calendarios_externos" }],
+  },
   { arquivo: "CANAIS.sql", sondas: [{ tabela: "channels" }] },
   { arquivo: "CAPAS.sql", sondas: [{ balde: "capas" }] },
   {

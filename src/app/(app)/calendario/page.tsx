@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Link2,
   ListChecks,
   MapPin,
   Pencil,
@@ -56,6 +57,8 @@ import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
 import { Contador } from "@/components/Contador";
 import { MenuSuspenso } from "@/components/MenuSuspenso";
 import { SeletorDeData } from "@/components/SeletorDeData";
+import { ConectarIphone } from "@/components/ConectarIphone";
+import type { EventoExterno } from "@/lib/lerCalendario";
 
 const MONTHS = [
   "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
@@ -131,6 +134,11 @@ export default function CalendarioPage() {
   const [form, setForm] = React.useState(blank(today));
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState("");
+  /* Calendário > iPhone, e os eventos dos calendários do iCloud (só ver). */
+  const [iphone, setIphone] = React.useState(false);
+  const [externos, setExternos] = React.useState<EventoExterno[]>([]);
+  const [errosExternos, setErrosExternos] = React.useState<{ nome: string; erro: string }[]>([]);
+  const [versaoExternos, setVersaoExternos] = React.useState(0);
   const confirm = useConfirm();
   const notice = useNotice();
 
@@ -170,20 +178,21 @@ export default function CalendarioPage() {
   const index = React.useMemo(() => {
     const map = new Map<
       string,
-      { events: CalendarEvent[]; bills: Bill[]; tasks: Task[] }
+      { events: CalendarEvent[]; bills: Bill[]; tasks: Task[]; externos: EventoExterno[] }
     >();
     const put = (iso: string) => {
-      if (!map.has(iso)) map.set(iso, { events: [], bills: [], tasks: [] });
+      if (!map.has(iso)) map.set(iso, { events: [], bills: [], tasks: [], externos: [] });
       return map.get(iso)!;
     };
     events.forEach((e) => put(localDay(e.start_at)).events.push(e));
+    externos.forEach((e) => e.dias.forEach((d) => put(d).externos.push(e)));
     bills.forEach((b) => put(b.due_date.slice(0, 10)).bills.push(b));
     tasks.forEach((t) => {
       /* Arquivada não tem prazo correndo: fica fora da grade. */
       if (t.due_date && !estaArquivada(t)) put(t.due_date.slice(0, 10)).tasks.push(t);
     });
     return map;
-  }, [events, bills, tasks]);
+  }, [events, bills, tasks, externos]);
 
   const grid = React.useMemo(() => {
     const first = new Date(cursor.y, cursor.m, 1);
@@ -209,6 +218,30 @@ export default function CalendarioPage() {
     }
     return cells;
   }, [cursor]);
+
+  /*
+   * Os eventos dos calendários do iPhone para as semanas na tela.
+   *
+   * Depois de pintar e por fora do cache da página: vêm de outro servidor,
+   * passando pelo nosso, e podem demorar. A grade aparece com o que é daqui
+   * e os do iPhone chegam em seguida. Trocar de mês cancela a busca anterior.
+   */
+  const deExternos = grid[0]?.iso;
+  const ateExternos = grid[grid.length - 1]?.iso;
+  React.useEffect(() => {
+    if (!deExternos || !ateExternos) return;
+    const ctrl = new AbortController();
+    fetch(`/api/calendarios-externos?de=${deExternos}&ate=${ateExternos}`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : { eventos: [], erros: [] }))
+      .then((j: { eventos?: EventoExterno[]; erros?: { nome: string; erro: string }[] }) => {
+        setExternos(j.eventos ?? []);
+        setErrosExternos(j.erros ?? []);
+      })
+      .catch(() => {
+        /* cancelada pela troca de mês, ou sem rede: a grade fica com o que é daqui */
+      });
+    return () => ctrl.abort();
+  }, [deExternos, ateExternos, versaoExternos]);
 
   const monthStats = React.useMemo(() => {
     const prefix = `${cursor.y}-${pad(cursor.m + 1)}`;
@@ -413,7 +446,7 @@ export default function CalendarioPage() {
     setSelected(today);
   };
 
-  const day = index.get(selected) ?? { events: [], bills: [], tasks: [] };
+  const day = index.get(selected) ?? { events: [], bills: [], tasks: [], externos: [] };
 
   if (loading) return <EsqueletoPagina blocos={2} />;
 
@@ -447,6 +480,10 @@ export default function CalendarioPage() {
               Recorrentes
             </Button>
           </Link>
+          <Button onClick={() => setIphone(true)}>
+            <Link2 size={15} />
+            iPhone
+          </Button>
           <Button variant="primary" onClick={() => startNew(selected)}>
             <Plus size={15} />
             Novo evento
@@ -509,6 +546,10 @@ export default function CalendarioPage() {
                 (t) => t.status !== "done"
               );
               const evs = data?.events ?? [];
+              const doIphone = data?.externos ?? [];
+              const total = evs.length + doIphone.length;
+              /* Os daqui primeiro: são os que dá para abrir e editar. */
+              const visiveisDoIphone = doIphone.slice(0, Math.max(0, 2 - evs.length));
 
               return (
                 <button
@@ -552,9 +593,18 @@ export default function CalendarioPage() {
                         <span className="truncate">{e.title}</span>
                       </div>
                     ))}
-                    {evs.length > 2 && (
+                    {visiveisDoIphone.map((e) => (
+                      <div
+                        key={e.id}
+                        className="flex items-center gap-1 truncate rounded-full border border-line-soft px-1.5 py-0.5 text-[9.5px] font-medium text-fg-mute sm:text-[10.5px]"
+                      >
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full border border-brand-400" />
+                        <span className="truncate">{e.titulo}</span>
+                      </div>
+                    ))}
+                    {total > 2 && (
                       <p className="px-1 text-[9px] text-fg-mute">
-                        +{evs.length - 2} evento{evs.length - 2 > 1 ? "s" : ""}
+                        +{total - 2} evento{total - 2 > 1 ? "s" : ""}
                       </p>
                     )}
                   </div>
@@ -584,6 +634,11 @@ export default function CalendarioPage() {
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-brand-500" /> evento
             </span>
+            {externos.length > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full border border-brand-400" /> do iPhone
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
               <Wallet size={10} className="text-warn" /> conta a vencer
             </span>
@@ -594,6 +649,19 @@ export default function CalendarioPage() {
               duplo clique num dia cria evento
             </span>
           </div>
+          {errosExternos.length > 0 && (
+            <p className="border-t border-line-soft px-4 py-2.5 text-[11px] text-warn">
+              Não carregou do iPhone:{" "}
+              {errosExternos.map((e) => `${e.nome} (${e.erro})`).join(", ")}.{" "}
+              <button
+                type="button"
+                onClick={() => setIphone(true)}
+                className="font-semibold underline underline-offset-2"
+              >
+                ver o link
+              </button>
+            </p>
+          )}
         </Card>
 
         {/* ------------------------------ painel do dia ------------------------------ */}
@@ -622,7 +690,7 @@ export default function CalendarioPage() {
                 <CalendarDays size={10} />
                 Eventos
               </p>
-              {day.events.length === 0 ? (
+              {day.events.length === 0 && day.externos.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-line-soft py-5 text-center text-[11px] text-fg-mute">
                   Nenhum evento
                 </p>
@@ -685,6 +753,37 @@ export default function CalendarioPage() {
                           {e.description}
                         </p>
                       )}
+                    </div>
+                  ))}
+                  {day.externos.map((e) => (
+                    <div
+                      key={e.id}
+                      className="rounded-xl border border-dashed border-line bg-ink-900/40 p-3"
+                    >
+                      <div className="flex min-w-0 items-start gap-2">
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full border border-brand-400" />
+                        <div className="min-w-0">
+                          <p className="truncate text-[13px] font-medium">{e.titulo}</p>
+                          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[10.5px] text-fg-mute tnum">
+                            {e.diaInteiro ? (
+                              "Dia inteiro"
+                            ) : (
+                              <span className="inline-flex items-center gap-1">
+                                <Clock size={9} />
+                                {localTime(e.inicio)}
+                                {e.fim && ` – ${localTime(e.fim)}`}
+                              </span>
+                            )}
+                            {e.local && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin size={9} />
+                                {e.local}
+                              </span>
+                            )}
+                            <span>· {e.calendario}</span>
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -772,6 +871,7 @@ export default function CalendarioPage() {
             )}
 
             {day.events.length === 0 &&
+              day.externos.length === 0 &&
               day.bills.length === 0 &&
               day.tasks.length === 0 && (
                 <Empty
@@ -866,7 +966,9 @@ export default function CalendarioPage() {
               hint={
                 form.recurrence === "none"
                   ? undefined
-                  : "Preenche o mês atual e o próximo. A cada dia a janela avança sozinha."
+                  : form.recurrence === "yearly"
+                    ? "Cada ano entra no calendário sozinho quando faltar até dois meses."
+                    : "Preenche o mês atual e o próximo. A cada dia a janela avança sozinha."
               }
             >
               <Select
@@ -937,6 +1039,11 @@ export default function CalendarioPage() {
         </form>
       </Modal>
 
+      <ConectarIphone
+        open={iphone}
+        onClose={() => setIphone(false)}
+        aoMudar={() => setVersaoExternos((v) => v + 1)}
+      />
       {confirm.node}
       {notice.node}
     </div>

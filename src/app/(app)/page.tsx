@@ -93,6 +93,7 @@ const REPETE: Record<string, string> = {
   weekly: "toda semana",
   biweekly: "a cada 2 semanas",
   monthly: "todo mês",
+  yearly: "todo ano",
 };
 
 export default function HomePage() {

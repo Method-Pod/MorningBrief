@@ -233,13 +233,14 @@ export type CalendarEvent = {
   cancelado?: boolean | null;
 };
 
-export type EventRecurrence = "none" | "weekly" | "biweekly" | "monthly";
+export type EventRecurrence = "none" | "weekly" | "biweekly" | "monthly" | "yearly";
 
 export const EVENT_RECURRENCE_LABEL: Record<EventRecurrence, string> = {
   none: "Não repete",
   weekly: "Toda semana",
   biweekly: "A cada 15 dias",
   monthly: "Todo mês",
+  yearly: "Todo ano",
 };
 
 /**

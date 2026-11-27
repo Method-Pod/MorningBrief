@@ -425,3 +425,72 @@ test("recorrente gera a demanda com o cliente e o projeto do cadastro", async ()
   assert.equal(t.cliente_id, "c1");
   assert.equal(t.projeto_id, "p1");
 });
+
+test("anual repete no mesmo dia, de doze em doze meses", () => {
+  const o = ocorrenciasDeEvento({
+    inicio: "2026-03-10T15:00:00.000Z",
+    fim: "2026-03-10T16:00:00.000Z",
+    recorrencia: "yearly",
+    limite: new Date("2028-12-31T23:59:59Z"),
+  });
+  assert.deepEqual(
+    o.map((x) => x.start_at),
+    ["2027-03-10T15:00:00.000Z", "2028-03-10T15:00:00.000Z"]
+  );
+  assert.equal(o[0].end_at, "2027-03-10T16:00:00.000Z", "a duracao vai junto");
+});
+
+test("anual de 29 de fevereiro cai no 28 quando o ano nao e bissexto", () => {
+  const o = ocorrenciasDeEvento({
+    inicio: "2028-02-29T15:00:00.000Z",
+    fim: null,
+    recorrencia: "yearly",
+    limite: new Date("2032-03-31T23:59:59Z"),
+  });
+  const dias = o.map((x) => {
+    const d = new Date(x.start_at);
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  });
+  assert.deepEqual(dias, ["2029-2-28", "2030-2-28", "2031-2-28", "2032-2-29"]);
+});
+
+test("anual fora da janela ainda nao gera nada", () => {
+  /* A janela vai ate o fim do mes seguinte: o ano que vem so entra perto. */
+  const o = ocorrenciasDeEvento({
+    inicio: "2026-11-20T15:00:00.000Z",
+    fim: null,
+    recorrencia: "yearly",
+    limite: fimDaJanelaDeEventos("2026-11-27"),
+  });
+  assert.deepEqual(o, []);
+});
+
+test("mensal das 22h no fim do mes cai no mesmo dia rodando em UTC ou em Sao Paulo", () => {
+  /* 30/jan 22h em Sao Paulo e 31/jan 01h em UTC. O cron da Vercel roda em
+     UTC e calculava abril no dia 30 de UTC -- 29/abr 22h em Sao Paulo. */
+  const o = ocorrenciasDeEvento({
+    inicio: "2026-01-31T01:00:00.000Z",
+    fim: "2026-01-31T02:00:00.000Z",
+    recorrencia: "monthly",
+    limite: new Date("2026-05-15T00:00:00Z"),
+  });
+  assert.deepEqual(
+    o.map((x) => x.start_at),
+    [
+      "2026-03-01T01:00:00.000Z", // 28/fev 22h
+      "2026-03-31T01:00:00.000Z", // 30/mar 22h
+      "2026-05-01T01:00:00.000Z", // 30/abr 22h
+    ]
+  );
+  assert.equal(o[2].end_at, "2026-05-01T02:00:00.000Z");
+});
+
+test("semanal das 23h continua no mesmo dia da semana em Sao Paulo", () => {
+  const o = ocorrenciasDeEvento({
+    inicio: "2026-11-27T02:00:00.000Z", // qui 26/nov 23h
+    fim: null,
+    recorrencia: "weekly",
+    limite: new Date("2026-12-11T00:00:00Z"),
+  });
+  assert.deepEqual(o.map((x) => x.start_at), ["2026-12-04T02:00:00.000Z"]);
+});

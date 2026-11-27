@@ -12,7 +12,8 @@
  * Ficam de fora, de propósito: `push_assinaturas` (os endereços de
  * notificação de cada aparelho, com as chaves de cada um -- o aparelho se
  * inscreve de novo), `chaves_do_claude` (impressões digitais de chaves de
- * acesso, que não devem passear num arquivo baixado) e `app_erros` (registro
+ * acesso, que não devem passear num arquivo baixado), `agenda_links` (idem: a
+ * impressão digital do link que o iPhone assina) e `app_erros` (registro
  * técnico, não dado da pessoa).
  */
 export const TABELAS_DO_APP = [
@@ -44,7 +45,8 @@ export const TABELAS_DO_APP = [
   "channels",
   "registro_do_dia",
   "modelos_de_demanda",
+  "calendarios_externos",
 ] as const;
 
 /** As que o código consulta e que, de propósito, não entram na cópia. */
-export const TABELAS_FORA_DA_COPIA = ["push_assinaturas", "app_erros", "chaves_do_claude"] as const;
+export const TABELAS_FORA_DA_COPIA = ["push_assinaturas", "app_erros", "chaves_do_claude", "agenda_links"] as const;

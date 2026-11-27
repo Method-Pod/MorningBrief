@@ -3,6 +3,7 @@ import type { Bill, CalendarEvent, EventRecurrence, RecurringTask } from "./type
 import { isDueOn } from "./recurring";
 import { todayISO } from "./format";
 import { diaDeManutencao } from "./viradaDoDia";
+import { daParede, diaNaParede, diasNoMes, naParede } from "./relogioSP";
 
 const DIA = 86_400_000;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -390,7 +391,7 @@ export function ocorrenciasDeEvento({
   fim: string | null;
   recorrencia: EventRecurrence;
   limite: Date;
-  /** No mensal, o dia em que a série cai; ausente = o dia da partida. */
+  /** No mensal e no anual, o dia em que a série cai; ausente = o dia da partida. */
   diaDoMes?: number;
 }): { start_at: string; end_at: string | null }[] {
   if (recorrencia === "none") return [];
@@ -398,26 +399,27 @@ export function ocorrenciasDeEvento({
   const base = new Date(inicio);
   const duracao = fim ? new Date(fim).getTime() - base.getTime() : null;
   const saida: { start_at: string; end_at: string | null }[] = [];
+  /* A conta é no relógio de São Paulo, e não no fuso de quem roda: o cron da
+     Vercel roda em UTC, e ali o evento das 22h já é do dia seguinte. Ver
+     lib/relogioSP. */
+  const p = naParede(base);
 
   /* Teto de segurança: a janela é de dois meses, então nenhuma regra passa de
-     ~10 ocorrências. Sem ele, uma data de partida inválida daria laço infinito. */
+     ~10 ocorrências (o link do iPhone projeta um ano: 52 no semanal). Sem ele,
+     uma data de partida inválida daria laço infinito. */
   for (let n = 1; n <= 64; n++) {
     let proximo: Date;
-    if (recorrencia === "monthly") {
-      const alvo = new Date(base);
-      alvo.setDate(1);
-      alvo.setMonth(base.getMonth() + n);
-      const ultimoDia = new Date(
-        alvo.getFullYear(),
-        alvo.getMonth() + 1,
-        0
-      ).getDate();
-      alvo.setDate(Math.min(diaDoMes ?? base.getDate(), ultimoDia));
-      alvo.setHours(base.getHours(), base.getMinutes(), 0, 0);
-      proximo = alvo;
+    if (recorrencia === "monthly" || recorrencia === "yearly") {
+      /* O anual é o mensal de doze em doze: mesmo dia, encolhido quando o mês
+         é curto -- 29 de fevereiro vira 28 no ano que não é bissexto. */
+      const alvo = p.mes - 1 + (recorrencia === "yearly" ? 12 * n : n);
+      const ano = p.ano + Math.floor(alvo / 12);
+      const mes = (alvo % 12) + 1;
+      const dia = Math.min(diaDoMes ?? p.dia, diasNoMes(ano, mes));
+      proximo = daParede(ano, mes, dia, p.hora, p.minuto);
     } else {
       const passo = recorrencia === "biweekly" ? 14 : 7;
-      proximo = new Date(base.getTime() + n * passo * DIA);
+      proximo = daParede(p.ano, p.mes, p.dia + n * passo, p.hora, p.minuto, p.segundo, p.ms);
     }
 
     if (proximo > limite) break;
@@ -477,7 +479,7 @@ export async function estenderEventosRecorrentes(
     const atual = ultima.get(e.series_id);
     if (!atual || e.start_at > atual.start_at) ultima.set(e.series_id, e);
     const lista = datas.get(e.series_id) ?? [];
-    lista.push(paraISO(new Date(e.start_at)));
+    lista.push(diaNaParede(new Date(e.start_at)));
     datas.set(e.series_id, lista);
   });
 
@@ -490,8 +492,8 @@ export async function estenderEventosRecorrentes(
       /* Mesmo cuidado das contas fixas: a última do dia 31 pode ter caído
          em 30 ou 28, e partir dela perderia o 31 para sempre. */
       diaDoMes:
-        e.recurrence === "monthly"
-          ? diaDaSerie(datas.get(e.series_id!) ?? [], paraISO(new Date(e.start_at)))
+        e.recurrence === "monthly" || e.recurrence === "yearly"
+          ? diaDaSerie(datas.get(e.series_id!) ?? [], diaNaParede(new Date(e.start_at)))
           : undefined,
     }).map((o) => ({
       user_id: e.user_id,
