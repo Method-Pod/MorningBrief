@@ -319,6 +319,8 @@ export default function DemandasPage() {
     });
     setItens(porDemanda);
     setLoading(false);
+    /* O menu do topo reconta o que espera aqui. Ver contadoresDoMenu. */
+    window.dispatchEvent(new Event("mb:contadores"));
   }, [supabase, setCadastro, setProjetos]);
 
   React.useEffect(() => {

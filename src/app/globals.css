@@ -116,12 +116,14 @@
    */
   --apertar: 0.97;
 
-  /* O titulo grande e compacto da referencia: Urbanist 600, entrelinha
-     curta para duas linhas de titulo lerem como um bloco so. */
+  /* O titulo grande e LEVE do estilo clean: Urbanist 400 com tracking
+     negativo, entrelinha curta para duas linhas lerem como um bloco so. O
+     peso leve e o que separa o titulo do resto: grande e fino, em vez de
+     grande e pesado como os rotulos. */
   --titulo-tam: 40px;
-  --titulo-peso: 600;
-  --titulo-tracking: -0.025em;
-  --titulo-leading: 1.05;
+  --titulo-peso: 400;
+  --titulo-tracking: -0.04em;
+  --titulo-leading: 1.04;
 }
 
 /* ============================================================
@@ -257,11 +259,11 @@
    * duas cores. Acima disso o pé começa a parecer outra tinta, e o botão fica
    * com cara de ter uma sombra pintada dentro.
    */
-  --a-degrade: linear-gradient(
-    180deg,
-    var(--a),
-    color-mix(in srgb, var(--a) 90%, #000)
-  );
+  /* Chapado, a pedido dele (identidade clean do estilo Mongarde: cor solida,
+     sem degrade decorativo). Continua sendo uma imagem para todo
+     `bg-[image:var(--a-degrade)]` do app seguir valendo -- so que de uma cor
+     so. Voltar ao degrade e trocar esta linha. */
+  --a-degrade: linear-gradient(var(--a), var(--a));
 
   /*
    * A paleta de RÓTULO: as seis cores que marcam uma anotação, um cartão de
@@ -296,11 +298,17 @@
    * (modal, menu, a barra de navegacao), que precisa ser lido sobre qualquer
    * coisa e por isso e quase opaco e desfoca o que esta atras.
    */
-  --vidro: rgb(255 255 255 / 0.5);
-  --vidro-forte: rgb(255 255 255 / 0.78);
-  --vidro-borda: rgb(255 255 255 / 0.78);
-  --vidro-brilho: rgb(255 255 255 / 0.9);
-  --vidro-sombra: 0 30px 60px -32px rgb(46 22 92 / 0.3), 0 1px 2px rgb(46 22 92 / 0.05);
+  /* Quase sólido, a pedido dele (o "vidro limpo"): o estilo clean do teste
+     com o fundo de manchas do app aparecendo de leve atrás. Em 0,5 o texto
+     dos cartões disputava com as manchas; em 0,84 a mancha vira cor, não
+     ruído. */
+  --vidro: #ffffff;
+  --vidro-forte: rgb(255 255 255 / 0.96);
+  /* Borda quase invisível e sombra larga e fraca: a profundidade do estilo
+     clean, no lugar do fio de luz e da sombra longa do vidro. */
+  --vidro-borda: rgb(46 22 92 / 0.07);
+  --vidro-brilho: rgb(255 255 255 / 0);
+  --vidro-sombra: 0 1px 2px rgb(46 22 92 / 0.04), 0 12px 30px -16px rgb(46 22 92 / 0.18);
 
   /* O fundo: tres manchas de cor e um veu por cima, que juntos fazem o papel
      da foto desfocada da referencia -- em CSS, sem imagem para baixar. */
@@ -573,11 +581,11 @@
     --rot-slate: #808a91;
     --cartao-borda: var(--a-line);
 
-    --vidro: rgb(22 18 32 / 0.5);
-    --vidro-forte: rgb(26 22 37 / 0.82);
-    --vidro-borda: rgb(255 255 255 / 0.13);
-    --vidro-brilho: rgb(255 255 255 / 0.1);
-    --vidro-sombra: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+    --vidro: #1b1725;
+    --vidro-forte: rgb(34 29 46 / 0.96);
+    --vidro-borda: rgb(255 255 255 / 0.07);
+    --vidro-brilho: rgb(255 255 255 / 0.03);
+    --vidro-sombra: 0 14px 32px -18px rgb(0 0 0 / 0.7);
 
     --fundo-1: rgb(126 40 231 / 0.42);
     --fundo-2: rgb(177 65 255 / 0.2);
@@ -728,11 +736,11 @@
   --rot-slate: #808a91;
   --cartao-borda: var(--a-line);
 
-  --vidro: rgb(22 18 32 / 0.5);
-  --vidro-forte: rgb(26 22 37 / 0.82);
-  --vidro-borda: rgb(255 255 255 / 0.13);
-  --vidro-brilho: rgb(255 255 255 / 0.1);
-  --vidro-sombra: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+  --vidro: #1b1725;
+  --vidro-forte: rgb(34 29 46 / 0.96);
+  --vidro-borda: rgb(255 255 255 / 0.07);
+  --vidro-brilho: rgb(255 255 255 / 0.03);
+  --vidro-sombra: 0 14px 32px -18px rgb(0 0 0 / 0.7);
 
   --fundo-1: rgb(126 40 231 / 0.42);
   --fundo-2: rgb(177 65 255 / 0.2);
@@ -826,7 +834,7 @@
   --color-violeta: var(--cor-violeta);
   --color-sobre-cor: var(--tinta-cor);
 
-  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, -apple-system,
+  --font-sans: var(--font-marca), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
 
   /*
@@ -885,35 +893,17 @@ body {
  * A camada de cima e o veu: escurece (ou clareia) por igual, para as manchas
  * darem cor sem tirar o contraste do texto dos cartoes.
  */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -10%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    var(--fundo-veu),
-    radial-gradient(40% 36% at 16% 18%, var(--fundo-1), transparent 72%),
-    radial-gradient(36% 32% at 84% 14%, var(--fundo-2), transparent 72%),
-    radial-gradient(50% 44% at 64% 90%, var(--fundo-3), transparent 74%),
-    var(--a-bg);
-  will-change: transform;
-  /* Entra com zoom e assenta, como a foto da referencia; depois deriva
-     devagar para o fundo nunca ficar parado. */
-  animation:
-    assenta 2.8s cubic-bezier(0.16, 1, 0.3, 1) both,
-    deriva 46s ease-in-out 2.8s infinite alternate;
-}
 /*
- * No telefone e em tela de toque o fundo assenta e para: a deriva sem fim é
- * trabalho de placa de vídeo o tempo todo, e no celular isso é bateria. No
- * computador, onde ela não custa nada que se perceba, continua.
+ * Fundo liso, a pedido dele: a lavanda (no escuro, o roxo-noite) de
+ * `--a-bg`, sem as manchas de cor animadas que ficavam aqui. Foi a parte mais
+ * marcante da identidade clean do teste -- a cor fica nos cartões e no que é
+ * dado, e não no fundo. O `body` já pinta `--a-bg`; este pseudo-elemento não
+ * desenha mais nada.
  */
-@media (hover: none), (max-width: 1023px) {
-  body::before {
-    animation: assenta 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+body::before {
+  content: none;
 }
+
 @keyframes assenta {
   from {
     transform: scale(1.14);
@@ -958,6 +948,16 @@ body::before {
 }
 .anel-desenha {
   animation: anel 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
+}
+
+/* O arco da pílula corre do zero até o valor (`pathLength` 100). */
+@keyframes medidor-arco {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.medidor-arco {
+  animation: medidor-arco 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
 }
 
 /* Barra que cresce da esquerda. */
@@ -1136,7 +1136,8 @@ svg.mb-ic > :is(path, circle, rect, line, polyline, polygon, ellipse) {
 @utility card {
   background: var(--vidro);
   border: 1px solid var(--vidro-borda);
-  border-radius: 1.375rem;
+  /* 24px: o raio grande do estilo clean (cartões de 20 a 26px). */
+  border-radius: 1.5rem;
   box-shadow: inset 0 1px 0 var(--vidro-brilho), var(--vidro-sombra);
 }
 
@@ -1177,12 +1178,25 @@ svg.mb-ic > :is(path, circle, rect, line, polyline, polygon, ellipse) {
   /* Cresce com a tela ate o tamanho cheio, como o titulo da referencia. */
   /* Em rem direto: `calc(40px / 16 * 1rem)` multiplica duas medidas, o
      navegador descarta a regra e o titulo caia para 16px. */
-  font-size: clamp(1.875rem, 4.2vw, 2.5rem);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
   font-weight: var(--titulo-peso);
   letter-spacing: var(--titulo-tracking);
   line-height: var(--titulo-leading);
 }
 
+
+/*
+ * O número grande do estilo clean: leve, apertado e com algarismos de largura
+ * fixa. "R$ 3,4 mil" em peso 400 lê como o dado principal do cartão sem
+ * gritar; o contexto vai ao lado, pequeno e cinza. O tamanho fica com quem
+ * usa (cada cartão tem o seu).
+ */
+@utility numero {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
 
 /*
  * Camada própria para a barra lateral fixa.

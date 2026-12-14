@@ -2,10 +2,7 @@
 
 import * as React from "react";
 import {
-  AlertCircle,
   ArrowRight,
-  Building2,
-  CalendarDays,
   Pencil,
   Repeat2,
   Trash2,
@@ -113,6 +110,22 @@ export function CartaoDeDemanda({
   const feitos = itens.filter((i) => i.done).length;
   const late = t.status !== "done" && t.due_date && daysUntil(t.due_date) < 0;
   const isToday = t.due_date?.slice(0, 10) === todayISO();
+  /*
+   * O prazo como pílula, como no cartão do estilo clean: a cor diz a situação
+   * antes de ler a data. Atrasada no vermelho (com quantos dias), hoje no
+   * âmbar, concluída no verde (com quando foi feita), o resto neutro.
+   */
+  const hora = horaCurta(t.due_time);
+  const prazo: { tom: "neg" | "warn" | "pos" | "neutral"; texto: string } | null =
+    t.status === "done"
+      ? { tom: "pos", texto: quandoFeita(t.completed_at) }
+      : !t.due_date
+        ? null
+        : late
+          ? { tom: "neg", texto: `atrasada ${-daysUntil(t.due_date)}d` }
+          : isToday
+            ? { tom: "warn", texto: hora ? `hoje · ${hora}` : "hoje" }
+            : { tom: "neutral", texto: hora ? `${dateBR(t.due_date).slice(0, 5)} · ${hora}` : dateBR(t.due_date) };
   /* A coluna seguinte, para o menu dizer PARA ONDE vai em vez de "avançar".
      Na última não há para onde, e o item some. */
   const proxima = COLUNAS_DO_QUADRO[COLUNAS_DO_QUADRO.indexOf(t.status) + 1] ?? null;
@@ -124,31 +137,24 @@ export function CartaoDeDemanda({
          por um deslocamento de 2px, que o compositor resolve e que não empurra
          o conteúdo como mudar espessura de borda fazia. */
       style={{ "--i": indice } as React.CSSProperties}
-      /* Tingido pela cor da coluna (`--tom`, escrito nela), como os cartões
-         do quadro da referência: a cor diz em que etapa ele está antes de
-         ler o nome da coluna. Fora do quadro, sem `--tom`, é vidro puro. */
-      className="group entra levanta cursor-grab rounded-[18px] border border-[color-mix(in_srgb,var(--tom,transparent)_38%,var(--vidro-borda))] bg-[color-mix(in_srgb,var(--tom,transparent)_20%,var(--vidro))] p-4 shadow-[inset_0_1px_0_var(--vidro-brilho)] active:cursor-grabbing"
+      /* O cartão limpo do estilo clean: superfície quase sólida e só um
+         toque da cor da coluna (`--tom`), para a etapa continuar legível sem
+         o cartão inteiro tingido. Fora do quadro, sem `--tom`, é vidro puro. */
+      className="group entra levanta cursor-grab rounded-[18px] border border-[var(--vidro-borda)] bg-[color-mix(in_srgb,var(--tom,transparent)_7%,var(--vidro-forte))] p-4 shadow-[inset_0_1px_0_var(--vidro-brilho),0_8px_22px_-16px_rgb(46_22_92/0.35)] active:cursor-grabbing"
     >
       <div className="flex items-start justify-between gap-1.5">
         <p
           className={cx(
-            "min-w-0 flex-1 text-[13px] font-medium leading-snug",
+            "min-w-0 flex-1 text-[14px] font-semibold leading-snug text-fg",
             t.status === "done" && "text-fg-mute line-through"
           )}
         >
           {t.title}
         </p>
         {/*
-          Um ponto de entrada, e não três ícones.
-
-          Eram avançar, editar e excluir soltos no canto: três ícones cinzas do
-          mesmo tamanho, que só se distinguem lendo o balãozinho. No telefone,
-          onde não há hover, ficavam visíveis sempre e disputavam a largura com
-          o título — o mesmo motivo que já tinha levado as linhas de lista para
-          o MenuSuspenso.
-
-          `onPointerDown` parado aqui: o cartão inteiro é a alça do arrasto, e
-          sem isto abrir o menu começava a arrastar a demanda junto.
+          Um ponto de entrada, e não três ícones: avançar, editar, arquivar e
+          excluir no mesmo menu. `onPointerDown` parado aqui: o cartão inteiro é
+          a alça do arrasto, e sem isto abrir o menu arrastava a demanda junto.
         */}
         <div
           onPointerDown={(e) => e.stopPropagation()}
@@ -187,21 +193,34 @@ export function CartaoDeDemanda({
         </div>
       </div>
 
+      {/* De quem é, logo abaixo do título e com a bolinha, como no estilo
+          clean. Continua sendo o filtro: tocar mostra só aquele cliente. */}
+      {t.client && (
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => onClient(t.client)}
+          title={`Ver só ${t.client}`}
+          className="mt-1 flex max-w-full items-center gap-1.5 rounded-md text-[12px] text-fg-mute transition-colors hover:text-brand-400"
+        >
+          <i aria-hidden className="h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--tom,var(--a))]" />
+          <span className="truncate-livre">{t.client}</span>
+        </button>
+      )}
+
       {t.description && (
-        <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-fg-mute">
+        <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-fg-mute">
           {t.description}
         </p>
       )}
 
       {/*
-        Checklist no próprio cartão, com o progresso acima.
-
-        Marcar é um clique, sem abrir modal e sem salvar: o ciclo real é fazer
-        um corte e riscar. Se exigisse editar a demanda, o checklist viraria
-        trabalho em vez de atalho.
+        Checklist no próprio cartão, com o progresso acima. Marcar é um
+        clique, sem abrir modal e sem salvar: o ciclo real é fazer um corte e
+        riscar.
       */}
       {itens.length > 0 && (
-        <div className="mt-2">
+        <div className="mt-2.5">
           <ProgressoChecklist feitos={feitos} total={itens.length} />
           <ListaDeItens
             itens={itens}
@@ -212,99 +231,45 @@ export function CartaoDeDemanda({
       )}
 
       {/*
-        O rodapé tem UMA pastilha e o resto em voz baixa.
-
-        Antes eram duas pastilhas cheias (prioridade e "recorrente") mais três
-        textos de tamanhos e cores diferentes. No claro davam três roxos na
-        mesma linha — prioridade média, "recorrente" e o chip de link —, e
-        quando tudo grita nada é destaque. Agora:
-
-        - a prioridade é a única pastilha, porque é o único juízo ali; o resto
-          são fatos;
-        - "recorrente" perde a palavra e vira o glifo ↻ ao lado da data: é
-          procedência, não rótulo, e a palavra se repetia em todo cartão;
-        - cliente, link e data falam no mesmo tamanho e na mesma tinta, e cada
-          um começa pelo seu ícone — é o ícone que separa, não a cor;
-        - a data vai para a direita. O rodapé passa a ter dois pontos de
-          ancoragem fixos (de quem é, à esquerda; para quando, à direita) em
-          vez de uma fila que muda de ordem conforme o cartão tem ou não link.
-
-        O fio acima separa o que a demanda É do que se sabe sobre ela.
+        O rodapé: o prazo e a prioridade em pílulas, e a procedência em voz
+        baixa. O prazo é a pílula com bolinha (situação); a prioridade fica
+        sem bolinha (juízo), para as duas não se confundirem.
       */}
-      <div className="mt-3 border-t border-line-soft pt-2.5">
-      <div className="flex items-start gap-2">
-        {/*
-          Duas zonas, e só a da esquerda quebra linha.
-
-          Numa fila única, um nome de cliente comprido empurrava a data para
-          uma terceira linha e o rodapé ficava mais alto que o conteúdo do
-          cartão. Agora a data fica presa no canto direito e é o nome que
-          desce — ele é o item elástico, ela é a âncora.
-        */}
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
-        {/* Concluída não tem urgência: a prioridade vira cinza. Laranja ou
-            vermelho num cartão já riscado pedem atenção para o que acabou. */}
-        <Badge tone={tomDaPrioridade(t)}>
-          {PRIORITY_LABEL[t.priority]}
-        </Badge>
-        {t.client && (
-          <button
-            type="button"
-            onClick={() => onClient(t.client)}
-            title={`Ver só ${t.client}`}
-            className={cx(FATO, "max-w-full hover:bg-ink-750 hover:text-brand-400")}
-          >
-            <Building2 size={10} className="shrink-0" />
-            <span className="truncate-livre">{t.client}</span>
-          </button>
-        )}
-        </div>
-
-        <span className="flex shrink-0 items-center gap-1.5 pt-0.5">
+      {(prazo || t.origin_id || t.priority) && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line-soft pt-2.5">
+          {prazo && (
+            <Badge tone={prazo.tom} ponto className="tnum">
+              {prazo.texto}
+            </Badge>
+          )}
+          <Badge tone={tomDaPrioridade(t)}>{PRIORITY_LABEL[t.priority]}</Badge>
           {t.origin_id && (
             <span
               title="Gerada por uma recorrência"
-              className="text-[var(--recorrente-txt)]"
+              className="ml-auto text-[var(--recorrente-txt)]"
             >
-              <Repeat2 size={11} />
+              <Repeat2 size={12} />
             </span>
           )}
-          {t.due_date && (
-            <span
-              className={cx(
-                FATO,
-                "tnum",
-                late ? "text-neg" : isToday ? "text-warn" : "text-fg-mute"
-              )}
-            >
-              {late ? <AlertCircle size={10} /> : <CalendarDays size={10} />}
-              {isToday ? "hoje" : dateBR(t.due_date)}
-              {/* A hora vem colada na data, separada por um ponto: é o
-                  mesmo fato, mais fino. Em linha própria ela viraria um
-                  segundo item e o rodapé voltaria a parecer uma fila. */}
-              {horaCurta(t.due_time) && (
-                <span className="opacity-80">· {horaCurta(t.due_time)}</span>
-              )}
-            </span>
-          )}
-        </span>
-      </div>
+        </div>
+      )}
 
-      {/*
-        Os links numa linha PRÓPRIA, lado a lado.
-
-        Antes eles entravam na mesma fila da prioridade e do cliente, e a fila
-        quebrava onde dava: o primeiro link ficava ao lado do cliente e o
-        segundo caía sozinho embaixo. Juntos e sem quebra, cada um encolhe o
-        nome com reticências quando falta largura -- o elo e o domínio
-        continuam dizendo o que é, e o endereço inteiro está no `title`.
-      */}
+      {/* Os links numa linha própria, lado a lado; cada um encolhe o nome com
+          reticências quando falta largura, e o endereço inteiro está no
+          `title`. */}
       {(t.links?.filter(Boolean).length ?? 0) > 0 && (
-        <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
+        <div className="mt-2 flex min-w-0 items-center gap-1.5">
           <ChipsDeLink links={t.links} max={2} tamanho="md" tom="mudo" />
         </div>
       )}
-      </div>
     </div>
   );
+}
+
+/** "feita hoje", "feita ontem" ou "feita 12/12". */
+function quandoFeita(em: string | null): string {
+  if (!em) return "feita";
+  const dia = new Date(em).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  const d = daysUntil(dia);
+  return d === 0 ? "feita hoje" : d === -1 ? "feita ontem" : `feita ${dateBR(dia).slice(0, 5)}`;
 }

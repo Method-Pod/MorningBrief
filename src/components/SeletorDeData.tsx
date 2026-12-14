@@ -284,7 +284,7 @@ export function SeletorDeData({
                     className={cx(
                       "grid h-8 place-items-center rounded-[10px] text-[12px] tnum transition-colors",
                       escolhido
-                        ? "bg-brand-500 bg-[image:var(--a-degrade)] font-semibold text-on-brand shadow-[var(--brilho)]"
+                        ? "bg-brand-500 bg-[image:var(--a-degrade)] font-semibold text-on-brand"
                         : iso === hoje
                           ? "font-semibold text-brand-400 ring-1 ring-inset ring-brand-500/40 hover:bg-ink-800"
                           : deFora

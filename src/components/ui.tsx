@@ -12,11 +12,14 @@ export const cx = (...v: (string | false | null | undefined)[]) =>
 
 /* ------------------------------- Card ------------------------------- */
 
+/* `ComponentProps<"div">` e nao `HTMLAttributes`: inclui o `ref`, que no
+   React 19 chega como prop comum e o `...rest` repassa para a div (o
+   Financeiro usa para descer ate a lista). */
 export function Card({
   className,
   children,
   ...rest
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: React.ComponentProps<"div">) {
   return (
     <div className={cx("card", className)} {...rest}>
       {children}
@@ -70,24 +73,14 @@ export function Button({
   }[size];
   const variants = {
     /*
-     * O halo embaixo do botao cheio.
-     *
-     * O botao pintado com o accent e o unico elemento saturado da tela, e sem
-     * nada embaixo ele fica como adesivo colado. `--brilho` e a luz que ele
-     * mesmo emitiria -- a propria cor do botao, espalhada e empurrada para
-     * baixo -- e por isso acompanha as cinco cores sem nada escrito aqui.
-     * Ver `--brilho` em globals.css.
-     *
-     * No hover ele abre um pouco em vez de a cor so escurecer: as duas coisas
-     * juntas leem como "o botao veio para frente", que e o que o hover quer
-     * dizer.
+     * O botao cheio, sem halo, a pedido dele: o brilho roxo embaixo saiu
+     * junto com a identidade clean (estilo Mongarde), onde a acao principal
+     * e uma pilula de cor solida e a profundidade vem do cartao, nao do botao.
+     * O hover troca para a cor solida de hover, que e o que diz "o botao veio
+     * para frente".
      */
-    /* `bg-[image:var(--a-degrade)]` e nao `bg-brand-500`: o preenchimento
-       chapado virou a cor com um tom mais escuro no pe. O hover continua
-       trocando para a cor solida de hover, que e o que faz o botao parecer
-       vir para frente. Ver `--a-degrade` em globals.css. */
     primary:
-      "bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand shadow-[var(--brilho)] hover:bg-brand-600 hover:bg-none hover:shadow-[var(--brilho-forte)]",
+      "bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand hover:bg-brand-600 hover:bg-none",
     /* Vidro com borda clara, como os botões redondos da referência. */
     outline: "border border-[var(--vidro-borda)] bg-ink-800 text-fg-dim hover:bg-fg/[0.09] hover:text-fg",
     ghost: "text-fg-mute hover:text-fg hover:bg-ink-800",
@@ -472,9 +465,13 @@ export function Field({
 
 export function Badge({
   tone = "neutral",
+  ponto = false,
   className,
   children,
 }: {
+  /** A bolinha da cor do selo antes do texto, como as pílulas de situação
+      do estilo clean ("● Vence hoje"). Para estado; prioridade fica sem. */
+  ponto?: boolean;
   tone?:
     | "neutral"
     | "brand"
@@ -520,11 +517,12 @@ export function Badge({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold whitespace-nowrap",
         tones,
         className
       )}
     >
+      {ponto && <i aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />}
       {children}
     </span>
   );

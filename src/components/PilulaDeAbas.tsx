@@ -12,6 +12,8 @@ export type Aba = {
   ativa: boolean;
   /** Adiantar a rota no instante antes do clique (passar o mouse, tocar). */
   adiantar?: () => void;
+  /** O número ao lado do nome: o que espera ali. Zero não aparece. */
+  contador?: { n: number; alerta?: boolean; rotulo: string };
 };
 
 /**
@@ -41,6 +43,9 @@ export function PilulaDeAbas({
   const path = usePathname();
   const faixa = React.useRef<HTMLElement>(null);
   const [pilula, setPilula] = React.useState<{ x: number; w: number } | null>(null);
+  /* Os contadores chegam depois da primeira medida e alargam a aba: sem
+     remedir, o número da aba ativa ficava meio para fora do destaque. */
+  const contadores = abas.map((a) => a.contador?.n ?? 0).join(",");
 
   React.useLayoutEffect(() => {
     const medir = () => {
@@ -56,7 +61,7 @@ export function PilulaDeAbas({
     window.addEventListener("resize", medir);
     document.fonts?.ready.then(medir);
     return () => window.removeEventListener("resize", medir);
-  }, [path]);
+  }, [path, contadores]);
 
   return (
     <nav
@@ -70,11 +75,11 @@ export function PilulaDeAbas({
       {pilula && (
         <span
           aria-hidden
-          className="absolute bottom-1.5 left-0 top-1.5 rounded-full bg-brand-500 bg-[image:var(--a-degrade)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="absolute bottom-1.5 left-0 top-1.5 rounded-full bg-brand-500 transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{ transform: `translateX(${pilula.x}px)`, width: pilula.w }}
         />
       )}
-      {abas.map(({ href, label, ativa, adiantar }) => (
+      {abas.map(({ href, label, ativa, adiantar, contador }) => (
         <Link
           key={href}
           href={href}
@@ -82,14 +87,32 @@ export function PilulaDeAbas({
           onMouseEnter={adiantar}
           onTouchStart={adiantar}
           aria-current={ativa ? "page" : undefined}
+          aria-label={contador && contador.n > 0 ? `${label}, ${contador.rotulo}` : undefined}
           className={cx(
-            "relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors duration-300",
+            "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors duration-300",
             ativa
               ? cx("text-on-brand", !pilula && "bg-brand-500")
               : "text-fg-dim hover:bg-fg/[0.07] hover:text-fg"
           )}
         >
           {label}
+          {/* O contador do estilo clean: pílula pequena com o número. Vermelho
+              quando é problema (atrasada, vencida); neutro quando só espera. */}
+          {contador && contador.n > 0 && (
+            <span
+              aria-hidden
+              className={cx(
+                "grid h-[18px] min-w-[18px] place-items-center rounded-full px-1.5 text-[10.5px] font-bold leading-none tnum",
+                contador.alerta
+                  ? "bg-neg text-white"
+                  : ativa
+                    ? "bg-white/25 text-on-brand"
+                    : "bg-fg/[0.09] text-fg-dim"
+              )}
+            >
+              {contador.n > 99 ? "99+" : contador.n}
+            </span>
+          )}
         </Link>
       ))}
     </nav>

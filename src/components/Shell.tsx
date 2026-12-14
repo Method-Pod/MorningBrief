@@ -12,6 +12,7 @@ import { naRota } from "@/lib/rota";
 import { IdentityProvider } from "./identity";
 import { useTema, useTemaEfetivo } from "./tema";
 import { PilulaDeAbas } from "./PilulaDeAbas";
+import { useContadoresDoMenu } from "./contadoresDoMenu";
 import { cx } from "./ui";
 
 /*
@@ -137,6 +138,22 @@ export function Shell({
   const aqui = (href: string) => naRota(path, href);
 
   useSurgir(path);
+  const contadores = useContadoresDoMenu(path);
+  /* O número de cada seção no menu. Ver components/contadoresDoMenu. */
+  const contadorDe = (href: string) =>
+    href === "/demandas"
+      ? {
+          n: contadores.demandas,
+          alerta: contadores.demandasAtrasadas > 0,
+          rotulo: `${contadores.demandas} para hoje ou atrasadas`,
+        }
+      : href === "/contas"
+        ? {
+            n: contadores.contasVencidas,
+            alerta: true,
+            rotulo: `${contadores.contasVencidas} ${contadores.contasVencidas === 1 ? "conta vencida" : "contas vencidas"}`,
+          }
+        : undefined;
 
   const nomeVisivel = nome || email.split("@")[0] || "você";
 
@@ -202,6 +219,7 @@ export function Shell({
             label,
             ativa: aqui(href) || !!tambem?.some(aqui),
             adiantar: adiantar(href),
+            contador: contadorDe(href),
           }))}
         />
 

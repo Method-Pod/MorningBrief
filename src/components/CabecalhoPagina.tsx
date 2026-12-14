@@ -3,11 +3,12 @@ import * as React from "react";
 import { cx } from "./ui";
 
 /**
- * Um número do cabeçalho: ícone num círculo de vidro, valor e rótulo.
+ * Um número do topo da tela, num cartão.
  *
- * É o desenho da referência ao lado do título ("$48,517 / Won this month"):
- * o número grande, a explicação pequena embaixo e, quando há, um selo de
- * alerta ao lado do valor.
+ * O cartão de número do estilo clean (Matheus Mongarde, ZapFlow OS), que ele
+ * pediu para o app: ícone num círculo e o rótulo em cima, o número grande e
+ * leve embaixo e, quando há, o selo de alerta ao lado. Era um círculo de vidro
+ * solto ao lado do título; virar cartão dá a cada número o seu lugar.
  */
 export function Kpi({
   icone,
@@ -20,48 +21,41 @@ export function Kpi({
   valor: React.ReactNode;
   rotulo: string;
   selo?: React.ReactNode;
-  /** "neg" pinta o valor de vermelho: atrasada, vencida. */
+  /** "neg" pinta o número e o círculo de vermelho: atrasada, vencida. */
   tom?: "neg";
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-      {/* No telefone tudo encolhe -- círculo, ícone, número e rótulo --, para
-          os três caberem numa linha. Pedido dele: diminuir, sem tirar o
-          ícone. */}
-      <span
-        className={cx(
-          "vidro-solido grid h-8 w-8 shrink-0 place-items-center rounded-full [&>svg]:h-3.5 [&>svg]:w-3.5 sm:h-11 sm:w-11 sm:[&>svg]:h-[17px] sm:[&>svg]:w-[17px]",
-          tom === "neg" ? "text-neg" : "text-fg-dim"
-        )}
-      >
-        {icone}
-      </span>
-      <span className="min-w-0">
-        <span className="flex flex-wrap items-center gap-2">
-          <b
-            className={cx(
-              "text-[18px] font-semibold leading-none tracking-[-0.03em] tnum sm:text-[22px]",
-              tom === "neg" && "text-neg"
-            )}
-          >
-            {valor}
-          </b>
-          {selo}
+    <div className="card flex min-w-0 flex-col gap-3 p-4">
+      <span className="flex min-w-0 items-center gap-2.5">
+        <span
+          className={cx(
+            "grid h-8 w-8 shrink-0 place-items-center rounded-full [&>svg]:h-4 [&>svg]:w-4",
+            tom === "neg" ? "bg-neg/12 text-neg" : "bg-ink-800 text-fg-dim"
+          )}
+        >
+          {icone}
         </span>
-        <span className="mt-1 block truncate text-[11px] font-medium text-fg-mute sm:text-[12px]">
+        <span className="block truncate text-[12.5px] font-medium text-fg-mute first-letter:uppercase">
           {rotulo}
         </span>
+      </span>
+      <span className="flex flex-wrap items-center gap-2">
+        <b className={cx("numero text-[28px]", tom === "neg" && "text-neg")}>{valor}</b>
+        {selo}
       </span>
     </div>
   );
 }
 
 /**
- * O título da tela e os números dela, lado a lado.
+ * O título da tela e os números dela.
  *
- * No telefone o título ocupa a linha inteira e os números descem para uma
- * linha só, compacta; do `sm` em diante eles seguem o título na mesma linha,
- * como na referência.
+ * `contents`: os filhos daqui viram filhos de quem chama, que nas telas é a
+ * fileira com o título à esquerda e os botões à direita. Assim o título fica
+ * na frente (`order-first`), os botões continuam ao lado dele e a fileira de
+ * cartões desce para uma linha inteira só dela (`order-last`, largura toda),
+ * como no estilo clean -- sem precisar reescrever o cabeçalho de cada tela.
+ * Numa tela que não põe nada ao lado, os dois só empilham.
  */
 export function TituloComNumeros({
   titulo,
@@ -74,10 +68,10 @@ export function TituloComNumeros({
   className?: string;
 }) {
   return (
-    <div className={cx("flex min-w-0 flex-wrap items-center gap-x-8 gap-y-3 sm:gap-y-4", className)}>
-      <h1 className="titulo-pagina w-full min-w-0 sm:w-auto">{titulo}</h1>
+    <div className={cx("contents", className)}>
+      <h1 className="titulo-pagina order-first min-w-0">{titulo}</h1>
       {children && (
-        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 sm:w-auto sm:gap-x-7">
+        <div className="order-last grid w-full grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]">
           {children}
         </div>
       )}

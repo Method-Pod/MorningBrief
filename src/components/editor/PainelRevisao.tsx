@@ -108,7 +108,7 @@ export function PainelRevisao({
                          provável, e por isso é a que fica preenchida: as
                          outras existem para o caso de ele ter errado. */
                       i === 0
-                        ? "bg-brand-500 text-on-brand shadow-[var(--brilho)] hover:bg-brand-600 hover:shadow-[var(--brilho-forte)]"
+                        ? "bg-brand-500 text-on-brand hover:bg-brand-600"
                         : "border border-line text-fg-dim hover:bg-ink-800 hover:text-fg"
                     )}
                   >

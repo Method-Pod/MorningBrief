@@ -4,14 +4,16 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertCircle,
-  ArrowUpRight,
   Library,
   CalendarDays,
   CheckCircle2,
   CreditCard,
+  ListChecks,
   Pin,
   Plus,
+  Receipt,
   Repeat2,
+  StickyNote,
   Trash2,
   Wallet,
   Zap,
@@ -19,7 +21,9 @@ import {
 import { Clima } from "@/components/Clima";
 import { CartaoRevisao, EnergiaDoDia } from "@/components/RevisaoDaSemana";
 import { Contador } from "@/components/Contador";
-import { Kpi } from "@/components/CabecalhoPagina";
+import { CabecaDeCartao } from "@/components/CabecaDeCartao";
+import { MedidorPilula } from "@/components/Medidores";
+import { itensDoAgora, resumoDoDia, type ItemAgora } from "@/lib/agora";
 import { Explicacao, Ressalva } from "@/components/Explicacao";
 import { createClient } from "@/lib/supabase/client";
 import { nenhumaLinha } from "@/lib/erros";
@@ -65,7 +69,7 @@ import {
   precisaDeManutencao,
   reporRecorrentesPerdidas,
 } from "@/lib/manutencao";
-import { Card, useNotice, cx,
+import { Badge, Card, useNotice, cx,
   EsqueletoPagina,
   ErroDeCarga,
 } from "@/components/ui";
@@ -325,6 +329,7 @@ export default function HomePage() {
     if (!notice.check(error, "adicionar a tarefa")) {
       setDraft("");
       await load();
+      window.dispatchEvent(new Event("mb:contadores"));
     }
     setAdding(false);
   };
@@ -346,6 +351,8 @@ export default function HomePage() {
     // para desfazer. Recarregar sempre custava uma busca completa por clique.
     if (notice.check(error ?? nenhumaLinha(gravadas), done ? "reabrir a tarefa" : "concluir a tarefa"))
       load();
+    /* O número de Demandas no menu muda com o que se marca aqui. */
+    else window.dispatchEvent(new Event("mb:contadores"));
   };
 
   /* ------------------------------ derivados ------------------------------ */
@@ -487,6 +494,11 @@ export default function HomePage() {
     };
   }, [tasks, bills, recurring, events, notes, today]);
 
+  /* O topo: o que pede atenção primeiro e o dia numa frase. Ver lib/agora. */
+  const entradaDoTopo = { tarefas: tasks, contas: bills, eventos: events, hoje: today, agora: new Date() };
+  const agora = itensDoAgora(entradaDoTopo);
+  const resumo = resumoDoDia(entradaDoTopo);
+
   if (loading) return <EsqueletoPagina blocos={4} />;
 
   /* Raio e circunferência do anel do card escuro: o `strokeDashoffset` precisa
@@ -500,64 +512,35 @@ export default function HomePage() {
   return (
     <div className="rise">
       {/*
-        O cabeçalho da referência: o título grande em duas linhas e, ao lado,
-        os números que importam ao abrir o dia, cada um com o seu ícone num
-        círculo de vidro. Data e clima ficam na pílula da direita.
+        O topo do estilo clean que ele escolheu: um painel com a saudação
+        grande e leve, a frase que resume o dia e, ao lado, o quadro "Agora"
+        com o que pede atenção primeiro (ver lib/agora). Os três números que
+        ficavam aqui (tarefas de hoje, em aberto, vencem em 7 dias) já estão
+        nos cartões de baixo -- Seu dia, Resumo do mês e Próximos vencimentos
+        --, e a frase diz o mesmo em uma linha.
       */}
-      <div className="mb-6 flex flex-wrap items-center gap-x-8 gap-y-3 sm:gap-y-5">
-        <h1 className="titulo-pagina w-full min-w-0 sm:w-auto">
-          {greeting()},
-          <br />
-          <span className="text-fg-dim">{nome ? `${nome}!` : "bem-vindo!"}</span>
-        </h1>
-
-        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 sm:w-auto sm:flex-1 sm:gap-x-7">
-          <Kpi
-            icone={<CheckCircle2 size={17} />}
-            valor={
-              <>
-                <Contador valor={m.feitas} />
-                <span className="text-fg-mute">/{m.doDia.length}</span>
-              </>
-            }
-            rotulo="tarefas de hoje"
-            selo={
-              m.lateT.length > 0 ? (
-                <span className="rounded-full bg-neg/15 px-2 py-0.5 text-[11px] font-bold text-neg">
-                  {m.lateT.length} atrasada{m.lateT.length > 1 ? "s" : ""}
-                </span>
-              ) : null
-            }
-          />
-          <Kpi
-            icone={<Wallet size={17} />}
-            valor={<Contador valor={m.abertoMes} formatar={brl} />}
-            rotulo={`em aberto em ${nomeMes}`}
-          />
-          <Kpi
-            icone={<CalendarDays size={17} />}
-            valor={<Contador valor={m.soon.length} />}
-            rotulo="vencem em 7 dias"
-            selo={
-              m.late.length > 0 ? (
-                <span className="rounded-full bg-neg/15 px-2 py-0.5 text-[11px] font-bold text-neg">
-                  {m.late.length} em atraso
-                </span>
-              ) : null
-            }
-          />
+      <section className="card mb-4 grid gap-6 overflow-hidden rounded-[32px]! bg-[color-mix(in_srgb,var(--a)_7%,var(--vidro))] grid-cols-[minmax(0,1fr)] p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,430px)] lg:items-center">
+        <div className="min-w-0">
+          <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-fg-dim">
+            {/* Maiúscula só na primeira letra: `capitalize` fazia
+                "14 De Dezembro". */}
+            <span className="first-letter:uppercase">
+              {now.toLocaleDateString("pt-BR", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+              })}
+            </span>
+            <Clima className="vidro-solido flex items-center gap-1.5 rounded-full px-2.5 py-1" />
+          </p>
+          <h1 className="mt-3 text-[clamp(2.5rem,5.2vw,3.75rem)] font-normal leading-[1.02] tracking-[-0.045em]">
+            {greeting()}
+            {nome ? `, ${nome}` : ""}
+          </h1>
+          <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-fg-dim">{resumo}</p>
         </div>
-
-        {/* Data e clima na mesma pílula, separados por um traço fino. */}
-        <span className="vidro-solido flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold text-fg-dim">
-          {now.toLocaleDateString("pt-BR", {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-          })}
-          <Clima className="flex items-center gap-1.5 border-l border-line pl-2.5" />
-        </span>
-      </div>
+        <QuadroAgora itens={agora} />
+      </section>
 
       {erroCarga && (
         <ErroDeCarga detalhe={erroCarga} onTentar={load} className="mb-4" />
@@ -616,11 +599,12 @@ export default function HomePage() {
 
         {/* ------------------------------ hoje ------------------------------ */}
         <Card className="lg:col-span-8">
-          <Head
-            title="Hoje"
+          <CabecaDeCartao
+            icone={<ListChecks />}
+            titulo="Hoje"
             sub="o que vence hoje e o que ficou para trás"
             href="/demandas"
-            link="ver todas"
+            rotuloLink="ver todas"
           />
           <div className="flex flex-col px-5 pb-5 pt-4">
             <form onSubmit={quickAdd} className="flex gap-2.5">
@@ -635,7 +619,7 @@ export default function HomePage() {
                 type="submit"
                 disabled={adding || !draft.trim()}
                 aria-label="Adicionar"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand shadow-[var(--brilho)] transition-[filter,box-shadow] hover:shadow-[var(--brilho-forte)] hover:brightness-95 disabled:opacity-40"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand transition-[filter,box-shadow] hover:brightness-95 disabled:opacity-40"
               >
                 <Plus size={18} />
               </button>
@@ -690,10 +674,13 @@ export default function HomePage() {
         </Card>
 
         {/* ---------------------------- seu dia ---------------------------- */}
-        <Card className="relative overflow-hidden border-brand-500/35 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--a)_30%,transparent),color-mix(in_srgb,var(--a)_8%,transparent)_60%)] lg:col-span-4">
-          <div className="flex items-center justify-between gap-3 px-5 pt-5">
-            <span className="flex items-center gap-1.5 text-[15px] font-semibold text-fg">
-              Seu dia
+        {/* Neutro como os outros cartões (roxo chapado, sem o fundo
+            degradê): o anel continua roxo, e é ele que chama o olho. */}
+        <Card className="relative overflow-hidden lg:col-span-4">
+          <CabecaDeCartao
+            icone={<CheckCircle2 />}
+            titulo="Seu dia"
+            explicacao={
               <Explicacao>
                 <p>
                   Conta as demandas da lista ao lado: as que vencem <b>hoje</b> e
@@ -705,8 +692,8 @@ export default function HomePage() {
                   <i>vencimentos</i>, não de tarefa.
                 </Ressalva>
               </Explicacao>
-            </span>
-          </div>
+            }
+          />
 
           <div className="grid place-items-center px-5 pb-2 pt-4">
             <div className="relative">
@@ -734,7 +721,7 @@ export default function HomePage() {
                 />
               </svg>
               <span className="absolute inset-0 grid place-content-center text-center">
-                <span className="text-[38px] font-semibold leading-none tracking-[-0.04em]">
+                <span className="numero text-[42px]">
                   <Contador valor={m.pct} />%
                 </span>
                 <span className="mt-1.5 text-[12px] font-medium text-fg-mute">
@@ -760,10 +747,11 @@ export default function HomePage() {
 
         {/* --------------------------- resumo do mês --------------------------- */}
         <Card className="flex flex-col lg:col-span-8">
-          <Head
-            title={`Resumo de ${nomeMes}`}
+          <CabecaDeCartao
+            icone={<Wallet />}
+            titulo={`Resumo de ${nomeMes}`}
             href="/contas"
-            link="abrir contas"
+            rotuloLink="abrir contas"
             explicacao={
               <Explicacao>
                 <p>
@@ -785,14 +773,24 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="px-5 pb-5 pt-3">
-              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[36px] font-semibold leading-none tracking-[-0.04em]">
-                  <Contador valor={m.totalMes} formatar={brl} />
-                </span>
-                <span className="text-[13px] font-medium text-fg-mute">
-                  no mês · <b className="text-fg-dim tnum">{brl(m.pagoMes)}</b> pago
-                </span>
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="numero text-[40px]">
+                    <Contador valor={m.totalMes} formatar={brl} />
+                  </span>
+                  <span className="text-[13px] font-medium text-fg-mute">
+                    no mês · <b className="text-fg-dim tnum">{brl(m.pagoMes)}</b> pago
+                  </span>
+                </p>
+                {/* Quanto do mês já foi pago, de relance: a pílula do estilo
+                    clean. Mesma conta do "pago" ao lado, em proporção. */}
+                <MedidorPilula
+                  pct={m.totalMes > 0 ? (m.pagoMes / m.totalMes) * 100 : 0}
+                  rotulo="Já pago"
+                  centro={`${m.totalMes > 0 ? Math.round((m.pagoMes / m.totalMes) * 100) : 0}%`}
+                  className="w-[200px] shrink-0"
+                />
+              </div>
               {/*
                 Cada valor é uma PORTA para /contas já filtrado. O número vai em
                 tinta de texto; quem diz "isto é o vencido" é a bolinha.
@@ -845,22 +843,22 @@ export default function HomePage() {
         {/* ----------------------- próximos vencimentos ----------------------- */}
         <Card className="lg:col-span-4">
           {/* A fila do que vence primeiro; o total do mês está no resumo. */}
-          <Head title="Próximos vencimentos" href="/contas" link="ver todas" />
+          <CabecaDeCartao icone={<Receipt />} titulo="Próximos vencimentos" href="/contas" rotuloLink="ver todas" />
           <div className="px-5 pb-5 pt-3">
             <div className="flex flex-wrap gap-1.5">
               {m.late.length > 0 ? (
-                <span className="rounded-full bg-neg/15 px-2.5 py-1 text-[11.5px] font-semibold text-neg">
+                <Badge tone="neg" ponto>
                   {m.late.length} em atraso
-                </span>
+                </Badge>
               ) : (
-                <span className="rounded-full bg-pos/15 px-2.5 py-1 text-[11.5px] font-semibold text-pos">
+                <Badge tone="pos" ponto>
                   nada em atraso
-                </span>
+                </Badge>
               )}
               {m.soon.length > 0 && (
-                <span className="rounded-full bg-warn/15 px-2.5 py-1 text-[11.5px] font-semibold text-warn">
+                <Badge tone="warn" ponto>
                   {m.soon.length} {m.soon.length === 1 ? "vence" : "vencem"} em 7 dias
-                </span>
+                </Badge>
               )}
             </div>
             <div className="mt-2 flex flex-col">
@@ -913,7 +911,7 @@ export default function HomePage() {
 
         {/* ------------------------------ agenda ------------------------------ */}
         <Card className="lg:col-span-4">
-          <Head title="Agenda" href="/calendario" link="ver tudo" />
+          <CabecaDeCartao icone={<CalendarDays />} titulo="Agenda" href="/calendario" rotuloLink="ver tudo" />
           <div className="flex flex-col px-5 pb-5 pt-2">
             {m.up.length === 0 ? (
               <Ghost>Agenda livre.</Ghost>
@@ -944,7 +942,7 @@ export default function HomePage() {
 
         {/* ---------------------------- recorrentes ---------------------------- */}
         <Card className="lg:col-span-4">
-          <Head title="Recorrentes" href="/recorrentes" link="gerenciar" />
+          <CabecaDeCartao icone={<Repeat2 />} titulo="Recorrentes" href="/recorrentes" rotuloLink="gerenciar" />
           <div className="px-5 pb-5 pt-2">
             {m.dueRec.length > 0 && (
               <div className="mb-1 mt-1 flex items-center gap-2 rounded-full bg-warn/15 px-3.5 py-2 text-[12px] font-semibold text-warn">
@@ -980,7 +978,7 @@ export default function HomePage() {
 
         {/* ----------------------------- anotações ----------------------------- */}
         <Card className="lg:col-span-4">
-          <Head title="Anotações" href="/anotacoes" link="escrever" />
+          <CabecaDeCartao icone={<StickyNote />} titulo="Anotações" href="/anotacoes" rotuloLink="escrever" />
           <div className="px-5 pb-5 pt-2">
             {m.pinned.length === 0 ? (
               <Ghost>Nada fixado ainda.</Ghost>
@@ -1011,7 +1009,7 @@ export default function HomePage() {
         {/* ---------------------------- referências ---------------------------- */}
         {refs.length > 0 && (
           <Card className="lg:col-span-12">
-            <Head title="Referências recentes" href="/referencias" link="ver todas" />
+            <CabecaDeCartao icone={<Library />} titulo="Referências recentes" href="/referencias" rotuloLink="ver todas" />
             <div className="px-5 pb-5 pt-4">
               {/* Miniaturas, não linhas: referência se reconhece de olho. */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -1147,15 +1145,16 @@ function Fechamento({ contas, hoje }: { contas: Bill[]; hoje: string }) {
 
   return (
     <Card className="lg:col-span-12">
-      <Head
-        title={`Fechamento de ${nomeDoMes(f.mes)}`}
+      <CabecaDeCartao
+        icone={<CheckCircle2 />}
+        titulo={`Fechamento de ${nomeDoMes(f.mes)}`}
         href="/contas"
-        link="ver contas"
+        rotuloLink="ver contas"
       />
       <div className="grid grid-cols-2 gap-x-4 gap-y-3 px-5 pb-5 pt-3 sm:grid-cols-4">
         <div>
           <span className="block text-[11.5px] text-fg-mute">Pago</span>
-          <b className="text-[19px] font-bold tracking-[-0.04em] tnum">{brl(f.pago)}</b>
+          <b className="numero text-[22px]">{brl(f.pago)}</b>
           <span className="block text-[11px] text-fg-mute">
             {f.qtdPagas} conta{f.qtdPagas === 1 ? "" : "s"}
           </span>
@@ -1164,7 +1163,7 @@ function Fechamento({ contas, hoje }: { contas: Bill[]; hoje: string }) {
           <span className="block text-[11.5px] text-fg-mute">Ficou em aberto</span>
           <b
             className={cx(
-              "text-[19px] font-bold tracking-[-0.04em] tnum",
+              "numero text-[22px]",
               f.qtdAbertas > 0 && "text-neg"
             )}
           >
@@ -1196,45 +1195,60 @@ function Fechamento({ contas, hoje }: { contas: Bill[]; hoje: string }) {
 
 /* ------------------------------ peças ------------------------------ */
 
-function Head({
-  title,
-  sub,
-  href,
-  link,
-  explicacao,
-}: {
-  title: string;
-  sub?: string;
-  href: string;
-  /** O nome do destino: vira o balão e o rótulo do botão redondo. */
-  link: string;
-  /** O botao de "como calculamos", quando o cartao mostra numero derivado. */
-  explicacao?: React.ReactNode;
-}) {
+/**
+ * O quadro "Agora": o que pede atenção primeiro, no máximo quatro linhas.
+ *
+ * Cada linha é uma porta para a tela onde se resolve aquilo. A etiqueta da
+ * direita diz o porquê: no vermelho do app o que já passou do prazo, no roxo o
+ * que é para agora, apagada a que só está no dia. Ver lib/agora.
+ */
+function QuadroAgora({ itens }: { itens: ItemAgora[] }) {
+  const icone = { conta: <Wallet size={15} />, demanda: <ListChecks size={15} />, evento: <CalendarDays size={15} /> };
   return (
-    <div className="flex items-start justify-between gap-3.5 px-5 pt-5">
-      <div className="min-w-0">
-        <span className="flex items-center gap-1.5 text-[15px] font-semibold text-fg">
-          {title}
-          {explicacao}
-        </span>
-        {sub && <span className="mt-0.5 block text-[12px] text-fg-mute">{sub}</span>}
-      </div>
-      {/*
-        O botão redondo com a seta, como nos cartões da referência. O texto
-        ("ver todas", "gerenciar") continua no balão e no leitor de tela.
-        `prefetch={false}`: são vários cabeçalhos visíveis ao abrir, e cada um
-        adiantaria a sua tela sozinho.
-      */}
-      <Link
-        href={href}
-        prefetch={false}
-        aria-label={link}
-        title={link}
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--vidro-borda)] bg-ink-800 text-fg-dim transition-[background-color,color,transform] duration-200 hover:-translate-y-px hover:bg-fg/[0.09] hover:text-fg"
-      >
-        <ArrowUpRight size={16} />
-      </Link>
+    /* `min-w-0`: sem ele, o texto de uma linha só (os nomes truncados)
+       alargava a coluna da grade e o painel cortava à direita no celular. */
+    <div className="vidro-solido min-w-0 rounded-[24px] p-4 sm:p-5">
+      <p className="flex items-baseline gap-2 px-1">
+        <b className="text-[15px] font-semibold text-fg">Agora</b>
+        <small className="text-[12px] text-fg-mute">
+          {itens.length ? "o que pede você primeiro" : "nada urgente"}
+        </small>
+      </p>
+      {itens.length ? (
+        <ul className="mt-2 flex flex-col">
+          {itens.map((i) => (
+            <li key={i.chave}>
+              <Link
+                href={i.href}
+                prefetch={false}
+                className="flex items-center gap-3 rounded-[16px] px-1.5 py-2 transition-colors hover:bg-fg/[0.06]"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim">
+                  {icone[i.tipo]}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <b className="block truncate text-[13.5px] font-semibold text-fg">{i.titulo}</b>
+                  <small className="block truncate text-[12px] text-fg-mute">{i.sub}</small>
+                </span>
+                <em
+                  className={cx(
+                    "shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-bold not-italic tnum",
+                    i.alerta
+                      ? "bg-neg text-white"
+                      : i.quente
+                        ? "bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand"
+                        : "bg-ink-800 text-fg-dim"
+                  )}
+                >
+                  {i.tag}
+                </em>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 px-1 text-[13px] text-fg-mute">Tudo em dia. Aproveite para adiantar o que vem.</p>
+      )}
     </div>
   );
 }
@@ -1257,7 +1271,7 @@ const Mini = ({
 }) => (
   <div className="rounded-[16px] border border-line bg-ink-800 px-3 py-3">
     <span className="text-fg-mute">{icon}</span>
-    <b className="mt-1.5 block text-[20px] font-semibold leading-none tracking-[-0.03em]">
+    <b className="numero mt-1.5 block text-[22px]">
       <Contador valor={value} />
     </b>
     <small className="mt-1 block text-[11px] font-medium text-fg-mute">{label}</small>

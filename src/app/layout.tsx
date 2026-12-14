@@ -7,13 +7,15 @@ import { CorDaBarra } from "@/components/tema";
 import "./globals.css";
 
 /*
- * Urbanist, a pedido dele, junto com o visual de vidro: geométrica e
- * arredondada, com o título compacto que faz parte desse desenho.
+ * Urbanist, a pedido dele: chegou a trocar pela Plus Jakarta Sans do estilo
+ * clean e voltou ("pode usar a urbanist mesmo"). Do estilo ficaram os títulos
+ * grandes em peso leve e os números com algarismos de largura fixa -- ver
+ * `--titulo-peso` e `numero` no globals.css.
  */
-const urbanist = Urbanist({
+const fonte = Urbanist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-urbanist",
+  variable: "--font-marca",
 });
 
 const SITE = "https://morningbrief-app.vercel.app";
@@ -163,7 +165,7 @@ export default async function RootLayout({
     // não silencia diferença nenhuma dentro da árvore.
     <html
       lang="pt-BR"
-      className={urbanist.variable}
+      className={fonte.variable}
       suppressHydrationWarning
     >
       <head>

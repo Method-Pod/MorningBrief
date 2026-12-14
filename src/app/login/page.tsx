@@ -307,7 +307,7 @@ function Formulario() {
               <button
                 type="submit"
                 disabled={ocupado || !configurado}
-                className="mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-brand-500 shadow-[var(--brilho-largo)] text-[15px] font-bold text-on-brand transition-[filter] hover:brightness-95 disabled:opacity-45"
+                className="mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-brand-500 text-[15px] font-bold text-on-brand transition-[filter] hover:brightness-95 disabled:opacity-45"
               >
                 {ocupado ? (
                   <Loader2 size={17} className="girar-lento" />

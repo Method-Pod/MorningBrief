@@ -6,6 +6,8 @@ import { MenuSuspenso } from "@/components/MenuSuspenso";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowUpRight,
+  CalendarDays,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -73,6 +75,7 @@ import {
   type PontoMes,
 } from "@/components/charts";
 import {
+  Badge,
   Button,
   Card,
   Field,
@@ -87,7 +90,9 @@ import {
   ErroDeCarga,
   Segmented,
 } from "@/components/ui";
-import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
+import { TituloComNumeros } from "@/components/CabecalhoPagina";
+import { CabecaDeCartao } from "@/components/CabecaDeCartao";
+import { AnelPequeno, BarraDeNivel, BlocosDosDias } from "@/components/Medidores";
 import { Contador } from "@/components/Contador";
 import { SeletorDeData } from "@/components/SeletorDeData";
 import {
@@ -302,6 +307,8 @@ export default function ContasPage() {
        cartão não aparece. Ver o comentário do estado. */
     if (!cs.error) setCartoes((cs.data as Cartao[]) ?? []);
     setLoading(false);
+    /* O menu do topo reconta o que espera aqui. Ver contadoresDoMenu. */
+    window.dispatchEvent(new Event("mb:contadores"));
   }, [supabase, setCartoes]);
 
   React.useEffect(() => {
@@ -993,6 +1000,36 @@ export default function ContasPage() {
     };
   }, [doMes]);
 
+  /*
+   * Os próximos sete dias, a partir de hoje: um bloco por dia, cheio nos que
+   * têm conta em aberto. Não segue o mês em foco -- "esta semana" é sempre a
+   * de agora, mesmo olhando outro mês. Abatida fica de fora: não tem dia.
+   */
+  const semana = React.useMemo(() => {
+    const [a, m, d] = todayISO().split("-").map(Number);
+    const dias = Array.from({ length: 7 }, (_, i) => {
+      const dt = new Date(Date.UTC(a, m - 1, d + i));
+      const iso = dt.toISOString().slice(0, 10);
+      const contas = rows.filter(
+        (b) => b.status === "pending" && !ehAbatida(b) && b.due_date.slice(0, 10) === iso
+      );
+      return {
+        iso,
+        contas,
+        rotulo: dt.toLocaleDateString("pt-BR", { weekday: "short", timeZone: "UTC" }).replace(".", ""),
+      };
+    });
+    const todas = dias.flatMap((x) => x.contas);
+    return { dias, qtd: todas.length, soma: todas.reduce((s, b) => s + restanteDe(b), 0) };
+  }, [rows]);
+
+  /* A seta de cada cartão do topo aplica o filtro e desce até a lista. */
+  const listaRef = React.useRef<HTMLDivElement>(null);
+  const irParaLista = (f: Filtro) => {
+    setFiltro(f);
+    listaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   /** Soma do que está na tela, para o pé da lista. */
   const somaFiltro = React.useMemo(
     () => filtradas.reduce((s, b) => s + b.amount, 0),
@@ -1237,19 +1274,9 @@ export default function ContasPage() {
   return (
     <div className="rise">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3.5">
-        <TituloComNumeros titulo="Financeiro">
-          <Kpi
-            icone={<Wallet size={17} />}
-            valor={<Contador valor={contagens.pendentes} />}
-            rotulo="em aberto"
-          />
-          <Kpi
-            icone={<AlertCircle size={17} />}
-            valor={<Contador valor={contagens.atrasadas} />}
-            rotulo={contagens.atrasadas === 1 ? "vencida" : "vencidas"}
-            tom={contagens.atrasadas > 0 ? "neg" : undefined}
-          />
-        </TituloComNumeros>
+        {/* Sem números no topo: os quatro cartões logo abaixo já dizem o que
+            eles diziam (em aberto, vencidas), com mais contexto. */}
+        <TituloComNumeros titulo="Financeiro" />
         {/*
           Uma ação do dia a dia, e o resto recolhido.
 
@@ -1308,6 +1335,95 @@ export default function ContasPage() {
       )}
 
       {/*
+        Os quatro números do mês em cartões, como os do estilo clean: cada um
+        com o seu desenho (blocos da semana, anel do pago, barra do vencido)
+        para a proporção se ler antes do valor. Ele pediu os cartões mesmo
+        repetindo números da Situação do mês, que fica logo abaixo.
+      */}
+      <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <CartaoNumero
+          titulo={`A pagar em ${nomeMes}`}
+          sub={`${resumoMes.qtdTotal} conta${resumoMes.qtdTotal === 1 ? "" : "s"}`}
+          rotuloAbrir="Ver as pendentes"
+          onAbrir={() => irParaLista("pendentes")}
+        >
+          <p className="numero text-[30px]">
+            <Contador valor={resumoMes.total} formatar={brl} />
+          </p>
+          <div className="mt-auto grid grid-cols-2 gap-2 border-t border-line-soft pt-3 text-[12px]">
+            <span className="text-fg-mute">
+              Em aberto <b className="block text-[15px] font-semibold text-fg tnum">{resumoMes.qtdPendentes}</b>
+            </span>
+            <span className="text-right text-fg-mute">
+              Pagas <b className="block text-[15px] font-semibold text-fg tnum">{resumoMes.qtdPagas}</b>
+            </span>
+          </div>
+        </CartaoNumero>
+
+        <CartaoNumero
+          titulo="Próximos 7 dias"
+          sub={semana.qtd ? `${semana.qtd} conta${semana.qtd === 1 ? "" : "s"} em aberto` : "nada vence"}
+          rotuloAbrir="Ver as da semana"
+          onAbrir={() => irParaLista("semana")}
+        >
+          <p className="numero text-[30px]">
+            <Contador valor={semana.soma} formatar={brl} />
+          </p>
+          <div className="mt-auto">
+            <BlocosDosDias
+              dias={semana.dias.map((x) => ({
+                rotulo: x.rotulo,
+                cheio: x.contas.length > 0,
+                titulo: x.contas.length
+                  ? `${dataCurta(x.iso)}: ${x.contas.map((b) => b.description).join(", ")}`
+                  : `${dataCurta(x.iso)}: nada vence`,
+              }))}
+            />
+          </div>
+        </CartaoNumero>
+
+        <CartaoNumero
+          titulo="Já pago"
+          sub={`${resumoMes.qtdPagas} de ${resumoMes.qtdTotal} conta${resumoMes.qtdTotal === 1 ? "" : "s"}`}
+          rotuloAbrir="Ver as pagas"
+          onAbrir={() => irParaLista("pagas")}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <p className="numero text-[30px]">
+              <Contador valor={resumoMes.pagas} formatar={brl} />
+            </p>
+            <AnelPequeno pct={resumoMes.total > 0 ? (resumoMes.pagas / resumoMes.total) * 100 : 0} />
+          </div>
+          <p className="mt-auto border-t border-line-soft pt-3 text-[12px] text-fg-mute">
+            Falta pagar{" "}
+            <b className="block text-[15px] font-semibold text-fg tnum">{brl(resumoMes.pendentes)}</b>
+          </p>
+        </CartaoNumero>
+
+        <CartaoNumero
+          titulo="Vencido"
+          sub={
+            resumoMes.qtdVencidas
+              ? `${resumoMes.qtdVencidas} de ${resumoMes.qtdTotal} conta${resumoMes.qtdTotal === 1 ? "" : "s"}`
+              : "nada vencido"
+          }
+          rotuloAbrir="Ver as vencidas"
+          onAbrir={() => irParaLista("atrasadas")}
+        >
+          <p className={cx("numero text-[30px]", resumoMes.qtdVencidas > 0 && "text-neg")}>
+            <Contador valor={resumoMes.vencidas} formatar={brl} />
+          </p>
+          <div className="mt-auto">
+            <BarraDeNivel
+              alerta
+              pct={resumoMes.qtdTotal ? (resumoMes.qtdVencidas / resumoMes.qtdTotal) * 100 : 0}
+              escala={["0", String(Math.round(resumoMes.qtdTotal / 2)), `${resumoMes.qtdTotal} contas`]}
+            />
+          </div>
+        </CartaoNumero>
+      </div>
+
+      {/*
         O topo da tela Finance da referência: à esquerda, largo, o total do mês
         em número grande sobre a evolução dos gastos (o "Cash flow" de lá); à
         direita, a situação do mês em barras (o "Aging"). São os mesmos números
@@ -1316,7 +1432,8 @@ export default function ContasPage() {
       */}
       <div className="grid gap-4 lg:grid-cols-12">
         <Card className="flex flex-col lg:col-span-8">
-          <Cabeca
+          <CabecaDeCartao
+            icone={<Wallet />}
             titulo="Evolução dos gastos"
             sub={
               12 - MESES_RETENCAO_PAGAS > 0
@@ -1327,7 +1444,7 @@ export default function ContasPage() {
             }
           />
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pt-3">
-            <span className="text-[34px] font-semibold leading-none tracking-[-0.04em]">
+            <span className="numero text-[38px]">
               <Contador valor={resumoMes.total} formatar={brl} />
             </span>
             <span className="text-[13px] font-medium text-fg-mute">
@@ -1347,7 +1464,11 @@ export default function ContasPage() {
         </Card>
 
         <Card className="lg:col-span-4">
-          <Cabeca titulo={`Situação de ${nomeMes}`} sub="O que já foi e o que falta do mês" />
+          <CabecaDeCartao
+            icone={<CheckCircle2 />}
+            titulo={`Situação de ${nomeMes}`}
+            sub="O que já foi e o que falta do mês"
+          />
           <div className="px-5 pb-5 pt-4">
             {(() => {
               const barras = [
@@ -1408,7 +1529,7 @@ export default function ContasPage() {
       </div>
 
       {/* ------------------------------ lista ------------------------------ */}
-      <Card className="mt-4 overflow-hidden">
+      <Card ref={listaRef} className="mt-4 scroll-mt-4 overflow-hidden">
         <div className="flex flex-wrap items-center gap-2.5 px-[18px] pt-[18px]">
           {/*
             Seletor do mês em foco, antes dos chips: ele recorta tudo o que vem
@@ -1424,7 +1545,7 @@ export default function ContasPage() {
             >
               <ChevronLeft size={15} />
             </button>
-            <span className="w-[132px] text-center text-[12.5px] font-bold capitalize">
+            <span className="w-[132px] text-center text-[12.5px] font-bold first-letter:uppercase">
               {nomeMesAno}
             </span>
             <button
@@ -1465,7 +1586,9 @@ export default function ContasPage() {
           */}
           {/* No celular a fileira rola de lado em vez de quebrar em três
               linhas — eram ~120px de chips antes da primeira conta. */}
-          <div className="-mx-[18px] flex w-[calc(100%+36px)] gap-1.5 overflow-x-auto px-[18px] pb-0.5 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0">
+          {/* Num trilho só, como as abas do estilo clean: o escolhido cheio,
+              os outros soltos dentro. */}
+          <div className="sem-barra flex max-w-full gap-1 overflow-x-auto rounded-full border border-[var(--a-line)] bg-ink-800 p-1">
             {FILTROS.map((f) => {
               const vazio = contagens[f.v] === 0 && filtro !== f.v;
               return (
@@ -1475,12 +1598,12 @@ export default function ContasPage() {
                   disabled={vazio}
                   aria-label={vazio ? `${f.label}: nenhuma` : undefined}
                   className={cx(
-                    "h-8 shrink-0 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors",
+                    "h-7 shrink-0 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors",
                     filtro === f.v
-                      ? "bg-brand-500 text-on-brand"
+                      ? "bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand"
                       : vazio
-                        ? "cursor-default bg-ink-800/50 text-fg-mute/45"
-                        : "bg-ink-800 text-fg-mute hover:text-fg-dim"
+                        ? "cursor-default text-fg-mute/45"
+                        : "text-fg-mute hover:bg-fg/[0.06] hover:text-fg-dim"
                   )}
                 >
                   {f.label}
@@ -2170,6 +2293,45 @@ export default function ContasPage() {
 /* ------------------------------ peças ------------------------------ */
 
 /** O cabeçalho de cartão da referência: título em letra normal e o subtítulo. */
+/**
+ * Um dos quatro cartões do topo: título, contexto pequeno, a seta que leva à
+ * lista já filtrada e o número com o seu desenho embaixo.
+ */
+function CartaoNumero({
+  titulo,
+  sub,
+  rotuloAbrir,
+  onAbrir,
+  children,
+}: {
+  titulo: string;
+  sub: string;
+  rotuloAbrir: string;
+  onAbrir: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Card className="flex min-h-[188px] flex-col gap-3 p-5">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="truncate text-[14.5px] font-semibold text-fg">{titulo}</p>
+          <p className="mt-0.5 truncate text-[12px] text-fg-mute">{sub}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onAbrir}
+          aria-label={rotuloAbrir}
+          title={rotuloAbrir}
+          className="-mr-1.5 -mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-fg-mute transition-colors hover:bg-fg/[0.08] hover:text-fg"
+        >
+          <ArrowUpRight size={15} />
+        </button>
+      </div>
+      {children}
+    </Card>
+  );
+}
+
 function Cabeca({ titulo, sub }: { titulo: string; sub?: string }) {
   return (
     <div className="px-5 pt-5">
@@ -2198,6 +2360,22 @@ function Linha({
   const d = daysUntil(b.due_date);
   const paga = b.status === "paid";
   const abatida = ehAbatida(b);
+  /*
+   * A situação numa pílula, como a coluna "Situação" do estilo clean. No
+   * computador ela ganha coluna própria, de largura fixa, para os valores
+   * ficarem alinhados; no telefone continua no texto de baixo, onde cabe.
+   */
+  const situacao: { tom: "pos" | "neg" | "warn" | "neutral"; texto: string } | null = paga
+    ? { tom: "pos", texto: "Paga" }
+    : abatida
+      ? null
+      : atrasada
+        ? { tom: "neg", texto: `${Math.abs(d)}d em atraso` }
+        : d === 0
+          ? { tom: "warn", texto: "Vence hoje" }
+          : d > 0 && d <= 7
+            ? { tom: "warn", texto: `Vence em ${d}d` }
+            : { tom: "neutral", texto: "Em aberto" };
 
   return (
     <li className="group flex items-center gap-3 rounded-[14px] px-3 py-2.5 transition-colors hover:bg-ink-800">
@@ -2247,19 +2425,19 @@ function Linha({
             </span>
           )}
           {!paga && atrasada && (
-            <span className="inline-flex items-center gap-1 font-bold text-neg">
+            <span className="inline-flex items-center gap-1 font-bold text-neg sm:hidden">
               <AlertCircle size={10} />
               {Math.abs(d)}d em atraso
             </span>
           )}
           {!paga && d === 0 && (
-            <span className="inline-flex items-center gap-1 font-bold text-warn">
+            <span className="inline-flex items-center gap-1 font-bold text-warn sm:hidden">
               <Clock size={10} />
               vence hoje
             </span>
           )}
           {!paga && !abatida && d > 0 && d <= 7 && (
-            <span className="font-bold text-warn">em {d}d</span>
+            <span className="font-bold text-warn sm:hidden">em {d}d</span>
           )}
         </div>
         {abatida && <ProgressoAbatida conta={b} />}
@@ -2273,14 +2451,22 @@ function Linha({
         digitou ainda. Escrever zero nas duas faria o total do mês parecer
         completo quando não está. Ver `semValorAinda` em lib/types.
       */}
+      <span className="hidden w-[118px] shrink-0 justify-center sm:flex">
+        {situacao && (
+          <Badge tone={situacao.tom} ponto>
+            {situacao.texto}
+          </Badge>
+        )}
+      </span>
+
       {semValorAinda(b) ? (
-        <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-1 text-[11.5px] font-bold text-warn">
+        <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-1 text-[11.5px] font-bold text-warn sm:min-w-[104px] sm:text-center">
           a informar
         </span>
       ) : (
         <span
           className={cx(
-            "shrink-0 text-[14.5px] font-bold tracking-[-0.02em] tnum",
+            "shrink-0 text-right text-[14.5px] font-bold tracking-[-0.02em] tnum sm:min-w-[104px]",
             atrasada && "text-neg",
             paga && "text-fg-mute"
           )}

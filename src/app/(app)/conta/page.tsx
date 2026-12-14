@@ -163,7 +163,10 @@ export default function ContaPage() {
    */
   return (
     <div className="rise">
-      <TituloComNumeros titulo="Conta" className="mb-6">
+      {/* Coluna própria: o título e os cartões de número empilham com folga
+          (o TituloComNumeros é `contents` e não carrega margem). */}
+      <div className="mb-6 flex flex-col gap-4">
+      <TituloComNumeros titulo="Conta">
         <Kpi
           icone={<ShieldCheck size={17} />}
           valor={perfil.confirmado ? "Confirmado" : "Pendente"}
@@ -177,6 +180,7 @@ export default function ContaPage() {
           rotulo="último acesso"
         />
       </TituloComNumeros>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* ------------------------------ perfil ------------------------------ */}
