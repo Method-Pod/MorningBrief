@@ -1240,7 +1240,7 @@ function QuadroAgora({ itens }: { itens: ItemAgora[] }) {
                         : "bg-ink-800 text-fg-dim"
                   )}
                 >
-                  {i.tag}
+                  {i.tag.charAt(0).toLocaleUpperCase("pt-BR") + i.tag.slice(1)}
                 </em>
               </Link>
             </li>

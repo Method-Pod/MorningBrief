@@ -523,9 +523,22 @@ export function Badge({
       )}
     >
       {ponto && <i aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />}
-      {children}
+      {comMaiuscula(children)}
     </span>
   );
+}
+
+/*
+ * Selo começa com maiúscula ("Amanhã", "Hoje · 14:00", "Fixada"), a pedido
+ * dele. Feito aqui, e não com `first-letter:`, porque o selo é inline-flex e
+ * o ::first-letter não vale em caixa flex. Só mexe quando o selo COMEÇA com
+ * texto: "3 em aberto" e afins ficam como estão.
+ */
+function comMaiuscula(children: React.ReactNode): React.ReactNode {
+  const lista = React.Children.toArray(children);
+  const primeiro = lista[0];
+  if (typeof primeiro !== "string" || !primeiro) return children;
+  return [primeiro.charAt(0).toLocaleUpperCase("pt-BR") + primeiro.slice(1), ...lista.slice(1)];
 }
 
 /* ------------------------------ Segmented ------------------------------ */

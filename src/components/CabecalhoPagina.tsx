@@ -25,11 +25,11 @@ export function Kpi({
   tom?: "neg";
 }) {
   return (
-    <div className="card flex min-w-0 flex-col gap-3 p-4">
+    <div className="card flex min-w-0 flex-col gap-2.5 px-4 py-3.5">
       <span className="flex min-w-0 items-center gap-2.5">
         <span
           className={cx(
-            "grid h-8 w-8 shrink-0 place-items-center rounded-full [&>svg]:h-4 [&>svg]:w-4",
+            "grid h-7 w-7 shrink-0 place-items-center rounded-full [&>svg]:h-3.5 [&>svg]:w-3.5",
             tom === "neg" ? "bg-neg/12 text-neg" : "bg-ink-800 text-fg-dim"
           )}
         >
@@ -40,7 +40,7 @@ export function Kpi({
         </span>
       </span>
       <span className="flex flex-wrap items-center gap-2">
-        <b className={cx("numero text-[28px]", tom === "neg" && "text-neg")}>{valor}</b>
+        <b className={cx("numero text-[24px]", tom === "neg" && "text-neg")}>{valor}</b>
         {selo}
       </span>
     </div>
@@ -71,7 +71,7 @@ export function TituloComNumeros({
     <div className={cx("contents", className)}>
       <h1 className="titulo-pagina order-first min-w-0">{titulo}</h1>
       {children && (
-        <div className="order-last grid w-full grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
+        <div className="order-last grid w-full grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fill,minmax(190px,240px))]">
           {children}
         </div>
       )}

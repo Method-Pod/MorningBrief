@@ -34,18 +34,18 @@ export function FaixaResumo({
   return (
     <div
       className={cx(
-        "grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]",
+        "grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fill,minmax(190px,240px))]",
         className
       )}
     >
       {itens.map((it) => (
-        <div key={it.rotulo} className="card flex min-w-0 flex-col gap-3 p-4">
+        <div key={it.rotulo} className="card flex min-w-0 flex-col gap-2.5 px-4 py-3.5">
           <span className="flex min-w-0 items-center gap-2.5">
             {it.icone && (
               <span
                 aria-hidden
                 className={cx(
-                  "grid h-8 w-8 shrink-0 place-items-center rounded-full [&>svg]:h-4 [&>svg]:w-4",
+                  "grid h-7 w-7 shrink-0 place-items-center rounded-full [&>svg]:h-3.5 [&>svg]:w-3.5",
                   it.tom === "pos" ? "bg-pos/12 text-pos" : "bg-ink-800 text-fg-dim"
                 )}
               >
@@ -57,7 +57,7 @@ export function FaixaResumo({
             </span>
           </span>
           <span className="min-w-0">
-            <b className={cx("numero block text-[28px]", it.tom === "pos" ? "text-pos" : "text-fg")}>
+            <b className={cx("numero block text-[24px]", it.tom === "pos" ? "text-pos" : "text-fg")}>
               {it.valor}
             </b>
             {it.detalhe && (
