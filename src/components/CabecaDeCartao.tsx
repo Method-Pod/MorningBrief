@@ -67,3 +67,41 @@ export function CabecaDeCartao({
     </div>
   );
 }
+
+/** O círculo do ícone, para quem monta o cabeçalho à mão (cartões de item). */
+export const CHIP_ICONE =
+  "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim [&>svg]:h-4 [&>svg]:w-4";
+
+/**
+ * O título de uma seção FORA de cartão: "Onde buscar", "Biblioteca".
+ *
+ * Era um rótulo de 10px em caixa alta e cinza; no estilo clean a seção tem
+ * título de verdade, do mesmo tamanho do título de cartão, e a contagem numa
+ * pílula ao lado.
+ */
+export function TituloDeSecao({
+  children,
+  contagem,
+  className,
+  acao,
+}: {
+  children: React.ReactNode;
+  contagem?: React.ReactNode;
+  className?: string;
+  /** Algo à direita da linha: um botão, um seletor. */
+  acao?: React.ReactNode;
+}) {
+  return (
+    <div className={["flex min-w-0 items-center gap-2", className].filter(Boolean).join(" ")}>
+      <h2 className="flex min-w-0 items-center gap-2 text-[15px] font-semibold text-fg">
+        <span className="min-w-0 truncate">{children}</span>
+        {contagem !== undefined && contagem !== null && (
+          <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[11.5px] font-semibold text-fg-mute tnum">
+            {contagem}
+          </span>
+        )}
+      </h2>
+      {acao && <div className="ml-auto flex items-center gap-2">{acao}</div>}
+    </div>
+  );
+}

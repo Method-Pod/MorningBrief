@@ -3,14 +3,18 @@
 import * as React from "react";
 import { CabecalhoCrescimento } from "@/components/AbasCrescimento";
 import { FaixaResumo } from "@/components/FaixaResumo";
+import { TituloDeSecao } from "@/components/CabecaDeCartao";
 import { useSearchParams } from "next/navigation";
 import {
   BookOpen,
   Check,
+  CheckCircle2,
+  Library,
   Loader2,
   Pencil,
   Plus,
   RotateCw,
+  FileText,
   Search,
   Target,
   Trash2,
@@ -1047,16 +1051,19 @@ export default function LeituraPage() {
         itens={[
           {
             rotulo: "Lendo",
+            icone: <BookOpen />,
             valor: contagem("reading"),
             detalhe: contagem("reading") === 1 ? "livro aberto" : "livros abertos",
           },
           {
             rotulo: "Na fila",
+            icone: <Library />,
             valor: contagem("queue"),
             detalhe: `${contagem("want")} na lista de desejos`,
           },
           {
             rotulo: `Lidos em ${anoAtual}`,
+            icone: <CheckCircle2 />,
             valor: meta ? `${lidosNoAno}/${meta}` : lidosNoAno,
             tom: meta && lidosNoAno >= meta ? "pos" : undefined,
             detalhe: (
@@ -1110,6 +1117,7 @@ export default function LeituraPage() {
           },
           {
             rotulo: "Páginas",
+            icone: <FileText />,
             valor: naSemana,
             detalhe: "nos últimos 7 dias",
           },
@@ -1146,10 +1154,8 @@ export default function LeituraPage() {
       */}
       {lendo.length > 0 && (
         <div className="space-y-2.5">
-          <h2 className="text-[16px] font-semibold text-fg">
-            Continuar lendo
-          </h2>
-          <div className="grid gap-3 lg:grid-cols-2">
+          <TituloDeSecao contagem={lendo.length}>Continuar lendo</TituloDeSecao>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {lendo.map((l, i) => {
               const pct = pctDe(l);
               return (
@@ -1182,16 +1188,15 @@ export default function LeituraPage() {
                           {l.authors ?? "—"}
                         </p>
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-800 px-2.5 py-1 text-[11px] font-semibold text-fg-dim">
-                        <span className="h-2 w-2 rounded-full bg-brand-500" />
+                      <Badge tone="brand" ponto className="shrink-0">
                         Lendo
-                      </span>
+                      </Badge>
                     </div>
 
                     {/* A caixinha de progresso dos cartões da referência: o anel,
                         a página e a barra. */}
                     {pct !== null ? (
-                      <div className="flex items-center gap-3 rounded-[16px] border border-line bg-ink-800 p-3">
+                      <div className="flex items-center gap-3 rounded-2xl bg-ink-800 p-3">
                         <span className="relative shrink-0">
                           <svg width="54" height="54" viewBox="0 0 54 54" className="-rotate-90">
                             <circle cx="27" cy="27" r="22" fill="none" stroke="var(--a-line)" strokeWidth="5" />
@@ -1248,9 +1253,7 @@ export default function LeituraPage() {
       {/* ------------------------------ estante ------------------------------ */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[16px] font-semibold text-fg">
-            Biblioteca
-          </h2>
+          <TituloDeSecao>Biblioteca</TituloDeSecao>
           {/* Rola de lado no lugar de quebrar: com cinco prateleiras os rótulos
               passam de 375px, e `Segmented` é uma tira só — quebrar deixaria
               metade dos botões fora do fundo arredondado. */}
@@ -1366,7 +1369,7 @@ export default function LeituraPage() {
                             style={{ transform: `scaleX(${pct / 100})` }}
                           />
                         </span>
-                        <span className="text-[9.5px] font-bold text-fg-mute tnum">
+                        <span className="text-[10px] font-semibold text-fg-mute tnum">
                           {pct}%
                         </span>
                       </span>
@@ -1388,7 +1391,7 @@ export default function LeituraPage() {
                         e sem a etiqueta não há como saber onde cada livro
                         mora. Nas outras abas ela repetiria o cabeçalho. */}
                     {prateleira === "todos" && (
-                      <span className="mt-1 block text-[9.5px] font-medium uppercase tracking-wider text-fg-mute">
+                      <span className="mt-1 block text-[10.5px] font-medium text-fg-mute">
                         {BOOK_STATUS_LABEL[l.status]}
                       </span>
                     )}
@@ -1499,7 +1502,7 @@ export default function LeituraPage() {
               />
             </Field>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Autor">
                 <Input
                   value={formEdit.authors}
@@ -1594,7 +1597,7 @@ export default function LeituraPage() {
               />
             </Field>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Prateleira">
                 <Select
                   value={ver.status}
@@ -1649,7 +1652,7 @@ export default function LeituraPage() {
             {ver.total_pages && (
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[12px] font-bold text-brand-400 tnum">
+                  <span className="text-[12px] font-semibold text-brand-400 tnum">
                     {pctDe(ver)}%
                   </span>
                   <span className="text-[11px] text-fg-mute tnum">
@@ -1696,7 +1699,7 @@ export default function LeituraPage() {
 
             {histDoVer.length > 0 && (
               <div>
-                <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-fg-mute">
+                <p className="mb-1.5 text-[12.5px] font-medium text-fg-dim">
                   Histórico
                 </p>
                 <ul className="max-h-[20vh] space-y-1 overflow-y-auto rounded-[12px] bg-ink-800 px-3 py-2.5">
@@ -1828,7 +1831,7 @@ export default function LeituraPage() {
                 />
               </Field>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Autor">
                   <Input
                     value={manual.authors}

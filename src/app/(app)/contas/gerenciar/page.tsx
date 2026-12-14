@@ -12,6 +12,7 @@ import { brl, dataCurta, rotuloMes, todayISO, valorDigitado } from "@/lib/format
 import { avisoDeExclusao, repartirSerie, separarCompras } from "@/lib/serieDeContas";
 import { useCategorias } from "@/components/Categorias";
 import {
+  Badge,
   Button,
   Card,
   Field,
@@ -27,6 +28,7 @@ import {
 } from "@/components/ui";
 import { SeletorDeData } from "@/components/SeletorDeData";
 import { ResumoDaConta } from "@/components/ResumoDaConta";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
 import { EditorParcelas } from "@/components/Parcelamento";
 import { editarGrade, type Ajuste } from "@/lib/ajusteDeParcelas";
 import {
@@ -348,7 +350,7 @@ export default function GerenciarPage() {
         <Link
           href="/contas"
           aria-label="Voltar para o Financeiro"
-          className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-[12px] text-fg-dim transition-colors hover:bg-ink-800 hover:text-fg"
+          className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
         >
           <ArrowLeft size={18} />
         </Link>
@@ -369,16 +371,19 @@ export default function GerenciarPage() {
       {/* Filtros soltos e as contas em grade de cartões, como a tela de
           projetos da referência. Era uma lista dentro de um cartão só. */}
       <div className="mt-4">
-        <div className="flex flex-wrap gap-1.5">
+        {/* Num trilho só, como os filtros do Financeiro: o escolhido roxo
+            cheio, os outros soltos dentro. */}
+        <div className="sem-barra inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-[var(--a-line)] bg-ink-800 p-1">
           {FILTROS.map((f) => (
             <button
               key={f.v}
               onClick={() => setFiltro(f.v)}
+              aria-pressed={filtro === f.v}
               className={cx(
-                "h-8 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors",
+                "h-7 shrink-0 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors",
                 filtro === f.v
-                  ? "bg-brand-500 text-on-brand"
-                  : "bg-ink-800 text-fg-mute hover:text-fg-dim"
+                  ? "bg-brand-500 bg-[image:var(--a-degrade)] text-on-brand"
+                  : "text-fg-mute hover:bg-fg/[0.06] hover:text-fg-dim"
               )}
             >
               {f.label}
@@ -423,7 +428,7 @@ export default function GerenciarPage() {
                 : "Nenhuma conta ainda. Crie a primeira no Financeiro."}
           </p>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {visiveis.map((s) => (
               <LinhaSerie
                 key={s.chave}
@@ -529,7 +534,7 @@ function LinhaSerie({
   return (
     <li className="card group flex flex-col p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/15 text-brand-400">
+        <span aria-hidden className={CHIP_ICONE}>
           {s.tipo === "fixa" ? (
             <Repeat2 size={16} />
           ) : s.tipo === "parcelada" ? (
@@ -545,23 +550,19 @@ function LinhaSerie({
             {nota && <span className="font-semibold text-fg-dim"> · {nota}</span>}
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-800 px-2.5 py-1 text-[11px] font-semibold text-fg-dim">
-          <span
-            className={cx(
-              "h-2 w-2 rounded-full",
-              s.emAberto.length ? "bg-warn" : "bg-pos"
-            )}
-          />
+        {/* A bolinha diz a situação (laranja: tem parcela em aberto; verde:
+            em dia); o texto diz o tipo. */}
+        <Badge ponto tone={s.emAberto.length ? "warn" : "pos"} className="shrink-0">
           {NOME_TIPO[s.tipo]}
-        </span>
+        </Badge>
       </div>
 
-      <p className="mt-3 text-[24px] font-semibold leading-none tracking-[-0.03em] tnum">
+      <p className="numero mt-4 text-[30px]">
         {brl(s.valor)}
       </p>
 
       {/* A caixinha de progresso da referência: anel, a frase e a barra. */}
-      <div className="mt-3 flex items-center gap-3 rounded-[16px] border border-line bg-ink-800 p-3">
+      <div className="mt-3 flex items-center gap-3 rounded-2xl bg-ink-800 p-3">
         {pct !== null ? (
           <span className="relative shrink-0">
             <svg width="54" height="54" viewBox="0 0 54 54" className="-rotate-90">
@@ -585,7 +586,7 @@ function LinhaSerie({
             </span>
           </span>
         ) : (
-          <span className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full border border-line text-fg-mute">
+          <span className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full bg-[var(--vidro)] text-fg-mute">
             <Repeat2 size={18} />
           </span>
         )}
@@ -620,9 +621,9 @@ function LinhaSerie({
           <button
             onClick={onEditarSerie}
             aria-label={`Editar a recorrência de ${s.descricao}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-brand-500/12 px-3 text-[11px] font-bold uppercase tracking-wide text-brand-400 transition-colors hover:bg-brand-500/20 lg:h-[26px]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-brand-500/12 px-3 text-[12px] font-semibold text-brand-400 transition-colors hover:bg-brand-500/20 lg:h-7"
           >
-            <Repeat2 size={12} strokeWidth={2.5} />
+            <Repeat2 size={13} />
             Recorrente
           </button>
         ) : (
@@ -640,7 +641,7 @@ function LinhaSerie({
                   paga ? "paga" : "em aberto"
                 }`}
                 className={cx(
-                  "h-8 rounded-full px-2.5 text-[10.5px] font-bold uppercase tracking-wide transition-colors tnum lg:h-[26px] lg:px-2",
+                  "h-8 rounded-full px-2.5 text-[11.5px] font-semibold transition-colors tnum first-letter:uppercase lg:h-7",
                   paga
                     ? "bg-pos/14 text-pos hover:bg-pos/24"
                     : "bg-warn/14 text-warn ring-1 ring-inset ring-warn/25 hover:bg-warn/24"
@@ -663,23 +664,25 @@ function LinhaSerie({
             onClick={onGerarParcelas}
             title={`Lançar as ${s.faltam} parcelas que faltam`}
             aria-label={`Lançar as ${s.faltam} parcelas que faltam de ${s.descricao}`}
-            className="inline-flex h-8 items-center gap-0.5 rounded-full border border-dashed border-brand-500/45 px-2.5 text-[10.5px] font-bold text-brand-400 transition-colors hover:bg-brand-500/12 lg:h-[26px] lg:px-2"
+            className="inline-flex h-8 items-center gap-0.5 rounded-full border border-dashed border-brand-500/45 px-2.5 text-[11.5px] font-semibold text-brand-400 transition-colors hover:bg-brand-500/12 lg:h-7"
           >
-            <Plus size={11} strokeWidth={3} />
+            <Plus size={12} />
             <span className="tnum">{s.faltam}</span>
           </button>
         )}
       </div>
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-soft pt-3">
-        <span className="text-[12px] font-semibold text-warn tnum">
-          {s.emAberto.length > 0 ? `${s.emAberto.length} em aberto` : ""}
-        </span>
+        {s.emAberto.length > 0 ? (
+          <Badge ponto tone="warn">{s.emAberto.length} em aberto</Badge>
+        ) : (
+          <span />
+        )}
         <div className="flex shrink-0 gap-1.5">
           <button
             onClick={onEditarSerie}
             aria-label={`Editar ${s.descricao}`}
-            className="grid h-9 w-9 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg"
+            className="grid h-9 w-9 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
           >
             <Pencil size={15} />
           </button>
@@ -687,7 +690,7 @@ function LinhaSerie({
             onClick={onExcluir}
             aria-label={`Excluir os lançamentos futuros de ${s.descricao}`}
             title="Exclui o que ainda vai vencer. O histórico fica."
-            className="grid h-9 w-9 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-neg/15 hover:text-neg"
+            className="grid h-9 w-9 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-neg/15 hover:text-neg"
           >
             <Trash2 size={15} />
           </button>
@@ -1082,7 +1085,7 @@ function Editor({
           </div>
 
           <div className="flex flex-col gap-3.5 border-t border-line-soft pt-4">
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <Field
                 label={parcelada ? "Valor da parcela (R$)" : "Valor (R$)"}
                 hint={comGrade ? "Vai para as linhas que você não ajustou." : undefined}
@@ -1101,7 +1104,7 @@ function Editor({
               </Field>
             </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <Field label="Categoria" className={parcelada ? undefined : "sm:col-span-2"}>
                 <Select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
                   {listaCategorias.map((c) => (
@@ -1127,7 +1130,7 @@ function Editor({
             </div>
 
             {serie.tipo === "fixa" && (
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-[14px] bg-ink-800 p-3.5">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl bg-ink-800 p-3.5">
                 <input
                   type="checkbox"
                   checked={fixa}
@@ -1151,7 +1154,7 @@ function Editor({
             )}
 
             {comGrade && (
-              <div className="rounded-[14px] bg-ink-800 p-3.5">
+              <div className="rounded-2xl bg-ink-800 p-3.5">
                 {pagas.length > 0 && (
                   <p className="text-[11.5px] leading-relaxed text-fg-mute">
                     {parcelada ? (
@@ -1183,7 +1186,7 @@ function Editor({
                   />
                 )}
                 {removidas.length > 0 && (
-                  <p className="mt-2.5 rounded-[12px] bg-warn/12 px-3 py-2 text-[11.5px] text-warn">
+                  <p className="mt-2.5 rounded-2xl bg-warn/12 px-3 py-2 text-[11.5px] text-warn">
                     Ao salvar, {removidas.length === 1 ? "sai a parcela" : "saem as parcelas"}{" "}
                     {emLista(removidas.map((l) => `${l.no}/${conta.installment_total}`))}.
                   </p>
@@ -1207,10 +1210,10 @@ function Editor({
             marcar "paga" em todos marcaria como pago o que ninguém pagou.
           */}
           <section className="flex flex-col gap-3.5 border-t border-line-soft pt-4">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-fg-mute">
+            <p className="text-[13px] font-semibold text-fg">
               Só do lançamento de {rotuloMes(conta.due_date.slice(0, 7))}
             </p>
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <Field label="Situação">
                 <Select value={status} onChange={(e) => setStatus(e.target.value)}>
                   <option value="pending">Em aberto</option>
@@ -1232,7 +1235,7 @@ function Editor({
           </section>
 
           {erro && (
-            <p className="rounded-[14px] bg-neg/12 px-3.5 py-3 text-xs font-medium text-neg">
+            <p className="rounded-2xl bg-neg/12 px-3.5 py-3 text-xs font-medium text-neg">
               {erro}
             </p>
           )}

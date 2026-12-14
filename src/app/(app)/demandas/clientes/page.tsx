@@ -351,7 +351,7 @@ export default function ClientesPage() {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Link
           href="/demandas"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-ink-800 text-fg-dim transition-colors hover:text-fg"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
           aria-label="Voltar para demandas"
         >
           <ArrowLeft size={16} />
@@ -389,8 +389,10 @@ export default function ClientesPage() {
       ) : clientes.length === 0 ? (
         <Card>
           <div className="p-6 text-center">
-            <Users size={20} className="mx-auto text-fg-mute" />
-            <p className="mt-2 text-[13.5px] font-semibold">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-ink-800 text-fg-mute">
+              <Users size={20} />
+            </span>
+            <p className="mt-3 text-[14px] font-semibold">
               Nenhum cliente cadastrado
             </p>
             <p className="mt-1 text-[12.5px] text-fg-mute">
@@ -411,11 +413,11 @@ export default function ClientesPage() {
               <Card key={c.id}>
                 {/*
                   O cartão de cliente da referência: avatar com as iniciais, o
-                  nome, e uma caixinha com os números. Os botões viram círculos
-                  com borda, como os de lá.
+                  nome, e uma caixinha com os números. Os botões são círculos
+                  sólidos, como os de lá.
                 */}
                 <div className="flex items-start gap-3 px-5 pt-5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-500/18 text-[14px] font-bold text-brand-400">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-500/15 text-[14px] font-semibold text-brand-400">
                     {c.nome
                       .split(/\s+/)
                       .filter(Boolean)
@@ -437,7 +439,7 @@ export default function ClientesPage() {
                     type="button"
                     onClick={() => editarCliente(c)}
                     aria-label={`Editar ${c.nome}`}
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
                   >
                     <Pencil size={14} />
                   </button>
@@ -445,22 +447,24 @@ export default function ClientesPage() {
                     type="button"
                     onClick={() => excluirCliente(c)}
                     aria-label={`Excluir ${c.nome}`}
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-neg/12 hover:text-neg"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-neg/12 hover:text-neg"
                   >
                     <Trash2 size={14} />
                   </button>
                 </div>
 
-                <div className="mx-5 mt-4 grid grid-cols-2 gap-3 rounded-[16px] border border-line bg-ink-800 p-3">
-                  <span>
-                    <span className="block text-[11.5px] text-fg-mute">Em aberto</span>
-                    <b className={cx("mt-0.5 block text-[18px] font-semibold tnum", abertas > 0 && "text-brand-400")}>
+                {/* Os números num painel sólido, número grande e leve, como os
+                    cartões de número do resto do app. */}
+                <div className="mx-5 mt-4 grid grid-cols-2 overflow-hidden rounded-2xl bg-ink-800">
+                  <span className="px-4 py-3">
+                    <span className="block text-[12px] text-fg-mute">Em aberto</span>
+                    <b className={cx("numero mt-1.5 block text-[26px]", abertas > 0 && "text-brand-400")}>
                       {abertas}
                     </b>
                   </span>
-                  <span>
-                    <span className="block text-[11.5px] text-fg-mute">Projetos</span>
-                    <b className="mt-0.5 block text-[18px] font-semibold tnum">{meus.length}</b>
+                  <span className="border-l border-line-soft px-4 py-3">
+                    <span className="block text-[12px] text-fg-mute">Projetos</span>
+                    <b className="numero mt-1.5 block text-[26px]">{meus.length}</b>
                   </span>
                 </div>
 
@@ -485,7 +489,7 @@ export default function ClientesPage() {
                       setEditandoProjeto(null);
                       setNomeProjeto("");
                     }}
-                    className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-dashed border-line text-[12px] font-semibold text-fg-mute transition-colors hover:border-brand-400 hover:text-brand-400"
+                    className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-dashed border-line text-[12.5px] font-semibold text-fg-mute transition-colors hover:border-brand-400 hover:text-brand-400"
                   >
                     <Plus size={13} />
                     projeto
@@ -527,7 +531,7 @@ export default function ClientesPage() {
             </p>
           )}
           {erro && (
-            <p className="rounded-[14px] bg-neg/12 p-3 text-xs font-medium text-neg">
+            <p className="rounded-2xl bg-neg/12 p-3 text-xs font-medium text-neg">
               {erro}
             </p>
           )}
@@ -625,7 +629,7 @@ function ListaProjetos({
           data-ordenavel
           style={estilo(i)}
           className={cx(
-            "flex items-center gap-2 border-b border-line-soft py-1.5 last:border-0",
+            "flex items-center gap-2 border-b border-line-soft py-2 last:border-0",
             /* Enquanto uma linha viaja, a borda dela atrapalha: ela corta o
                desenho no meio das duas vagas. O fundo sólido é o que faz a
                linha parecer estar POR CIMA da lista, e não dentro dela. */
@@ -649,27 +653,37 @@ function ListaProjetos({
           ) : (
             <FolderOpen size={12} className="shrink-0 text-fg-mute" />
           )}
-          <span className="min-w-0 flex-1 truncate text-[12.5px]">
+          <span className="min-w-0 flex-1 truncate text-[13px] text-fg-dim">
             {p.nome}
           </span>
-          <span className="shrink-0 text-[11px] text-fg-mute tnum">
+          {/* As demandas em aberto do projeto, numa pílula: roxa quando há,
+              apagada quando é zero. */}
+          <span
+            title="Demandas em aberto"
+            className={cx(
+              "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold tnum",
+              (abertas.get(p.id) ?? 0) > 0
+                ? "bg-brand-500/12 text-brand-400"
+                : "bg-ink-800 text-fg-mute"
+            )}
+          >
             {abertas.get(p.id) ?? 0}
           </span>
           <button
             type="button"
             onClick={() => onRenomear(p)}
             aria-label={`Renomear ${p.nome}`}
-            className="grid h-6 w-6 shrink-0 place-items-center rounded text-fg-mute transition-colors hover:text-fg"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-fg-mute transition-colors hover:bg-fg/[0.08] hover:text-fg"
           >
-            <Pencil size={11} />
+            <Pencil size={12} />
           </button>
           <button
             type="button"
             onClick={() => onExcluir(p)}
             aria-label={`Excluir ${p.nome}`}
-            className="grid h-6 w-6 shrink-0 place-items-center rounded text-fg-mute transition-colors hover:text-neg"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-fg-mute transition-colors hover:bg-neg/12 hover:text-neg"
           >
-            <Trash2 size={11} />
+            <Trash2 size={12} />
           </button>
         </li>
       ))}

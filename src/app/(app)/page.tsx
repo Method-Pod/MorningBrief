@@ -592,7 +592,7 @@ export default function HomePage() {
         A grade da referência: a coluna larga com a lista do dia e, ao lado, o
         cartão de cor com o anel -- o "Team quota" de lá, que aqui é o dia.
       */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* A semana fechada, de domingo às 18h até segunda à noite. Some
             sozinho fora dessa janela. Ver components/RevisaoDaSemana. */}
         <CartaoRevisao />

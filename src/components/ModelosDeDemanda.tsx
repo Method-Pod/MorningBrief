@@ -230,7 +230,7 @@ export function GerenciarModelos({
   const resumo = () => {
     const quem = nomeDoCliente(form.cliente_id || null, form.projeto_id || null);
     return (
-      <div className="rounded-[22px] border border-[color-mix(in_srgb,var(--a)_40%,var(--vidro-borda))] bg-[color-mix(in_srgb,var(--a)_20%,var(--vidro))] p-4 shadow-[inset_0_1px_0_var(--vidro-brilho)]">
+      <div className="rounded-[22px] border border-[var(--vidro-borda)] bg-[color-mix(in_srgb,var(--a)_8%,var(--vidro-forte))] p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[12px] font-medium text-fg-dim">{textoDoPrazo(Number.isInteger(prazoDias) ? prazoDias : null)}</span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-800 px-2.5 py-1 text-[11.5px] font-semibold">

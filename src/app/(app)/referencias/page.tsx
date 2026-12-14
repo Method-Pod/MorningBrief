@@ -45,6 +45,7 @@ import {
   EsqueletoPagina,
 } from "@/components/ui";
 import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
+import { TituloDeSecao } from "@/components/CabecaDeCartao";
 import { Contador } from "@/components/Contador";
 
 /**
@@ -859,19 +860,14 @@ export default function ReferenciasPage() {
         gesto.
       */}
       {sitesDeBusca.length > 0 && (
-        <div className="space-y-2">
-          <h2 className="text-[10px] font-medium uppercase tracking-wider text-fg-mute">
-            Onde buscar
-            <span className="ml-1.5 normal-case text-fg-mute/70">
-              · {sitesDeBusca.length}
-            </span>
-          </h2>
+        <div className="space-y-3">
+          <TituloDeSecao contagem={sitesDeBusca.length}>Onde buscar</TituloDeSecao>
           <Card className="px-3 sm:px-4">
             <ul className="divide-y divide-line-soft">
               {sitesDeBusca.map((r, i) => (
                 <li
                   key={r.id}
-                  className="entra group flex items-center gap-2.5 py-2"
+                  className="entra group flex items-center gap-3 py-2.5"
                   style={{ "--i": i } as React.CSSProperties}
                 >
                   {/*
@@ -884,7 +880,7 @@ export default function ReferenciasPage() {
                     Três degraus: o ícone que o site declara, o /favicon.ico do
                     domínio, e a bússola. Ver `iconeDaLista`.
                   */}
-                  <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[9px] bg-ink-900 ring-1 ring-line-soft">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-ink-800">
                     {iconeDaLista(r, quebradas[r.id]) ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -897,10 +893,10 @@ export default function ReferenciasPage() {
                             [r.id]: (q[r.id] ?? 0) + 1,
                           }))
                         }
-                        className="h-[22px] w-[22px] object-contain"
+                        className="h-5 w-5 object-contain"
                       />
                     ) : (
-                      <Compass size={14} className="text-brand-400/60" />
+                      <Compass size={15} className="text-fg-dim" />
                     )}
                   </span>
 
@@ -911,10 +907,10 @@ export default function ReferenciasPage() {
                     title={[r.name, r.url, r.notes].filter(Boolean).join("\n")}
                     className="min-w-0 flex-1"
                   >
-                    <span className="block truncate text-[12.5px] font-semibold leading-tight hover:text-brand-400">
+                    <span className="block truncate text-[13.5px] font-semibold leading-tight hover:text-brand-400">
                       {r.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-[10px] text-fg-mute">
+                    <span className="mt-0.5 block truncate text-[11.5px] text-fg-mute">
                       {r.notes || dominioDe(r.url)}
                     </span>
                   </a>
@@ -1052,7 +1048,7 @@ export default function ReferenciasPage() {
                     href={aberturaDe(r)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-w-0 flex-1 truncate text-[12px] font-semibold leading-tight hover:text-brand-400"
+                    className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-tight hover:text-brand-400"
                   >
                     {r.name}
                   </a>
@@ -1095,7 +1091,7 @@ export default function ReferenciasPage() {
                     rótulos do cartão, e separá-los em duas linhas fazia a
                     altura crescer para dizer o mesmo. */}
                 <div className="mt-1 flex min-w-0 items-center gap-1.5 overflow-hidden">
-                  <span className="shrink-0 text-[10px] text-fg-mute">
+                  <span className="shrink-0 text-[11px] text-fg-mute">
                     {dominioDe(r.url)}
                   </span>
                   {(doLink.get(r.id) ?? []).slice(0, 2).map((cid) => (
@@ -1108,7 +1104,7 @@ export default function ReferenciasPage() {
                   {/* Passando de duas coleções, o resto vira um número: três
                       pastilhas não cabem e a terceira sairia cortada. */}
                   {(doLink.get(r.id) ?? []).length > 2 && (
-                    <span className="shrink-0 text-[10px] text-fg-mute tnum">
+                    <span className="shrink-0 text-[11px] text-fg-mute tnum">
                       +{(doLink.get(r.id) ?? []).length - 2}
                     </span>
                   )}

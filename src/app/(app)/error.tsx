@@ -31,7 +31,7 @@ export default function ErroDaTela({
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-[14px] bg-neg/12 text-neg">
         <AlertTriangle size={22} />
       </div>
-      <h1 className="mt-4 text-[19px] font-bold tracking-[-0.02em]">
+      <h1 className="mt-4 text-[19px] font-semibold tracking-[-0.02em]">
         Esta tela não abriu
       </h1>
       <p className="mt-1.5 text-[13.5px] leading-relaxed text-fg-mute">

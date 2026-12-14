@@ -33,6 +33,7 @@ import { MenuSuspenso } from "@/components/MenuSuspenso";
 import { cortar, pedir } from "@/lib/teto";
 import { MostrarMais } from "@/components/MostrarMais";
 import {
+  Badge,
   Button,
   Card,
   Empty,
@@ -471,24 +472,20 @@ export default function AnotacoesPage() {
           <FileText size={15} />
         </span>
         <div className="flex min-w-0 flex-1 flex-wrap justify-end gap-1">
+          {/* Fixada é estado: pílula com a bolinha, como as situações das
+              outras telas. Categoria é rótulo: pílula roxa sem bolinha. */}
           {n.pinned && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-ink-800 px-2 py-0.5 text-[10.5px] font-semibold text-fg-dim">
-              <Pin size={10} />
-              fixada
-            </span>
+            <Badge ponto>fixada</Badge>
           )}
           {(daNota.get(n.id) ?? []).slice(0, 2).map((cid) => (
-            <span
-              key={cid}
-              className="inline-flex max-w-[140px] items-center truncate rounded-full bg-brand-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-brand-400"
-            >
-              {nomeDaCat.get(cid)}
-            </span>
+            <Badge key={cid} tone="brand" className="max-w-[140px]">
+              <span className="min-w-0 truncate">{nomeDaCat.get(cid)}</span>
+            </Badge>
           ))}
           {(daNota.get(n.id) ?? []).length > 2 && (
-            <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[10.5px] font-semibold text-fg-mute tnum">
+            <Badge className="tnum">
               +{(daNota.get(n.id) ?? []).length - 2}
-            </span>
+            </Badge>
           )}
         </div>
       </div>
@@ -498,7 +495,7 @@ export default function AnotacoesPage() {
         href={`/anotacoes/${n.id}`}
         className="mt-3 block min-w-0 flex-1 after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
       >
-        <span className="line-clamp-2 text-[16px] font-semibold leading-snug tracking-[-0.01em]">
+        <span className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em]">
           {n.title || "Sem título"}
         </span>
       </Link>
@@ -666,7 +663,7 @@ export default function AnotacoesPage() {
         /* Cada nota no seu próprio cartão, com um respiro entre elas. Numa
            moldura só, separadas por um fio, elas se liam como uma tabela
            contínua — pedido dele: separar. */
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{vista.map(linha)}</ul>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{vista.map(linha)}</ul>
       )}
 
       {temMais && (

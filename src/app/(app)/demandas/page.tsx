@@ -71,6 +71,7 @@ import {
   ErroDeCarga,
 } from "@/components/ui";
 import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
 import { FiltroDeCliente, type ItemDoFiltro } from "@/components/FiltroDeCliente";
 import { Contador } from "@/components/Contador";
 import { SeletorDeData } from "@/components/SeletorDeData";
@@ -824,7 +825,7 @@ export default function DemandasPage() {
     return (
       <div
         style={{ "--tom": tom } as React.CSSProperties}
-        className="rounded-[22px] border border-[color-mix(in_srgb,var(--tom)_40%,var(--vidro-borda))] bg-[color-mix(in_srgb,var(--tom)_24%,var(--vidro))] p-4 shadow-[inset_0_1px_0_var(--vidro-brilho)]"
+        className="rounded-[22px] border border-[var(--vidro-borda)] bg-[color-mix(in_srgb,var(--tom)_8%,var(--vidro-forte))] p-4"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="text-[12px] font-medium text-fg-dim">
@@ -1297,7 +1298,7 @@ export default function DemandasPage() {
         )
       ) : view === "board" ? (
         /* ------------------------------ quadro ------------------------------ */
-        <div className="grid gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
           {COLUMNS.map((col) => {
             const items = byStatus(col);
             /*
@@ -1332,14 +1333,14 @@ export default function DemandasPage() {
                     <span className="text-[14px] font-semibold">
                       {STATUS_LABEL[col]}
                     </span>
-                    <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[11px] font-semibold text-fg-mute tnum">
+                    <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[11.5px] font-semibold text-fg-mute tnum">
                       {items.length}
                     </span>
                   </div>
                   <button
                     onClick={() => startNew(col)}
                     aria-label={`Nova demanda em ${STATUS_LABEL[col]}`}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-mute transition-colors hover:bg-fg/[0.08] hover:text-fg"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-ink-800 text-fg-mute transition-colors hover:bg-fg/[0.08] hover:text-fg"
                   >
                     <Plus size={14} />
                   </button>
@@ -1402,10 +1403,12 @@ export default function DemandasPage() {
           <div className="space-y-4">
             {grupos.map((g) => (
               <Card key={g.chave} className="overflow-hidden">
-                <div className="flex flex-wrap items-center gap-2 border-b border-line-soft px-5 py-3">
-                  <Building2 size={14} className="text-fg-mute" />
-                  <h2 className="text-[13.5px] font-semibold">{g.nome}</h2>
-                  <span className="text-[11px] text-fg-mute tnum">
+                <div className="flex flex-wrap items-center gap-2.5 border-b border-line-soft px-5 py-3.5">
+                  <span aria-hidden className={CHIP_ICONE}>
+                    <Building2 size={16} />
+                  </span>
+                  <h2 className="text-[15px] font-semibold">{g.nome}</h2>
+                  <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[11.5px] font-semibold text-fg-mute tnum">
                     {g.abertas} aberta{g.abertas === 1 ? "" : "s"}
                   </span>
                   {/* O vermelho medido do urgente: o `neg` antigo dava 3,58:1
@@ -1559,7 +1562,7 @@ export default function DemandasPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">
               <thead>
-                <tr className="border-b border-line-soft text-left text-[11px] uppercase tracking-wider text-fg-mute">
+                <tr className="border-b border-line-soft text-left text-[12px] text-fg-mute">
                   <th className="px-5 py-2.5 font-medium">Demanda</th>
                   <th className="px-3 py-2.5 font-medium">Cliente</th>
                   <th className="px-3 py-2.5 font-medium">Prioridade</th>
@@ -1615,19 +1618,22 @@ export default function DemandasPage() {
                     </td>
                     <td className="px-3 py-3">
                       {t.due_date ? (
-                        <span
-                          className={cx(
-                            "text-xs tnum",
-                            t.status !== "done" && daysUntil(t.due_date) < 0
-                              ? "text-neg"
-                              : "text-fg-dim"
-                          )}
+                        <Badge
+                          ponto
+                          className="tnum"
+                          tone={
+                            t.status === "done"
+                              ? "neutral"
+                              : daysUntil(t.due_date) < 0
+                                ? "neg"
+                                : daysUntil(t.due_date) === 0
+                                  ? "warn"
+                                  : "neutral"
+                          }
                         >
                           {dateBR(t.due_date)}
-                          {horaCurta(t.due_time) && (
-                            <span className="text-fg-mute"> · {horaCurta(t.due_time)}</span>
-                          )}
-                        </span>
+                          {horaCurta(t.due_time) && <span className="opacity-70">· {horaCurta(t.due_time)}</span>}
+                        </Badge>
                       ) : (
                         <span className="text-xs text-fg-mute">—</span>
                       )}
@@ -1868,7 +1874,7 @@ export default function DemandasPage() {
                 formulario nao saltar ao trocar de avulsa para recorrente. */}
             {!form.recurring ? (
               <>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Prazo">
                   <SeletorDeData
                     value={form.due_date}
@@ -1903,7 +1909,7 @@ export default function DemandasPage() {
                 de antes -- um clique numa etapa --, com a ordem à vista.
               */}
               <div>
-                <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+                <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">
                   Status
                 </span>
                 <div role="radiogroup" aria-label="Status" className="flex">
@@ -1944,7 +1950,7 @@ export default function DemandasPage() {
               </div>
               </>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Frequência">
                   <Select
                     value={form.frequency}

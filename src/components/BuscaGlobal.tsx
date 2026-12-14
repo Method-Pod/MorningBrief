@@ -368,7 +368,7 @@ export function BuscaGlobal() {
                     </span>
                   )}
                 </span>
-                <span className="shrink-0 text-[10.5px] font-semibold uppercase tracking-wider text-fg-mute">
+                <span className="shrink-0 text-[11.5px] font-semibold text-fg-mute">
                   {a.onde}
                 </span>
               </button>

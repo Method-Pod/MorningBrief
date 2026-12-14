@@ -71,7 +71,7 @@ export function TituloComNumeros({
     <div className={cx("contents", className)}>
       <h1 className="titulo-pagina order-first min-w-0">{titulo}</h1>
       {children && (
-        <div className="order-last grid w-full grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]">
+        <div className="order-last grid w-full grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
           {children}
         </div>
       )}

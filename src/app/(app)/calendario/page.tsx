@@ -54,6 +54,8 @@ import {
   EsqueletoPagina,
 } from "@/components/ui";
 import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
+import { CabecaDeCartao } from "@/components/CabecaDeCartao";
+import { tomDaPrioridade } from "@/components/CartaoDeDemanda";
 import { Contador } from "@/components/Contador";
 import { MenuSuspenso } from "@/components/MenuSuspenso";
 import { SeletorDeData } from "@/components/SeletorDeData";
@@ -496,7 +498,11 @@ export default function CalendarioPage() {
           </Button>
           <Button variant="primary" onClick={() => startNew(selected)}>
             <Plus size={15} />
-            Novo evento
+            {/* "Novo" no celular: com os três botões, "Novo evento" quebrava
+                em duas linhas. */}
+            <span className="whitespace-nowrap">
+              Novo<span className="hidden sm:inline"> evento</span>
+            </span>
           </Button>
         </div>
       </div>
@@ -520,7 +526,7 @@ export default function CalendarioPage() {
               >
                 <ChevronRight size={15} />
               </button>
-              <h2 className="ml-1.5 text-[18px] font-semibold tracking-[-0.02em]">
+              <h2 className="ml-1.5 text-[22px] font-normal leading-none tracking-[-0.03em]">
                 {MONTHS[cursor.m]}{" "}
                 <span className="text-fg-mute">{cursor.y}</span>
               </h2>
@@ -536,7 +542,7 @@ export default function CalendarioPage() {
             {DOW.map((d, i) => (
               <div
                 key={i}
-                className="py-2 text-left text-[11px] font-semibold text-fg-mute sm:px-2"
+                className="py-2 text-left text-[12px] font-medium text-fg-mute sm:px-2"
               >
                 <span className="hidden sm:inline">{DOW_FULL[i]}</span>
                 <span className="sm:hidden">{d}</span>
@@ -567,19 +573,19 @@ export default function CalendarioPage() {
                   onClick={() => setSelected(cell.iso)}
                   onDoubleClick={() => startNew(cell.iso)}
                   className={cx(
-                    "relative flex min-h-[62px] flex-col items-start gap-1 rounded-[12px] border p-1.5 text-left transition-[background-color,border-color,transform] duration-200 hover:-translate-y-px sm:min-h-[92px] sm:rounded-[16px] sm:p-2",
+                    "relative flex min-h-[62px] flex-col items-start gap-1 rounded-[14px] border p-1.5 text-left transition-[background-color,border-color,transform] duration-200 hover:-translate-y-px sm:min-h-[92px] sm:rounded-[18px] sm:p-2",
                     !cell.inMonth && "opacity-35",
                     isToday
-                      ? "border-brand-500/50 bg-brand-500/20"
-                      : "border-line bg-ink-800 hover:bg-fg/[0.08]",
-                    isSel && "ring-2 ring-inset ring-brand-500/70"
+                      ? "border-brand-500/60 bg-brand-500/12"
+                      : "border-transparent bg-ink-800 hover:bg-fg/[0.08]",
+                    isSel && "ring-2 ring-inset ring-brand-500"
                   )}
                 >
                   <span
                     className={cx(
-                      "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-medium tnum",
+                      "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11.5px] font-medium tnum",
                       isToday
-                        ? "bg-brand-500 text-white"
+                        ? "bg-brand-500 text-on-brand"
                         : isSel
                           ? "text-brand-400"
                           : "text-fg-dim"
@@ -592,7 +598,7 @@ export default function CalendarioPage() {
                     {evs.slice(0, 2).map((e) => (
                       <div
                         key={e.id}
-                        className="flex items-center gap-1 truncate rounded-full bg-[var(--vidro)] px-1.5 py-0.5 text-[9.5px] font-medium text-fg-dim sm:text-[10.5px]"
+                        className="flex items-center gap-1 truncate rounded-full bg-[var(--vidro)] px-1.5 py-0.5 text-[10px] font-medium text-fg-dim sm:text-[11px]"
                       >
                         <span
                           className={cx(
@@ -606,14 +612,14 @@ export default function CalendarioPage() {
                     {visiveisDoIphone.map((e) => (
                       <div
                         key={e.id}
-                        className="flex items-center gap-1 truncate rounded-full border border-line-soft px-1.5 py-0.5 text-[9.5px] font-medium text-fg-mute sm:text-[10.5px]"
+                        className="flex items-center gap-1 truncate rounded-full border border-line-soft px-1.5 py-0.5 text-[10px] font-medium text-fg-mute sm:text-[11px]"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full border border-brand-400" />
                         <span className="truncate">{e.titulo}</span>
                       </div>
                     ))}
                     {total > 2 && (
-                      <p className="px-1 text-[9px] text-fg-mute">
+                      <p className="px-1 text-[10px] text-fg-mute">
                         +{total - 2} evento{total - 2 > 1 ? "s" : ""}
                       </p>
                     )}
@@ -622,14 +628,14 @@ export default function CalendarioPage() {
                   {(pendingBills.length > 0 || openTasks.length > 0) && (
                     <div className="mt-auto flex items-center gap-1.5 pt-0.5">
                       {pendingBills.length > 0 && (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] text-warn">
-                          <Wallet size={8} />
+                        <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-warn">
+                          <Wallet size={10} />
                           {pendingBills.length}
                         </span>
                       )}
                       {openTasks.length > 0 && (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] text-brand-400">
-                          <ListChecks size={8} />
+                        <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-brand-400">
+                          <ListChecks size={10} />
                           {openTasks.length}
                         </span>
                       )}
@@ -640,7 +646,7 @@ export default function CalendarioPage() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-line-soft px-4 py-3 text-[10px] text-fg-mute">
+          <div className="flex flex-wrap items-center gap-4 border-t border-line-soft px-4 py-3 text-[11.5px] text-fg-mute">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-brand-500" /> evento
             </span>
@@ -650,17 +656,17 @@ export default function CalendarioPage() {
               </span>
             )}
             <span className="inline-flex items-center gap-1.5">
-              <Wallet size={10} className="text-warn" /> conta a vencer
+              <Wallet size={12} className="text-warn" /> conta a vencer
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ListChecks size={10} className="text-brand-400" /> prazo de demanda
+              <ListChecks size={12} className="text-brand-400" /> prazo de demanda
             </span>
             <span className="ml-auto hidden sm:inline">
               duplo clique num dia cria evento
             </span>
           </div>
           {resumoExternos.some((r) => r.total === 0) && (
-            <p className="border-t border-line-soft px-4 py-2.5 text-[11px] text-warn">
+            <p className="border-t border-line-soft px-4 py-2.5 text-[12px] text-warn">
               O iCloud mandou{" "}
               {resumoExternos
                 .filter((r) => r.total === 0)
@@ -671,7 +677,7 @@ export default function CalendarioPage() {
             </p>
           )}
           {errosExternos.length > 0 && (
-            <p className="border-t border-line-soft px-4 py-2.5 text-[11px] text-warn">
+            <p className="border-t border-line-soft px-4 py-2.5 text-[12px] text-warn">
               Não carregou do iPhone:{" "}
               {errosExternos.map((e) => `${e.nome} (${e.erro})`).join(", ")}.{" "}
               <button
@@ -687,32 +693,30 @@ export default function CalendarioPage() {
 
         {/* ------------------------------ painel do dia ------------------------------ */}
         <Card className="flex flex-col">
-          <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-fg-mute">
-                {selected === today
-                  ? "Hoje"
-                  : DOW_FULL[new Date(selected + "T00:00:00").getDay()]}
-              </p>
-              <h2 className="mt-0.5 text-[15px] font-semibold tracking-tight tnum">
-                {dateBR(selected)}
-              </h2>
-            </div>
+          <CabecaDeCartao
+            icone={<CalendarDays size={16} />}
+            titulo={<span className="tnum">{dateBR(selected)}</span>}
+            sub={
+              selected === today
+                ? "Hoje"
+                : DOW_FULL[new Date(selected + "T00:00:00").getDay()]
+            }
+          >
             <Button size="sm" variant="subtle" onClick={() => startNew(selected)}>
               <Plus size={13} />
               Evento
             </Button>
-          </div>
+          </CabecaDeCartao>
 
-          <div className="flex-1 space-y-5 px-5 pb-5">
+          <div className="flex-1 space-y-5 px-5 pb-5 pt-4">
             {/* eventos */}
             <section>
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-mute">
-                <CalendarDays size={10} />
+              <p className="mb-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-fg-dim">
+                <CalendarDays size={13} className="text-fg-mute" />
                 Eventos
               </p>
               {day.events.length === 0 && day.externos.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-line-soft py-5 text-center text-[11px] text-fg-mute">
+                <p className="rounded-2xl border border-dashed border-line py-5 text-center text-[12px] text-fg-mute">
                   Nenhum evento
                 </p>
               ) : (
@@ -720,7 +724,7 @@ export default function CalendarioPage() {
                   {day.events.map((e) => (
                     <div
                       key={e.id}
-                      className="group rounded-xl border border-line-soft bg-ink-900/60 p-3"
+                      className="group rounded-2xl bg-ink-800 p-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex min-w-0 items-start gap-2">
@@ -731,15 +735,15 @@ export default function CalendarioPage() {
                             )}
                           />
                           <div className="min-w-0">
-                            <p className="truncate text-[13px] font-medium">
+                            <p className="truncate text-[13.5px] font-semibold">
                               {e.title}
                             </p>
-                            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[10.5px] text-fg-mute tnum">
+                            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-fg-mute tnum">
                               {e.all_day ? (
                                 "Dia inteiro"
                               ) : (
                                 <span className="inline-flex items-center gap-1">
-                                  <Clock size={9} />
+                                  <Clock size={11} />
                                   {localTime(e.start_at)}
                                   {e.end_at &&
                                     ` – ${localTime(e.end_at)}`}
@@ -747,7 +751,7 @@ export default function CalendarioPage() {
                               )}
                               {e.location && (
                                 <span className="inline-flex items-center gap-1">
-                                  <MapPin size={9} />
+                                  <MapPin size={11} />
                                   {e.location}
                                 </span>
                               )}
@@ -770,7 +774,7 @@ export default function CalendarioPage() {
                         </div>
                       </div>
                       {e.description && (
-                        <p className="mt-2 whitespace-pre-wrap text-[11px] leading-relaxed text-fg-mute">
+                        <p className="mt-2 whitespace-pre-wrap text-[12px] leading-relaxed text-fg-mute">
                           {e.description}
                         </p>
                       )}
@@ -779,25 +783,25 @@ export default function CalendarioPage() {
                   {day.externos.map((e) => (
                     <div
                       key={e.id}
-                      className="rounded-xl border border-dashed border-line bg-ink-900/40 p-3"
+                      className="rounded-2xl border border-dashed border-line p-3"
                     >
                       <div className="flex min-w-0 items-start gap-2">
                         <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full border border-brand-400" />
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium">{e.titulo}</p>
-                          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[10.5px] text-fg-mute tnum">
+                          <p className="truncate text-[13.5px] font-semibold">{e.titulo}</p>
+                          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-fg-mute tnum">
                             {e.diaInteiro ? (
                               "Dia inteiro"
                             ) : (
                               <span className="inline-flex items-center gap-1">
-                                <Clock size={9} />
+                                <Clock size={11} />
                                 {localTime(e.inicio)}
                                 {e.fim && ` – ${localTime(e.fim)}`}
                               </span>
                             )}
                             {e.local && (
                               <span className="inline-flex items-center gap-1">
-                                <MapPin size={9} />
+                                <MapPin size={11} />
                                 {e.local}
                               </span>
                             )}
@@ -814,32 +818,32 @@ export default function CalendarioPage() {
             {/* contas */}
             {day.bills.length > 0 && (
               <section>
-                <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-mute">
-                  <Wallet size={10} />
-                  Vencimentos
-                </p>
+                <p className="mb-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-fg-dim">
+                <Wallet size={13} className="text-fg-mute" />
+                Vencimentos
+              </p>
                 <div className="space-y-1.5">
                   {day.bills.map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-line-soft bg-ink-900/60 px-3 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-2xl bg-ink-800 px-3 py-2.5"
                     >
                       <div className="min-w-0">
                         <p
                           className={cx(
-                            "truncate text-[12px] font-medium",
+                            "truncate text-[13px] font-semibold",
                             b.status === "paid" && "text-fg-mute line-through"
                           )}
                         >
                           {b.description}
                         </p>
-                        <p className="text-[10px] text-fg-mute">{b.category}</p>
+                        <p className="text-[11.5px] text-fg-mute">{b.category}</p>
                       </div>
-                      <div className="shrink-0 text-right">
-                        <p className="text-[12px] font-medium tnum">
+                      <div className="flex shrink-0 flex-col items-end gap-1">
+                        <p className="text-[13px] font-semibold tnum">
                           {brl(Number(b.amount))}
                         </p>
-                        <Badge tone={b.status === "paid" ? "pos" : "warn"}>
+                        <Badge tone={b.status === "paid" ? "pos" : "warn"} ponto>
                           {b.status === "paid" ? "paga" : "aberta"}
                         </Badge>
                       </div>
@@ -852,39 +856,31 @@ export default function CalendarioPage() {
             {/* demandas */}
             {day.tasks.length > 0 && (
               <section>
-                <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-mute">
-                  <ListChecks size={10} />
-                  Prazos de demanda
-                </p>
+                <p className="mb-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-fg-dim">
+                <ListChecks size={13} className="text-fg-mute" />
+                Prazos de demanda
+              </p>
                 <div className="space-y-1.5">
                   {day.tasks.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-line-soft bg-ink-900/60 px-3 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-2xl bg-ink-800 px-3 py-2.5"
                     >
                       <p
                         className={cx(
-                          "min-w-0 truncate text-[12px] font-medium",
+                          "min-w-0 truncate text-[13px] font-semibold",
                           t.status === "done" && "text-fg-mute line-through"
                         )}
                       >
                         {t.title}
                       </p>
-                      <Badge
-                        tone={
-                          t.status === "done"
-                            ? "pos"
-                            : t.priority === "urgent"
-                              ? "neg"
-                              : t.priority === "high"
-                                ? "warn"
-                                : "neutral"
-                        }
-                      >
-                        {t.status === "done"
-                          ? "concluída"
-                          : PRIORITY_LABEL[t.priority]}
-                      </Badge>
+                      {/* Concluída é estado (com bolinha); a prioridade usa a
+                          mesma escala de cor do cartão de demanda. */}
+                      {t.status === "done" ? (
+                        <Badge tone="pos" ponto>concluída</Badge>
+                      ) : (
+                        <Badge tone={tomDaPrioridade(t)}>{PRIORITY_LABEL[t.priority]}</Badge>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -939,7 +935,7 @@ export default function CalendarioPage() {
             />
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Field label="Data" className="sm:col-span-1">
               <SeletorDeData
                 value={form.date}
@@ -964,7 +960,7 @@ export default function CalendarioPage() {
             </Field>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-line-soft bg-ink-900/50 px-3.5 py-3">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-[14px] bg-ink-800 px-3.5 py-3">
             <input
               type="checkbox"
               checked={form.all_day}
@@ -1025,7 +1021,7 @@ export default function CalendarioPage() {
                     não é esta: aqui a unidade é a ocorrência. */}
                 <Link
                   href="/calendario/recorrentes"
-                  className="text-[11.5px] font-bold text-brand-400 underline decoration-brand-400/30 underline-offset-2 transition-colors hover:decoration-brand-400"
+                  className="text-[11.5px] font-semibold text-brand-400 underline decoration-brand-400/30 underline-offset-2 transition-colors hover:decoration-brand-400"
                 >
                   mudar a repetição
                 </Link>
@@ -1033,7 +1029,7 @@ export default function CalendarioPage() {
             )
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Local">
               <Input
                 value={form.location}

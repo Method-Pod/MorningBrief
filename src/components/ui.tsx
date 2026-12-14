@@ -403,7 +403,7 @@ export function Select({
                   {abreGrupo && (
                     <div
                       role="presentation"
-                      className="px-2.5 pb-1 pt-2 text-[10.5px] font-bold uppercase tracking-[0.07em] text-fg-mute"
+                      className="px-2.5 pb-1 pt-2 text-[11.5px] font-semibold text-fg-mute"
                     >
                       {o.grupo}
                     </div>
@@ -450,7 +450,7 @@ export function Field({
 }) {
   return (
     <label className={cx("block", className)}>
-      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+      <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">
         {label}
       </span>
       {children}
@@ -850,7 +850,7 @@ export function Empty({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-3 grid h-12 w-12 place-items-center rounded-[14px] bg-ink-800 text-fg-mute">
+      <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-ink-800 text-fg-mute">
         {icon}
       </div>
       <p className="text-sm font-medium text-fg-dim">{title}</p>

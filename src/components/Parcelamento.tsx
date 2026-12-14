@@ -145,15 +145,15 @@ export function EditorParcelas({
   return (
     <div className="mt-3.5 border-t border-line-soft pt-3.5">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+        <span className="text-[12.5px] font-medium text-fg-dim">
           {parcelas.length} {parcelas.length === 1 ? "parcela" : "parcelas"}
         </span>
         <button
           type="button"
           onClick={onRecalcular}
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-400 transition-opacity hover:opacity-70"
+          className="inline-flex h-7 items-center gap-1 rounded-full bg-brand-500/12 px-2.5 text-[12px] font-semibold text-brand-400 transition-colors hover:bg-brand-500/20"
         >
-          <RotateCcw size={11} />
+          <RotateCcw size={12} />
           recalcular iguais
         </button>
       </div>
@@ -171,11 +171,11 @@ export function EditorParcelas({
       <div className={cx(COLUNAS, "-mx-2 sm:mx-0")}>
         <div className={PAR_ROTULO_DATA}>
           <span className="hidden sm:block" />
-          <span className="text-[10px] font-medium uppercase tracking-wider text-fg-mute">
+          <span className="text-[11.5px] font-medium text-fg-mute">
             Vence em
           </span>
         </div>
-        <span className="text-right text-[10px] font-medium uppercase tracking-wider text-fg-mute">
+        <span className="text-right text-[11.5px] font-medium text-fg-mute">
           Valor da parcela
         </span>
       </div>
@@ -187,7 +187,7 @@ export function EditorParcelas({
             className={cx(COLUNAS, "border-b border-line-soft py-1.5 last:border-0")}
           >
             <div className={PAR_ROTULO_DATA}>
-              <span className="w-[26px] shrink-0 text-[11px] font-bold text-fg-mute tnum sm:w-auto">
+              <span className="w-[26px] shrink-0 text-[11.5px] font-semibold text-fg-mute tnum sm:w-auto">
                 {rotulos?.[i] ?? `${de + i}/${total}`}
               </span>
               {/*
@@ -241,11 +241,11 @@ export function EditorParcelas({
 
       <p
         className={cx(
-          "mt-2.5 rounded-[12px] px-3 py-2 text-[11.5px]",
-          soma > 0 ? "bg-brand-500/10 text-fg-dim" : "bg-warn/12 text-warn"
+          "mt-2.5 rounded-2xl px-3.5 py-2.5 text-[12px]",
+          soma > 0 ? "bg-ink-800 text-fg-dim" : "bg-warn/12 text-warn"
         )}
       >
-        Soma <span className="font-bold text-fg tnum">{brl(soma)}</span> · de{" "}
+        Soma <span className="font-semibold text-fg tnum">{brl(soma)}</span> · de{" "}
         <span className="font-semibold">{dataCurta(parcelas[0].due_date)}</span> a{" "}
         <span className="font-semibold">
           {dataCurta(parcelas[parcelas.length - 1].due_date)}

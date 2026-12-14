@@ -80,7 +80,7 @@ export function AbaterModal({
         </dl>
 
         <label className="block">
-          <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+          <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">
             Quanto está pagando agora
           </span>
           <Input

@@ -55,10 +55,10 @@ export function ParticipacaoCategoria({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-mute">
+        <span className="text-[12.5px] font-medium text-fg-mute">
           Total
         </span>
-        <span className="text-[19px] font-bold tracking-[-0.03em] tnum">
+        <span className="numero text-[24px]">
           {brl(total)}
         </span>
       </div>
@@ -489,10 +489,10 @@ export function EvolucaoMensal({
                 top: Y(dados[ativo].valor) - 8,
               }}
             >
-              <p className="text-[9.5px] uppercase tracking-[0.1em] opacity-70">
+              <p className="text-[11px] opacity-70 first-letter:uppercase">
                 {dados[ativo].rotulo}
               </p>
-              <p className="text-[13px] font-bold tnum">
+              <p className="text-[13px] font-semibold tnum">
                 {brl(dados[ativo].valor)}
               </p>
             </div>

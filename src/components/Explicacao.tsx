@@ -120,7 +120,7 @@ export function Explicacao({
             style={lugar}
             className="brota vidro-flutuante fixed z-[85] rounded-[18px] p-3.5"
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-fg-mute">
+            <p className="text-[12.5px] font-semibold text-fg-mute">
               {titulo}
             </p>
             <div className="mt-2 flex flex-col gap-2 text-[12px] leading-relaxed text-fg-dim">

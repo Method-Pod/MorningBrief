@@ -3,14 +3,14 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Check, Loader2, Pin, PinOff, Trash2 } from "@/components/icones";
+import { ArrowLeft, Loader2, Pin, PinOff, Trash2 } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
 import { NADA_GRAVADO, recadoDeErro } from "@/lib/erros";
 import type { Note } from "@/lib/types";
 import { dateTimeBR } from "@/lib/format";
 import { linkificar, paraEditor } from "@/lib/notas";
 import { Editor } from "@/components/editor/Editor";
-import { Button, Card, cx, useConfirm, useNotice } from "@/components/ui";
+import { Badge, Button, Card, cx, useConfirm, useNotice } from "@/components/ui";
 
 /**
  * Uma anotação, em página cheia.
@@ -196,7 +196,7 @@ export default function NotaPage() {
       <div className="mb-4 flex items-center justify-between gap-3">
         <Link
           href="/anotacoes"
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
         >
           <ArrowLeft size={14} />
           Anotações
@@ -211,9 +211,9 @@ export default function NotaPage() {
             aria-label={nota.pinned ? "Desafixar" : "Fixar"}
             title={nota.pinned ? "Desafixar" : "Fixar no topo da lista"}
             className={cx(
-              "grid h-8 w-8 place-items-center rounded-lg transition-colors",
+              "grid h-9 w-9 place-items-center rounded-full transition-colors",
               nota.pinned
-                ? "bg-brand-500/15 text-brand-400"
+                ? "bg-brand-500 text-on-brand"
                 : "text-fg-mute hover:bg-ink-800 hover:text-fg"
             )}
           >
@@ -223,7 +223,7 @@ export default function NotaPage() {
             type="button"
             onClick={remover}
             aria-label="Excluir anotação"
-            className="grid h-8 w-8 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-neg/15 hover:text-neg"
+            className="grid h-9 w-9 place-items-center rounded-full text-fg-mute transition-colors hover:bg-neg/15 hover:text-neg"
           >
             <Trash2 size={14} />
           </button>
@@ -272,7 +272,7 @@ export default function NotaPage() {
         rows={1}
         placeholder="Sem título"
         aria-label="Título da anotação"
-        className="mb-1 w-full resize-none border-0 bg-transparent p-0 text-[30px] font-bold leading-tight tracking-[-0.03em] text-fg outline-none placeholder:text-fg-mute/40 field-sizing-content"
+        className="mb-1 w-full resize-none border-0 bg-transparent p-0 text-[clamp(1.9rem,4vw,2.5rem)] font-normal leading-[1.08] tracking-[-0.04em] text-fg outline-none placeholder:text-fg-mute/40 field-sizing-content"
       />
 
       {/*
@@ -283,7 +283,7 @@ export default function NotaPage() {
         "essa devia ser verde" —, não no meio de escrever. Dentro da nota elas
         eram seis bolinhas e N pastilhas competindo com o título pela atenção.
       */}
-      <p className="mb-6 text-[11px] text-fg-mute">
+      <p className="mb-6 text-[12px] text-fg-mute">
         Editada em {dateTimeBR(nota.updated_at)}
       </p>
 
@@ -330,24 +330,22 @@ export default function NotaPage() {
 function Aviso({ estado }: { estado: Estado }) {
   if (estado === "gravando")
     return (
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] text-fg-mute">
+      <Badge className="mr-1">
         <Loader2 size={11} className="animate-spin" />
         salvando
-      </span>
+      </Badge>
     );
   if (estado === "pendente")
     return (
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] text-fg-mute">
-        <span className="h-1.5 w-1.5 rounded-full bg-warn" />
+      <Badge tone="warn" ponto className="mr-1">
         não salvo
-      </span>
+      </Badge>
     );
   if (estado === "limpo")
     return (
-      <span className="mr-1 inline-flex items-center gap-1.5 text-[10.5px] text-fg-mute">
-        <Check size={11} className="text-pos" />
+      <Badge tone="pos" ponto className="mr-1">
         salvo
-      </span>
+      </Badge>
     );
   return null;
 }

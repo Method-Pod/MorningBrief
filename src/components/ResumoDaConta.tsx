@@ -37,7 +37,7 @@ export function ResumoDaConta({
   return (
     <div
       style={{ "--tom": tom } as React.CSSProperties}
-      className="rounded-[22px] border border-[color-mix(in_srgb,var(--tom)_40%,var(--vidro-borda))] bg-[color-mix(in_srgb,var(--tom)_22%,var(--vidro))] p-4 shadow-[inset_0_1px_0_var(--vidro-brilho)]"
+      className="rounded-[22px] border border-[var(--vidro-borda)] bg-[color-mix(in_srgb,var(--tom)_8%,var(--vidro-forte))] p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[12px] font-medium text-fg-dim">
@@ -54,7 +54,7 @@ export function ResumoDaConta({
       <p className="mt-1 truncate text-[13px] text-fg-mute">
         {[tipo, parcela, categoria].filter(Boolean).join(" · ")}
       </p>
-      <p className="mt-3 text-[30px] font-semibold leading-none tracking-[-0.03em] tnum">
+      <p className="numero mt-3 text-[34px]">
         {valor != null && Number.isFinite(valor) ? brl(valor) : "R$ —"}
       </p>
     </div>

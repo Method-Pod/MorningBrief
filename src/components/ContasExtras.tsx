@@ -100,30 +100,30 @@ export function CalendarioPagamentos({
           <button
             onClick={() => mover(-1)}
             aria-label="Mês anterior"
-            className="grid h-7 w-7 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
+            className="grid h-8 w-8 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
           >
             <ChevronLeft size={15} />
           </button>
           <button
             onClick={() => mover(1)}
             aria-label="Próximo mês"
-            className="grid h-7 w-7 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
+            className="grid h-8 w-8 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
           >
             <ChevronRight size={15} />
           </button>
-          <span className="ml-1 text-[13px] font-bold">
+          <span className="ml-1.5 text-[14px] font-semibold">
             {MESES[cursor.m]}{" "}
-            <span className="font-medium text-fg-mute">{cursor.y}</span>
+            <span className="font-normal text-fg-mute">{cursor.y}</span>
           </span>
         </div>
-        <span className="text-[13px] font-bold tnum">{brl(totalMes)}</span>
+        <span className="numero text-[18px]">{brl(totalMes)}</span>
       </div>
 
       <div className="grid grid-cols-7 gap-1">
         {DOW.map((d, i) => (
           <span
             key={i}
-            className="pb-1 text-center text-[9.5px] font-bold uppercase text-fg-mute"
+            className="pb-1 text-center text-[11px] font-medium text-fg-mute"
           >
             {d}
           </span>
@@ -139,12 +139,12 @@ export function CalendarioPagamentos({
               disabled={!info}
               title={info ? `${dataCurta(c.iso)} · ${brl(info.total)}` : undefined}
               className={cx(
-                "relative grid aspect-square place-items-center rounded-[10px] text-[12px] font-medium transition-colors tnum",
+                "relative grid aspect-square place-items-center rounded-full text-[12px] font-medium transition-colors tnum",
                 c.fora && "opacity-35",
                 escolhido
                   ? "bg-brand-500 text-on-brand"
                   : ehHoje
-                    ? "bg-brand-500/12 font-bold text-brand-400"
+                    ? "bg-brand-500/12 font-semibold text-brand-400"
                     : info
                       ? "text-fg hover:bg-ink-800"
                       : "text-fg-mute",
@@ -185,7 +185,7 @@ export function CalendarioPagamentos({
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line-soft pt-3 text-[10.5px] text-fg-mute">
+      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line-soft pt-3 text-[11.5px] text-fg-mute">
         <span className="inline-flex items-center gap-1.5">
           <i className="h-1.5 w-1.5 rounded-full bg-neg" /> vencida
         </span>
@@ -198,7 +198,7 @@ export function CalendarioPagamentos({
         {dia && (
           <button
             onClick={() => onDia(null)}
-            className="ml-auto font-bold text-brand-400 hover:underline"
+            className="ml-auto font-semibold text-brand-400 hover:underline"
           >
             limpar dia
           </button>

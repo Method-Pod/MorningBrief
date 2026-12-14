@@ -295,7 +295,7 @@ function Linha({
 /** Título de seção dentro de um painel com mais de um assunto. */
 function Secao({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-2.5 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wide text-fg-mute">
+    <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-semibold text-fg-mute">
       {children}
     </p>
   );

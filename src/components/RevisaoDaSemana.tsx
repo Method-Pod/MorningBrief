@@ -11,6 +11,7 @@ import { DIAS_PARA_COMECAR, lerPadroes, type Padrao } from "@/lib/padroes";
 import { somarDias } from "@/lib/modelosDeDemanda";
 import { naoExiste } from "@/lib/saudeDoBanco";
 import { Card, cx } from "./ui";
+import { CabecaDeCartao } from "./CabecaDeCartao";
 
 /* ------------------------------ energia do dia ------------------------------ */
 
@@ -260,8 +261,8 @@ function Bloco({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 rounded-[20px] border border-line bg-ink-800 p-4">
-      <span className="flex items-center gap-1.5 text-[12px] font-semibold text-fg-mute">
+    <div className="min-w-0 rounded-[20px] bg-ink-800 p-4">
+      <span className="flex items-center gap-2 text-[12.5px] font-medium text-fg-mute [&>svg]:shrink-0">
         {icone}
         {titulo}
       </span>
@@ -299,28 +300,23 @@ export function CartaoRevisao() {
 
   return (
     <Card className="lg:col-span-12">
-      <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
-        <div className="min-w-0">
-          <span className="flex items-center gap-1.5 text-[15px] font-semibold text-fg">
-            <CalendarRange size={16} className="text-brand-400" /> Sua semana
-          </span>
-          <span className="mt-0.5 block text-[12px] text-fg-mute">
-            De {dataCurta(semana.de)} a {dataCurta(semana.ate)}: o que foi, o que ficou e o que vem.
-          </span>
-        </div>
-      </div>
+      <CabecaDeCartao
+        icone={<CalendarRange size={16} />}
+        titulo="Sua semana"
+        sub={`De ${dataCurta(semana.de)} a ${dataCurta(semana.ate)}: o que foi, o que ficou e o que vem.`}
+      />
 
       {!rev ? (
-        <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="h-[132px] animate-pulse rounded-[20px] bg-ink-800" />
           ))}
         </div>
       ) : (
         <>
-          <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
             <Bloco icone={<CheckCircle2 size={13} />} titulo="Concluídas">
-              <p className="text-[30px] font-semibold leading-none tracking-[-0.04em] tnum">
+              <p className="numero text-[34px]">
                 {rev.concluidas.length}
               </p>
               <ul className="mt-2.5 space-y-1 text-[12.5px]">
@@ -337,7 +333,7 @@ export function CartaoRevisao() {
             <Bloco icone={<Hourglass size={13} />} titulo="Ficou para trás">
               <p
                 className={cx(
-                  "text-[30px] font-semibold leading-none tracking-[-0.04em] tnum",
+                  "numero text-[34px]",
                   rev.atrasadas.n > 0 && "text-warn"
                 )}
               >

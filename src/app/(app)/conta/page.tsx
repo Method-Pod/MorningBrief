@@ -36,6 +36,7 @@ import { SaudeDoSistema } from "@/components/SaudeDoSistema";
 import { ConectarClaude } from "@/components/ConectarClaude";
 import { Button, Card, Input, cx } from "@/components/ui";
 import { Kpi, TituloComNumeros } from "@/components/CabecalhoPagina";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
 
 type Perfil = {
   email: string;
@@ -182,7 +183,7 @@ export default function ContaPage() {
       </TituloComNumeros>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* ------------------------------ perfil ------------------------------ */}
         <Card className="min-w-0 self-start lg:col-span-4">
           <div className="px-5 pb-5 pt-7">
@@ -191,7 +192,7 @@ export default function ContaPage() {
               {nome}
             </p>
             <div className="mt-2 flex justify-center">
-              <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-line bg-ink-800 px-3 py-1 text-[12px] font-medium text-fg-dim">
+              <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full bg-ink-800 px-3 py-1 text-[12px] font-medium text-fg-dim">
                 <Mail size={12} className="shrink-0" />
                 <span className="truncate">{perfil.email}</span>
               </span>
@@ -201,28 +202,28 @@ export default function ContaPage() {
             <button
               type="button"
               onClick={() => setAba("aparencia")}
-              className="mt-6 block w-full rounded-[18px] border border-brand-500/35 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--a)_32%,transparent),color-mix(in_srgb,var(--a)_10%,transparent))] p-4 text-left transition-transform duration-200 hover:-translate-y-0.5"
+              className="mt-6 flex w-full items-center gap-3 rounded-[18px] bg-ink-800 p-4 text-left transition-colors duration-200 hover:bg-fg/[0.08]"
             >
-              <span className="flex items-center justify-between gap-3">
-                <span className="text-[13px] font-semibold">Aparência</span>
-                <span className="flex items-center gap-1.5 text-[20px] font-semibold tracking-[-0.02em]">
-                  {tema === "claro" ? <Sun size={18} /> : tema === "escuro" ? <Moon size={18} /> : <Monitor size={18} />}
-                  {temaAtual}
-                </span>
+              <span aria-hidden className={CHIP_ICONE + " bg-brand-500! text-on-brand!"}>
+                {tema === "claro" ? <Sun size={16} /> : tema === "escuro" ? <Moon size={16} /> : <Monitor size={16} />}
               </span>
-              <span className="mt-1 block text-[12px] text-fg-mute">
-                {tema === "auto" ? "Seguindo o seu aparelho" : "Escolhido por você neste navegador"}
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12.5px] font-medium text-fg-mute">Aparência</span>
+                <span className="block text-[16px] font-semibold text-fg">{temaAtual}</span>
+              </span>
+              <span className="hidden text-right text-[11.5px] text-fg-mute sm:block">
+                {tema === "auto" ? "segue o aparelho" : "neste navegador"}
               </span>
             </button>
 
             <div className="mt-4 grid grid-cols-2 divide-x divide-line-soft text-center">
               <div>
                 <span className="block text-[11.5px] text-fg-mute">Membro desde</span>
-                <b className="mt-1 block text-[16px] font-semibold">{desde}</b>
+                <b className="numero mt-1.5 block text-[18px]">{desde}</b>
               </div>
               <div>
                 <span className="block text-[11.5px] text-fg-mute">Último acesso</span>
-                <b className="mt-1 block text-[16px] font-semibold tnum">
+                <b className="numero mt-1.5 block text-[18px]">
                   {perfil.ultimoAcesso ? dateTimeBR(perfil.ultimoAcesso).slice(0, 5) : "—"}
                 </b>
               </div>
@@ -241,7 +242,7 @@ export default function ContaPage() {
             <div
               role="tablist"
               aria-label="Partes da conta"
-              className="sem-barra -mx-1 flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-ink-800 p-1 sm:inline-flex"
+              className="sem-barra -mx-1 flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink-800 p-1 sm:inline-flex"
             >
               {ABAS.map(({ chave, rotulo, Icone }) => (
                 <button
@@ -305,7 +306,7 @@ export default function ContaPage() {
                   </p>
                 )}
 
-                <dl className="mt-5 grid gap-x-6 border-t border-line-soft pt-2 sm:grid-cols-2">
+                <dl className="mt-5 grid grid-cols-1 gap-x-6 border-t border-line-soft pt-2 sm:grid-cols-2">
                   <Linha rotulo="E-mail" valor={perfil.email} icone={<Mail size={13} />} />
                   <Linha
                     rotulo="E-mail confirmado"
@@ -334,7 +335,7 @@ export default function ContaPage() {
                   titulo="Claro ou escuro"
                   sub="No automático, o app segue o seu celular ou computador — inclusive quando ele troca sozinho ao anoitecer. A escolha fica salva neste navegador."
                 />
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {TEMAS.map((t) => (
                     <button
                       key={t.key}
@@ -343,14 +344,14 @@ export default function ContaPage() {
                       className={cx(
                         "flex items-center gap-3 rounded-[18px] border p-4 text-left text-[14px] font-semibold transition-colors",
                         tema === t.key
-                          ? "border-brand-500/50 bg-brand-500/15 text-fg"
-                          : "border-line bg-ink-800 text-fg-dim hover:bg-fg/[0.08] hover:text-fg"
+                          ? "border-brand-500 bg-ink-800 text-fg"
+                          : "border-transparent bg-ink-800 text-fg-dim hover:bg-fg/[0.08] hover:text-fg"
                       )}
                     >
                       <span
                         className={cx(
                           "grid h-10 w-10 shrink-0 place-items-center rounded-full",
-                          tema === t.key ? "bg-brand-500 text-on-brand" : "bg-ink-800 text-fg-mute"
+                          tema === t.key ? "bg-brand-500 text-on-brand" : "bg-fg/[0.06] text-fg-mute"
                         )}
                       >
                         {t.key === "claro" ? <Sun size={17} /> : t.key === "escuro" ? <Moon size={17} /> : <Monitor size={17} />}

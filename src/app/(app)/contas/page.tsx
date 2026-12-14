@@ -1430,7 +1430,7 @@ export default function ContasPage() {
         do resumo de antes -- total, pagas, pendentes e vencidas --, agora com
         forma, para a proporção se ler antes do valor.
       */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Card className="flex flex-col lg:col-span-8">
           <CabecaDeCartao
             icone={<Wallet />}
@@ -1931,7 +1931,7 @@ export default function ContasPage() {
           </div>
 
           <div className="flex flex-col gap-3.5 border-t border-line-soft pt-4">
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <Field label="Valor (R$)">
                 <Input
                   inputMode="decimal"
@@ -1955,7 +1955,7 @@ export default function ContasPage() {
               </Field>
             </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <Field
                 label="Categoria"
                 hint={
@@ -2030,7 +2030,7 @@ export default function ContasPage() {
                 </label>
 
                 {form.valorVariavel && (
-                  <div className="mt-3 grid gap-3 border-t border-line-soft pt-3 sm:grid-cols-2">
+                  <div className="mt-3 grid grid-cols-1 gap-3 border-t border-line-soft pt-3 sm:grid-cols-2">
                     <Field label="Cartão (opcional)">
                       <Select
                         value={form.cartaoId}
@@ -2103,7 +2103,7 @@ export default function ContasPage() {
               <div className="rounded-[14px] bg-ink-800 p-3.5">
                 {!editing && (
                   <div className="mb-3.5">
-                    <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+                    <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">
                       O valor de R$ {form.amount || "0,00"} é
                     </span>
                     <div className="flex gap-1.5">
@@ -2129,7 +2129,7 @@ export default function ContasPage() {
                   </div>
                 )}
 
-                <div className="grid gap-3.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                   <Field label="Parcela">
                   <Input
                     type="number"
@@ -2157,7 +2157,7 @@ export default function ContasPage() {
 
                 {!editing && (
                   <div className="mt-3.5">
-                    <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+                    <span className="mb-1.5 block text-[12.5px] font-medium text-fg-dim">
                       Datas e valores
                     </span>
                     <div className="flex gap-1.5">

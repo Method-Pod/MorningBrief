@@ -199,7 +199,7 @@ export default function CartoesPage() {
         <Link
           href="/contas"
           aria-label="Voltar para o Financeiro"
-          className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-[12px] text-fg-dim transition-colors hover:bg-ink-800 hover:text-fg"
+          className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
         >
           <ArrowLeft size={18} />
         </Link>
@@ -218,15 +218,17 @@ export default function CartoesPage() {
       </div>
 
       {erro && (
-        <p className="mt-4 rounded-[14px] bg-neg/10 px-3.5 py-3 text-xs text-neg">
+        <p className="mt-4 rounded-2xl bg-neg/12 px-3.5 py-3 text-xs text-neg">
           {erro}
         </p>
       )}
 
       {rows.length === 0 && !erro ? (
         <Card className="mt-4 px-[18px] py-10 text-center">
-          <CreditCard size={22} className="mx-auto text-fg-mute" />
-          <p className="mt-2.5 text-[13px] font-semibold text-fg-dim">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-ink-800 text-fg-mute">
+            <CreditCard size={20} />
+          </span>
+          <p className="mt-3 text-[14px] font-semibold text-fg-dim">
             Nenhum cartão cadastrado.
           </p>
           <p className="mx-auto mt-1 max-w-[380px] text-[12.5px] leading-relaxed text-fg-mute">
@@ -236,9 +238,9 @@ export default function CartoesPage() {
           </p>
         </Card>
       ) : (
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((c) => (
-            <Card key={c.id} className="group p-3">
+            <Card key={c.id} className="group flex flex-col p-3">
               {/* O cartão desenhado, o mesmo do painel de edição. */}
               <CartaoDesenhado
                 nome={c.nome}
@@ -249,21 +251,23 @@ export default function CartoesPage() {
                 limite={c.limite != null ? Number(c.limite) : null}
                 cor={c.cor}
               />
-              <div className="flex items-center justify-end gap-1.5 px-1 pt-3">
+              <div className="flex items-center justify-end gap-2 px-1 pt-3">
+                <span className="flex shrink-0 gap-1.5">
                 <button
                   onClick={() => abrirEdicao(c)}
                   aria-label={`Editar ${c.nome}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.1] hover:text-fg"
                 >
                   <Pencil size={14} />
                 </button>
                 <button
                   onClick={() => remover(c)}
                   aria-label={`Excluir ${c.nome}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-neg/15 hover:text-neg"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-neg/15 hover:text-neg"
                 >
                   <Trash2 size={14} />
                 </button>
+                </span>
               </div>
             </Card>
           ))}
@@ -307,7 +311,7 @@ export default function CartoesPage() {
             />
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Banco">
               <Input
                 value={form.banco}
@@ -324,7 +328,7 @@ export default function CartoesPage() {
             </Field>
           </div>
 
-          <div className="grid gap-4 border-t border-line-soft pt-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 border-t border-line-soft pt-4 sm:grid-cols-3">
             <Field label="Fecha dia" hint="Dia em que a fatura fecha.">
               <Input
                 type="number"
@@ -355,7 +359,7 @@ export default function CartoesPage() {
           </div>
 
           <div className="border-t border-line-soft pt-4">
-            <span className="mb-2 block text-[11px] font-medium uppercase tracking-wider text-fg-mute">
+            <span className="mb-2 block text-[12.5px] font-medium text-fg-dim">
               Cor
             </span>
             <div className="flex flex-wrap gap-2.5">
@@ -382,7 +386,7 @@ export default function CartoesPage() {
           </div>
 
           {erro && (
-            <p className="rounded-[14px] bg-neg/12 px-3.5 py-3 text-xs font-medium text-neg">{erro}</p>
+            <p className="rounded-2xl bg-neg/12 px-3.5 py-3 text-xs font-medium text-neg">{erro}</p>
           )}
         </div>
       </Modal>

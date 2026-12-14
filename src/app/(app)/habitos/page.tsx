@@ -4,8 +4,11 @@ import * as React from "react";
 import { CabecalhoCrescimento } from "@/components/AbasCrescimento";
 import { CartaoPadroes } from "@/components/RevisaoDaSemana";
 import { FaixaResumo } from "@/components/FaixaResumo";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
 import {
+  CalendarDays,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Flame,
@@ -13,6 +16,7 @@ import {
   Plus,
   Power,
   Repeat2,
+  Target,
   Trash2,
 } from "@/components/icones";
 import { createClient } from "@/lib/supabase/client";
@@ -322,23 +326,27 @@ export default function HabitosPage() {
           itens={[
             {
               rotulo: "Hoje",
+              icone: <CheckCircle2 />,
               valor: `${feitosHoje} de ${ativos.length}`,
               detalhe: feitosHoje === ativos.length ? "tudo feito" : "hábitos feitos",
               tom: feitosHoje === ativos.length ? "pos" : undefined,
             },
             {
               rotulo: "Na meta da semana",
+              icone: <Target />,
               valor: `${naMeta} de ${ativos.length}`,
               detalhe: "hábitos",
               tom: naMeta === ativos.length ? "pos" : undefined,
             },
             {
               rotulo: "Semana cumprida",
+              icone: <CalendarDays />,
               valor: `${pctSemana}%`,
               detalhe: "das metas somadas",
             },
             {
               rotulo: "Melhor sequência",
+              icone: <Flame />,
               valor: melhorSeq ? dias(melhorSeq) : "—",
               detalhe: melhorSeq ? "seguidos, até hoje" : "nenhuma ainda",
             },
@@ -349,7 +357,7 @@ export default function HabitosPage() {
       {habits.length === 0 ? (
         <Card>
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <div className="mb-3 grid h-11 w-11 place-items-center rounded-[14px] bg-ink-800 text-fg-mute">
+            <div className="mb-3 grid h-11 w-11 place-items-center rounded-full bg-ink-800 text-fg-mute">
               <Repeat2 size={19} />
             </div>
             <p className="text-[13.5px] font-semibold text-fg-dim">
@@ -375,7 +383,7 @@ export default function HabitosPage() {
             <button
               onClick={() => setSemanas((s) => s - 1)}
               aria-label="Semana anterior"
-              className="grid h-9 w-9 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg"
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg"
             >
               <ChevronLeft size={16} />
             </button>
@@ -386,7 +394,7 @@ export default function HabitosPage() {
               onClick={() => setSemanas((s) => Math.min(0, s + 1))}
               disabled={semanaAtual}
               aria-label="Próxima semana"
-              className="grid h-9 w-9 place-items-center rounded-full border border-[var(--vidro-borda)] text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent"
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:bg-fg/[0.08] hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <ChevronRight size={16} />
             </button>
@@ -400,7 +408,7 @@ export default function HabitosPage() {
             )}
           </Card>
 
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {habits.map((h) => {
               const seq = sequencia(h.id);
               const naSemana = semana.filter((d) => marcado(h.id, d)).length;
@@ -415,7 +423,7 @@ export default function HabitosPage() {
                   className={cx("card group flex flex-col p-4", !h.active && "opacity-55")}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/15 text-brand-400">
+                    <span aria-hidden className={CHIP_ICONE}>
                       <Repeat2 size={16} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -450,7 +458,7 @@ export default function HabitosPage() {
                   </div>
 
                   {/* A caixinha de progresso: o anel da meta, a frase e a barra. */}
-                  <div className="mt-3 flex items-center gap-3 rounded-[16px] border border-line bg-ink-800 p-3">
+                  <div className="mt-3 flex items-center gap-3 rounded-2xl bg-ink-800 p-3">
                     <span className="relative shrink-0">
                       <svg width="54" height="54" viewBox="0 0 54 54" className="-rotate-90">
                         <circle cx="27" cy="27" r={R} fill="none" stroke="var(--a-line)" strokeWidth="5" />

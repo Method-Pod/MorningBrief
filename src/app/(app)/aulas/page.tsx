@@ -3,9 +3,12 @@
 import * as React from "react";
 import { CabecalhoCrescimento } from "@/components/AbasCrescimento";
 import { FaixaResumo } from "@/components/FaixaResumo";
+import { TituloDeSecao } from "@/components/CabecaDeCartao";
 import { MenuSuspenso } from "@/components/MenuSuspenso";
 import {
+  CalendarDays,
   Check,
+  CheckCircle2,
   ChevronDown,
   Clock,
   ExternalLink,
@@ -1278,7 +1281,7 @@ export default function AulasPage() {
                       style={{ transform: `scaleX(${pct / 100})` }}
                     />
                   </span>
-                  <span className="text-[10px] font-bold text-fg-mute tnum">
+                  <span className="text-[10.5px] font-semibold text-fg-mute tnum">
                     {l.em_minuto}min de{" "}
                     {duracaoExata(duracaoDaAula(l))}
                   </span>
@@ -1398,8 +1401,8 @@ export default function AulasPage() {
             </span>
 
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-400">
-                <FolderOpen size={11} />
+              <span className="flex items-center gap-1.5 text-[11.5px] font-semibold text-brand-400">
+                <FolderOpen size={12} />
                 Playlist
               </span>
               <span className="truncate-livre mt-0.5 block text-[13.5px] font-semibold text-fg">
@@ -1550,16 +1553,19 @@ export default function AulasPage() {
         itens={[
           {
             rotulo: "Para assistir",
+            icone: <ListVideo />,
             valor: contagem("fila"),
             detalhe: contagem("fila") === 1 ? "aula na fila" : "aulas na fila",
           },
           {
             rotulo: "Assistidas",
+            icone: <CheckCircle2 />,
             valor: contagem("feitas"),
             detalhe: `saem em ${DIAS_RETENCAO_AULAS} dias`,
           },
           {
             rotulo: "Esta semana",
+            icone: <CalendarDays />,
             valor: meta ? `${naSemana}/${meta}` : naSemana,
             tom: meta && naSemana >= meta ? "pos" : undefined,
             detalhe: (
@@ -1615,6 +1621,7 @@ export default function AulasPage() {
             ? [
                 {
                   rotulo: "Cursos",
+                  icone: <GraduationCap />,
                   valor: emAndamento.length,
                   detalhe: "em andamento",
                 },
@@ -1657,15 +1664,19 @@ export default function AulasPage() {
       */}
       {cursos.length > 0 && (
         <div className="space-y-2.5">
-          <h2 className="text-[10px] font-medium uppercase tracking-wider text-fg-mute">
+          <TituloDeSecao
+            contagem={cursos.length}
+            acao={
+              concluidos > 0 ? (
+                <span className="text-[12px] text-fg-mute">
+                  {concluidos} concluído{concluidos === 1 ? "" : "s"}
+                </span>
+              ) : undefined
+            }
+          >
             Cursos
-            {concluidos > 0 && (
-              <span className="ml-1.5 normal-case text-fg-mute/70">
-                · {concluidos} concluído{concluidos === 1 ? "" : "s"}
-              </span>
-            )}
-          </h2>
-          <div className="grid gap-3 lg:grid-cols-2">
+          </TituloDeSecao>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {cursos.map((c, i) => {
               const pct = Math.round((c.aulas_feitas / c.total_aulas) * 100);
               const pronto = c.aulas_feitas >= c.total_aulas;
@@ -1727,7 +1738,7 @@ export default function AulasPage() {
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-2.5">
-                    <span className="text-[11px] font-bold text-brand-400 tnum">
+                    <span className="text-[11.5px] font-semibold text-brand-400 tnum">
                       {pct}%
                     </span>
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-800">
@@ -1784,12 +1795,7 @@ export default function AulasPage() {
       */}
       {canais.length > 0 && (
         <div className="space-y-2.5">
-          <h2 className="text-[10px] font-medium uppercase tracking-wider text-fg-mute">
-            Canais para estudar
-            <span className="ml-1.5 normal-case text-fg-mute/70">
-              · {canais.length}
-            </span>
-          </h2>
+          <TituloDeSecao contagem={canais.length}>Canais para estudar</TituloDeSecao>
           {/*
             Carrossel, e não grade.
             
@@ -2239,7 +2245,7 @@ export default function AulasPage() {
             />
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Plataforma">
               <Input
                 value={formCurso.plataforma}
@@ -2262,7 +2268,7 @@ export default function AulasPage() {
             </Field>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Total de aulas">
               <Input
                 type="number"

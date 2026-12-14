@@ -29,6 +29,8 @@ import {
 } from "@/lib/types";
 import { dateBR, todayISO } from "@/lib/format";
 import { EditorLinks, limparLinks } from "@/components/Links";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
+import { tomDaPrioridade } from "@/components/CartaoDeDemanda";
 import { EditorChecklist, type ItemEmEdicao } from "@/components/Checklist";
 import { camposDaRegra, criarRecorrencia, recadoDoErro } from "@/lib/criarRecorrencia";
 import { frequencyDescription, isDueOn, nextOccurrence } from "@/lib/recurring";
@@ -445,7 +447,7 @@ export default function RecorrentesPage() {
       </div>
 
       {dueToday > 0 && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-warn/25 bg-warn/8 px-4 py-3 text-xs text-warn">
+        <div className="flex items-center gap-2.5 rounded-2xl bg-warn/12 px-4 py-3 text-[12.5px] font-medium text-warn">
           <Zap size={15} className="shrink-0" />
           {dueToday} recorrência{dueToday > 1 ? "s" : ""} pendente
           {dueToday > 1 ? "s" : ""} para hoje.
@@ -488,7 +490,7 @@ export default function RecorrentesPage() {
           />
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {view.map((r) => {
             const next = nextOccurrence(r);
             const due = isDueOn(r, today);
@@ -496,15 +498,19 @@ export default function RecorrentesPage() {
               <Card
                 key={r.id}
                 className={cx(
-                  "group flex flex-col p-4 transition-colors",
+                  "group flex flex-col p-5 transition-colors",
                   r.active ? "hover:border-ink-600" : "opacity-60"
                 )}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate text-[14px] font-medium">{r.title}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-brand-400">
-                      <Repeat2 size={11} />
+                {/* Cabeçalho do estilo clean: ícone num círculo, título e a
+                    frequência embaixo. */}
+                <div className="flex items-start gap-3">
+                  <span aria-hidden className={CHIP_ICONE}>
+                    <Repeat2 size={16} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-semibold">{r.title}</p>
+                    <p className="mt-0.5 truncate text-[12px] text-fg-mute">
                       {frequencyDescription(r)}
                     </p>
                   </div>
@@ -525,52 +531,45 @@ export default function RecorrentesPage() {
                 </div>
 
                 {r.description && (
-                  <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-fg-mute">
+                  <p className="mt-3 line-clamp-2 text-[12.5px] leading-relaxed text-fg-dim">
                     {r.description}
                   </p>
                 )}
 
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <Badge
-                    tone={
-                      r.priority === "urgent"
-                        ? "neg"
-                        : r.priority === "high"
-                          ? "warn"
-                          : r.priority === "medium"
-                            ? "brand"
-                            : "neutral"
-                    }
-                  >
+                  {/* A mesma régua de cores da prioridade dos cartões de
+                      demanda. */}
+                  <Badge tone={tomDaPrioridade({ status: "todo", priority: r.priority })}>
                     {PRIORITY_LABEL[r.priority]}
                   </Badge>
-                  {nomeDoCliente(r) && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-fg-mute">
-                      <Building2 size={9} />
-                      {nomeDoCliente(r)}
-                    </span>
-                  )}
                   {due && r.active && (
-                    <Badge tone="warn">
-                      <Zap size={10} />
-                      hoje
+                    <Badge tone="warn" ponto>
+                      gera hoje
                     </Badge>
+                  )}
+                  {nomeDoCliente(r) && (
+                    <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] text-fg-mute">
+                      <Building2 size={12} className="shrink-0" />
+                      <span className="truncate">{nomeDoCliente(r)}</span>
+                    </span>
                   )}
                 </div>
 
-                <div className="mt-4 space-y-1.5 border-t border-line-soft pt-3 text-[11px]">
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-fg-mute">
-                      <CalendarClock size={11} />
+                {/* As duas datas num painel sólido, como as caixinhas do
+                    estilo clean: rótulo em cima, data embaixo. */}
+                <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-ink-800">
+                  <div className="px-3.5 py-3">
+                    <span className="flex items-center gap-1.5 text-[11.5px] text-fg-mute">
+                      <CalendarClock size={12} />
                       Próxima
                     </span>
-                    <span className="text-fg-dim tnum">
+                    <span className="mt-1 block text-[14px] font-semibold text-fg tnum">
                       {next === today ? "hoje" : next ? dateBR(next) : "—"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-fg-mute">Última geração</span>
-                    <span className="text-fg-dim tnum">
+                  <div className="border-l border-line-soft px-3.5 py-3">
+                    <span className="block text-[11.5px] text-fg-mute">Última geração</span>
+                    <span className="mt-1 block text-[14px] font-semibold text-fg-dim tnum">
                       {r.last_run_on ? dateBR(r.last_run_on) : "nunca"}
                     </span>
                   </div>
@@ -699,7 +698,7 @@ export default function RecorrentesPage() {
               </Field>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Frequência">
                 <Select
                   value={form.frequency}
@@ -742,7 +741,7 @@ export default function RecorrentesPage() {
                             })
                           }
                           className={cx(
-                            "h-9 flex-1 rounded-[12px] text-[12.5px] font-bold transition-colors",
+                            "h-9 flex-1 rounded-full text-[12.5px] font-semibold transition-colors",
                             marcado ? "bg-brand-500 text-on-brand" : "bg-ink-800 text-fg-mute hover:text-fg-dim"
                           )}
                         >
@@ -807,7 +806,7 @@ export default function RecorrentesPage() {
           </div>
 
           {editing && (
-            <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-line-soft bg-ink-900/50 px-3.5 py-3">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-ink-800 px-3.5 py-3">
               <input
                 type="checkbox"
                 checked={form.active}
@@ -821,7 +820,7 @@ export default function RecorrentesPage() {
             </label>
           )}
 
-          {err && <p className="rounded-xl border border-neg/30 bg-neg/10 p-3 text-xs text-neg">{err}</p>}
+          {err && <p className="rounded-2xl bg-neg/12 p-3 text-xs font-medium text-neg">{err}</p>}
         </form>
       </Modal>
 

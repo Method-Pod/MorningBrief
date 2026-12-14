@@ -116,7 +116,7 @@ export function QuadroCartoes({
             </span>
           )}
         </span>
-        <span className="text-[15px] font-bold tracking-[-0.02em] tnum">
+        <span className="numero text-[20px]">
           {brl(total)}
         </span>
       </div>

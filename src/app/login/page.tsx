@@ -161,21 +161,10 @@ function Formulario() {
           */}
           <aside
             className="relative flex flex-col overflow-hidden rounded-[20px] p-7 text-white sm:p-8 lg:min-h-[500px] lg:p-10"
-            style={{
-              background:
-                "linear-gradient(155deg, var(--painel-1) 0%, var(--painel-2) 100%)",
-            }}
+            /* Roxo chapado, como o resto do app no estilo clean: sem degrade
+               e sem a luz no canto, que eram o vidro de antes. */
+            style={{ background: "var(--painel-1)" }}
           >
-            {/* Uma luz so, no canto de cima. Duas ja seria textura, e textura
-                aqui e enfeite: o degrade sozinho ja da a profundidade. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(85% 55% at 15% -5%, rgb(255 255 255 / 0.20) 0%, transparent 60%)",
-              }}
-            />
 
             {/* O simbolo aqui vai sem a pastilha escura: o painel JA e um
                 bloco de cor, e um quadrado escuro colado nele leria como
@@ -200,7 +189,7 @@ function Formulario() {
                 folga e menor, senao a faixa empurraria o formulario para fora
                 da tela. */}
             <div className="relative mt-14 lg:mt-auto">
-              <h2 className="text-[24px] font-bold leading-[1.1] tracking-[-0.04em] sm:text-[31px] lg:text-[35px]">
+              <h2 className="text-[26px] font-normal leading-[1.06] tracking-[-0.045em] sm:text-[34px] lg:text-[40px]">
                 Tudo que importa
                 <br />
                 antes do primeiro café.
@@ -217,7 +206,7 @@ function Formulario() {
             {/* Menor que a manchete do painel, de proposito: aquela e a voz
                 do produto, esta e o rotulo da acao. Iguais, as duas brigavam —
                 e no telefone elas ficam uma embaixo da outra. */}
-            <h1 className="text-[21px] font-bold tracking-[-0.03em] sm:text-[23px]">
+            <h1 className="text-[26px] font-normal tracking-[-0.04em] sm:text-[30px]">
               {t.titulo}
             </h1>
             <p className="mt-1 text-[13.5px] text-fg-mute">{t.sub}</p>

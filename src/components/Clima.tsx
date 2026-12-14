@@ -418,7 +418,7 @@ export function Clima({ className }: { className?: string }) {
             style={lugarDoPainel}
             className="brota vidro-flutuante fixed z-[70] flex flex-col gap-1.5 rounded-[18px] p-3 text-left"
           >
-            <span className="flex items-center gap-1.5 px-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-fg-mute">
+            <span className="flex items-center gap-1.5 px-0.5 text-[12px] font-semibold text-fg-mute">
               <MapPin size={11} />
               Sua cidade
             </span>

@@ -21,6 +21,7 @@ import {
   type EventRecurrence,
 } from "@/lib/types";
 import { atualizarSerie } from "@/lib/serieDeEventos";
+import { CHIP_ICONE } from "@/components/CabecaDeCartao";
 import {
   Button,
   Card,
@@ -218,7 +219,7 @@ export default function RecorrentesDaAgenda() {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Link
           href="/calendario"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-[14px] bg-ink-800 text-fg-dim transition-colors hover:text-fg"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink-800 text-fg-dim transition-colors hover:text-fg"
           aria-label="Voltar para o calendário"
         >
           <ArrowLeft size={16} />
@@ -256,15 +257,15 @@ export default function RecorrentesDaAgenda() {
             const passou = dia < hoje;
             return (
               <Card key={s.id}>
-                <div className="flex items-start gap-2.5 px-[18px] pt-[18px]">
-                  <span className="mt-0.5 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-[7px] bg-brand-500/12 text-brand-400">
-                    <Repeat2 size={13} />
+                <div className="flex items-center gap-3 px-5 pt-5">
+                  <span aria-hidden className={CHIP_ICONE}>
+                    <Repeat2 size={16} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] font-bold">
+                    <span className="block truncate text-[15px] font-semibold">
                       {s.titulo}
                     </span>
-                    <span className="mt-0.5 block text-[11.5px] text-fg-mute">
+                    <span className="mt-0.5 block text-[12px] text-fg-mute">
                       {EVENT_RECURRENCE_LABEL[s.recorrencia] ?? "Repete"}
                     </span>
                   </span>
@@ -273,7 +274,7 @@ export default function RecorrentesDaAgenda() {
                     onClick={() => editar(s)}
                     aria-label={`Editar a repetição de ${s.titulo}`}
                     title="Editar a repetição"
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-fg-mute transition-colors hover:bg-ink-800 hover:text-fg"
                   >
                     <Pencil size={13} />
                   </button>
@@ -282,14 +283,14 @@ export default function RecorrentesDaAgenda() {
                     onClick={() => encerrar(s)}
                     aria-label={`Encerrar a repetição de ${s.titulo}`}
                     title="Encerrar a repetição"
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-neg/12 hover:text-neg"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-fg-mute transition-colors hover:bg-neg/12 hover:text-neg"
                   >
                     <Trash2 size={13} />
                   </button>
                 </div>
 
-                <div className="px-[18px] pb-[18px] pt-3">
-                  <dl className="flex flex-col gap-1.5 text-[12px]">
+                <div className="px-5 pb-5 pt-4">
+                  <dl className="flex flex-col gap-1.5 rounded-2xl bg-ink-800 p-3 text-[12.5px]">
                     <div className="flex items-center gap-1.5">
                       <CalendarDays size={12} className="shrink-0 text-fg-mute" />
                       <dt className="text-fg-mute">
@@ -308,7 +309,7 @@ export default function RecorrentesDaAgenda() {
                     )}
                   </dl>
 
-                  <p className="mt-2.5 text-[11.5px] text-fg-mute">
+                  <p className="mt-3 text-[12px] text-fg-mute">
                     {s.adiante === 0
                       ? "Nenhuma marcada daqui para a frente."
                       : `${s.adiante} marcada${s.adiante === 1 ? "" : "s"} daqui para a frente.`}
@@ -319,7 +320,7 @@ export default function RecorrentesDaAgenda() {
                       "todas as repetições". */}
                   <Link
                     href={`/calendario?dia=${dia}`}
-                    className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-line text-[12px] font-semibold text-fg-mute transition-colors hover:border-brand-400 hover:text-brand-400"
+                    className="mt-3 flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-ink-800 text-[12.5px] font-semibold text-fg-dim transition-colors hover:bg-brand-500 hover:text-on-brand"
                   >
                     <CalendarDays size={13} />
                     ver no calendário
@@ -374,7 +375,7 @@ export default function RecorrentesDaAgenda() {
           </label>
 
           {!form.all_day && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Início">
                 <Input
                   type="time"

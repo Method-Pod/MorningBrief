@@ -3,14 +3,12 @@ import * as React from "react";
 import { cx } from "./ui";
 
 /**
- * A faixa de números do topo de uma tela.
+ * A faixa de números do topo das telas de Crescimento.
  *
- * É o mesmo desenho do "Resumo do mês" do Início — células separadas por um
- * fio de 1px, que é o fundo aparecendo por um `gap-px` sobre `bg-line` — e
- * existe para que as telas de Crescimento falem a mesma língua dele. Antes
- * os números dessas telas eram uma frase cinza corrida embaixo do título
- * ("3 lendo · 1 na fila · 4 lidos · 2 na lista de desejos"): quatro números
- * sem peso nenhum, que só se leem palavra por palavra.
+ * Mesmo desenho do `Kpi` (CabecalhoPagina): cartão sólido, ícone num círculo
+ * e rótulo em cima, o número grande e leve embaixo. Antes era um cartão só
+ * com rótulo e número em negrito, e Hábitos, Aulas e Leitura ficavam com
+ * cara de outro app ao lado de Demandas e Calendário.
  *
  * O NÚMERO vai em tinta de texto. Cor só quando ela diz alguma coisa — meta
  * batida em verde —, e nunca para enfeitar.
@@ -19,6 +17,8 @@ import { cx } from "./ui";
 export type ItemResumo = {
   rotulo: string;
   valor: React.ReactNode;
+  /** O ícone do círculo, como nos cartões de número das outras telas. */
+  icone?: React.ReactNode;
   /** Uma linha pequena embaixo do número: "de 5 ativos", "mudar a meta". */
   detalhe?: React.ReactNode;
   tom?: "pos";
@@ -32,31 +32,38 @@ export function FaixaResumo({
   className?: string;
 }) {
   return (
-    /* Blocos de vidro separados, como os números da referência: cada um é
-       um cartão, e a folga entre eles faz o papel do fio de antes. */
     <div
       className={cx(
-        "grid grid-cols-2 gap-3",
-        itens.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3",
+        "grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]",
         className
       )}
     >
       {itens.map((it) => (
-        <div key={it.rotulo} className="card px-5 py-4">
-          <span className="block text-[12px] font-medium text-fg-mute">{it.rotulo}</span>
-          <span
-            className={cx(
-              "mt-1 block text-[26px] font-semibold leading-tight tracking-[-0.03em] tnum",
-              it.tom === "pos" ? "text-pos" : "text-fg"
+        <div key={it.rotulo} className="card flex min-w-0 flex-col gap-3 p-4">
+          <span className="flex min-w-0 items-center gap-2.5">
+            {it.icone && (
+              <span
+                aria-hidden
+                className={cx(
+                  "grid h-8 w-8 shrink-0 place-items-center rounded-full [&>svg]:h-4 [&>svg]:w-4",
+                  it.tom === "pos" ? "bg-pos/12 text-pos" : "bg-ink-800 text-fg-dim"
+                )}
+              >
+                {it.icone}
+              </span>
             )}
-          >
-            {it.valor}
-          </span>
-          {it.detalhe && (
-            <span className="mt-0.5 block text-[12px] text-fg-mute">
-              {it.detalhe}
+            <span className="block truncate text-[12.5px] font-medium text-fg-mute first-letter:uppercase">
+              {it.rotulo}
             </span>
-          )}
+          </span>
+          <span className="min-w-0">
+            <b className={cx("numero block text-[28px]", it.tom === "pos" ? "text-pos" : "text-fg")}>
+              {it.valor}
+            </b>
+            {it.detalhe && (
+              <span className="mt-1.5 block text-[12px] text-fg-mute">{it.detalhe}</span>
+            )}
+          </span>
         </div>
       ))}
     </div>
