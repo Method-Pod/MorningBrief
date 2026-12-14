@@ -31,7 +31,7 @@ export function ProgressoChecklist({
     <div className={cx("flex items-center gap-2", className)}>
       <span
         className={cx(
-          "text-[10.5px] font-bold tnum",
+          "text-[11px] font-bold tnum",
           completo ? "text-pos" : "text-fg-mute"
         )}
       >

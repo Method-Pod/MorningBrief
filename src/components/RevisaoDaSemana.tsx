@@ -233,7 +233,7 @@ export function EnergiaDoDia() {
                   </span>
                   <span
                     className={cx(
-                      "text-[10.5px] font-semibold",
+                      "text-[11px] font-semibold",
                       ehEscolhido || ehHoje ? "text-brand-400" : futuro ? "text-fg-mute/50" : "text-fg-mute"
                     )}
                   >

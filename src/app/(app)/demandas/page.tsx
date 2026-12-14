@@ -1163,7 +1163,7 @@ export default function DemandasPage() {
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
         {/* Cada tira rola de lado. Antes cada uma tomava uma faixa própria no
             celular, e as duas somavam mais altura que o primeiro cartão. */}
-        <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
+        <div className="sem-barra -mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
           <Segmented
             value={view}
             onChange={setView}
@@ -1183,7 +1183,7 @@ export default function DemandasPage() {
             ]}
           />
         </div>
-        <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
+        <div className="sem-barra -mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
           <Segmented
             value={prio}
             onChange={setPrio}
@@ -1642,7 +1642,7 @@ export default function DemandasPage() {
                       <Select
                         value={t.status}
                         onChange={(e) => move(t, e.target.value as TaskStatus)}
-                        className="h-8 w-[130px] text-xs"
+                        className="h-8 w-[130px]! text-xs"
                       >
                         {COLUMNS.map((s) => (
                           <option key={s} value={s}>

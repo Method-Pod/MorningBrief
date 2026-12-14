@@ -35,7 +35,7 @@ export function Kpi({
         >
           {icone}
         </span>
-        <span className="block truncate text-[12.5px] font-medium text-fg-mute first-letter:uppercase">
+        <span className="line-clamp-2 block text-[12.5px] font-medium leading-tight text-fg-mute first-letter:uppercase">
           {rotulo}
         </span>
       </span>

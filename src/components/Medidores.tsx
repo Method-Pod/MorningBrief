@@ -125,7 +125,7 @@ export function BlocosDosDias({
               d.cheio ? "bg-brand-500 bg-[image:var(--a-degrade)]" : "bg-ink-800"
             )}
           />
-          <span className="text-[10px] font-medium text-fg-mute">{d.rotulo}</span>
+          <span className="text-[11px] font-medium text-fg-mute">{d.rotulo}</span>
         </span>
       ))}
     </div>
@@ -158,7 +158,7 @@ export function BarraDeNivel({
           }}
         />
       </div>
-      <div className="mt-1.5 flex justify-between text-[10.5px] font-medium text-fg-mute tnum">
+      <div className="mt-1.5 flex justify-between text-[11px] font-medium text-fg-mute tnum">
         {escala.map((e, i) => (
           <span key={i}>{e}</span>
         ))}

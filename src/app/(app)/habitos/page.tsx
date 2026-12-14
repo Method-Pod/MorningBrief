@@ -522,7 +522,7 @@ export default function HabitosPage() {
                         <div key={d} className="flex flex-col items-center gap-1">
                           <span
                             className={cx(
-                              "text-[10px] font-semibold uppercase",
+                              "text-[11px] font-semibold uppercase",
                               ehHoje(d) ? "text-brand-400" : "text-fg-mute"
                             )}
                           >

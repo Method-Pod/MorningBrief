@@ -150,7 +150,7 @@ export function ChipsDeLink({
                abaixo do proprio texto e empurra o vizinho para fora. */
             "inline-flex min-w-0 max-w-full items-center gap-1 rounded-md px-1 py-0.5 transition-colors hover:bg-ink-750 hover:text-brand-400 hover:underline",
             tom === "mudo" ? "text-fg-mute" : "text-[var(--chip-link)]",
-            tamanho === "sm" ? "text-[10px]" : "text-[10.5px]"
+            tamanho === "sm" ? "text-[11px]" : "text-[11px]"
           )}
         >
           <Link2 size={tamanho === "sm" ? 9 : 10} className="shrink-0" />
@@ -162,7 +162,7 @@ export function ChipsDeLink({
           title={lista.slice(max).join("\n")}
           className={cx(
             "text-fg-mute tnum",
-            tamanho === "sm" ? "text-[10px]" : "text-[10.5px]"
+            tamanho === "sm" ? "text-[11px]" : "text-[11px]"
           )}
         >
           +{sobra}

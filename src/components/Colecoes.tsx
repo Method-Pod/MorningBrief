@@ -173,14 +173,14 @@ export function GerenciarColecoes({
 
         {faltando.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10.5px] text-fg-mute">Sugestões:</span>
+            <span className="text-[11px] text-fg-mute">Sugestões:</span>
             {faltando.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => criar(s)}
                 disabled={ocupado}
-                className="h-6 rounded-full border border-line bg-ink-900 px-2.5 text-[10.5px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8 disabled:opacity-50"
+                className="h-6 rounded-full border border-line bg-ink-900 px-2.5 text-[11px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8 disabled:opacity-50"
               >
                 + {s}
               </button>
@@ -218,7 +218,7 @@ export function GerenciarColecoes({
                     }}
                     className="h-9 flex-1 text-[12.5px]"
                   />
-                  <span className="w-[74px] shrink-0 text-right text-[10.5px] text-fg-mute tnum">
+                  <span className="w-[74px] shrink-0 text-right text-[11px] text-fg-mute tnum">
                     {emUso ? `${emUso} link${emUso === 1 ? "" : "s"}` : "vazia"}
                   </span>
                   {/* Apagar coleção não apaga link nenhum: só desfaz a ligação.
@@ -261,12 +261,12 @@ export function Pastilha({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-full bg-brand-500/12 px-2 py-0.5 text-[10px] font-medium text-brand-400",
+        "inline-flex items-center gap-1 rounded-full bg-brand-500/12 px-2 py-0.5 text-[11px] font-medium text-brand-400",
         className
       )}
     >
-      <FolderOpen size={9} />
-      {nome}
+      <FolderOpen size={10} className="shrink-0" />
+      <span className="min-w-0 truncate">{nome}</span>
     </span>
   );
 }

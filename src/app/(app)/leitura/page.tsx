@@ -1167,6 +1167,7 @@ export default function LeituraPage() {
                   <button
                     type="button"
                     onClick={() => setVerId(l.id)}
+                    aria-label={`Abrir ${l.title}`}
                     className="w-[84px] shrink-0 transition-transform hover:-translate-y-0.5"
                   >
                     <Capa url={l.cover_url} titulo={l.title} />
@@ -1257,7 +1258,7 @@ export default function LeituraPage() {
           {/* Rola de lado no lugar de quebrar: com cinco prateleiras os rótulos
               passam de 375px, e `Segmented` é uma tira só — quebrar deixaria
               metade dos botões fora do fundo arredondado. */}
-          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
+          <div className="sem-barra -mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
             <Segmented
               value={prateleira}
               onChange={setPrateleira}
@@ -1369,7 +1370,7 @@ export default function LeituraPage() {
                             style={{ transform: `scaleX(${pct / 100})` }}
                           />
                         </span>
-                        <span className="text-[10px] font-semibold text-fg-mute tnum">
+                        <span className="text-[11px] font-semibold text-fg-mute tnum">
                           {pct}%
                         </span>
                       </span>
@@ -1377,13 +1378,13 @@ export default function LeituraPage() {
                     {l.status === "done" && (
                       <span className="mt-1 flex flex-wrap items-center gap-x-1.5">
                         <Estrelas nota={l.rating} tamanho={10} />
-                        <span className="text-[9.5px] font-semibold text-pos">
+                        <span className="text-[11px] font-semibold text-pos">
                           lido {dataCurta(l.finished_on)}
                         </span>
                       </span>
                     )}
                     {l.status === "dropped" && l.total_pages && (
-                      <span className="mt-1 block text-[9.5px] font-semibold text-fg-mute tnum">
+                      <span className="mt-1 block text-[11px] font-semibold text-fg-mute tnum">
                         parou na pág {l.current_page}
                       </span>
                     )}
@@ -1391,7 +1392,7 @@ export default function LeituraPage() {
                         e sem a etiqueta não há como saber onde cada livro
                         mora. Nas outras abas ela repetiria o cabeçalho. */}
                     {prateleira === "todos" && (
-                      <span className="mt-1 block text-[10.5px] font-medium text-fg-mute">
+                      <span className="mt-1 block text-[11px] font-medium text-fg-mute">
                         {BOOK_STATUS_LABEL[l.status]}
                       </span>
                     )}
@@ -1682,12 +1683,12 @@ export default function LeituraPage() {
                 <Badge tone="neutral">abandonado</Badge>
               )}
               {ver.isbn && (
-                <span className="text-[10.5px] text-fg-mute tnum">
+                <span className="text-[11px] text-fg-mute tnum">
                   ISBN {ver.isbn}
                 </span>
               )}
               {ver.categories && (
-                <span className="text-[10.5px] text-fg-mute">{ver.categories}</span>
+                <span className="text-[11px] text-fg-mute">{ver.categories}</span>
               )}
             </div>
 
@@ -1781,7 +1782,7 @@ export default function LeituraPage() {
           />
 
           <Field label="Adicionar em">
-            <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
+            <div className="sem-barra -mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
               <Segmented
                 value={ondeAdd}
                 onChange={setOndeAdd}
@@ -1945,7 +1946,7 @@ export default function LeituraPage() {
                               .filter(Boolean)
                               .join(" · ") || "—"}
                           </span>
-                          <span className="mt-1 block text-[10.5px] text-fg-mute tnum">
+                          <span className="mt-1 block text-[11px] text-fg-mute tnum">
                             {a.total_pages
                               ? `${a.total_pages} páginas`
                               : "páginas não informadas"}

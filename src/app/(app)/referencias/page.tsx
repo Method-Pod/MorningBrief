@@ -1064,7 +1064,7 @@ export default function ReferenciasPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Abrir ${r.name}`}
-                      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-fg-mute hover:bg-brand-500/15 hover:text-brand-400"
+                      className="hidden h-6 w-6 shrink-0 place-items-center rounded-md text-fg-mute hover:bg-brand-500/15 hover:text-brand-400 lg:grid"
                     >
                       <ExternalLink size={12} />
                     </a>
@@ -1091,14 +1091,14 @@ export default function ReferenciasPage() {
                     rótulos do cartão, e separá-los em duas linhas fazia a
                     altura crescer para dizer o mesmo. */}
                 <div className="mt-1 flex min-w-0 items-center gap-1.5 overflow-hidden">
-                  <span className="shrink-0 text-[11px] text-fg-mute">
+                  <span className="min-w-0 truncate text-[11px] text-fg-mute">
                     {dominioDe(r.url)}
                   </span>
                   {(doLink.get(r.id) ?? []).slice(0, 2).map((cid) => (
                     <Pastilha
                       key={cid}
                       nome={nomeDaColecao.get(cid)}
-                      className="shrink-0"
+                      className="min-w-0 max-w-[60%] shrink-0 truncate"
                     />
                   ))}
                   {/* Passando de duas coleções, o resto vira um número: três
@@ -1486,6 +1486,7 @@ function CapaDaReferencia({
       target="_blank"
       rel="noopener noreferrer"
       title={r.url ?? undefined}
+      aria-label={`Abrir ${r.name}`}
       style={{ "--capa-h": matiz } as React.CSSProperties}
       className={cx(
         "relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl",

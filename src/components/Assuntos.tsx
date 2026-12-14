@@ -186,7 +186,7 @@ export function GerenciarAssuntos({
                     }}
                     className="h-9 flex-1 text-[12.5px]"
                   />
-                  <span className="w-[74px] shrink-0 text-right text-[10.5px] text-fg-mute tnum">
+                  <span className="w-[74px] shrink-0 text-right text-[11px] text-fg-mute tnum">
                     {emUso ? `${emUso} em uso` : "sem uso"}
                   </span>
                   {/*
@@ -267,7 +267,7 @@ export function Etiqueta({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-full bg-brand-500/12 px-2 py-0.5 text-[10px] font-medium text-brand-400",
+        "inline-flex items-center gap-1 rounded-full bg-brand-500/12 px-2 py-0.5 text-[11px] font-medium text-brand-400",
         className
       )}
     >

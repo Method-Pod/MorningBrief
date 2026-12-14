@@ -773,8 +773,8 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="px-5 pb-5 pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div className="flex items-center justify-between gap-4 sm:gap-6">
+                <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="numero text-[40px]">
                     <Contador valor={m.totalMes} formatar={brl} />
                   </span>
@@ -788,7 +788,7 @@ export default function HomePage() {
                   pct={m.totalMes > 0 ? (m.pagoMes / m.totalMes) * 100 : 0}
                   rotulo="Já pago"
                   centro={`${m.totalMes > 0 ? Math.round((m.pagoMes / m.totalMes) * 100) : 0}%`}
-                  className="w-[200px] shrink-0"
+                  className="w-[128px] shrink-0 sm:w-[200px]"
                 />
               </div>
               {/*

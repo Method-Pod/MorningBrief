@@ -37,7 +37,7 @@ import {
   type EventRecurrence,
   type Task,
 } from "@/lib/types";
-import { brl, dateBR, localDay, localTime, todayISO } from "@/lib/format";
+import { brl, localDay, localTime, todayISO } from "@/lib/format";
 import {
   Badge,
   Button,
@@ -598,7 +598,7 @@ export default function CalendarioPage() {
                     {evs.slice(0, 2).map((e) => (
                       <div
                         key={e.id}
-                        className="flex items-center gap-1 truncate rounded-full bg-[var(--vidro)] px-1.5 py-0.5 text-[10px] font-medium text-fg-dim sm:text-[11px]"
+                        className="flex w-fit items-center gap-1 truncate rounded-full bg-[var(--vidro)] p-1 text-[11px] font-medium text-fg-dim sm:w-auto sm:px-1.5 sm:py-0.5"
                       >
                         <span
                           className={cx(
@@ -606,20 +606,22 @@ export default function CalendarioPage() {
                             COR_DO_EVENTO
                           )}
                         />
-                        <span className="truncate">{e.title}</span>
+                        {/* No celular a célula tem ~45px: o nome virava uma letra
+                            ("M"). Lá fica só a bolinha; o nome está no painel do dia. */}
+                        <span className="hidden truncate sm:inline">{e.title}</span>
                       </div>
                     ))}
                     {visiveisDoIphone.map((e) => (
                       <div
                         key={e.id}
-                        className="flex items-center gap-1 truncate rounded-full border border-line-soft px-1.5 py-0.5 text-[10px] font-medium text-fg-mute sm:text-[11px]"
+                        className="flex w-fit items-center gap-1 truncate rounded-full border border-line-soft p-1 text-[11px] font-medium text-fg-mute sm:w-auto sm:px-1.5 sm:py-0.5"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full border border-brand-400" />
-                        <span className="truncate">{e.titulo}</span>
+                        <span className="hidden truncate sm:inline">{e.titulo}</span>
                       </div>
                     ))}
                     {total > 2 && (
-                      <p className="px-1 text-[10px] text-fg-mute">
+                      <p className="px-1 text-[11px] text-fg-mute">
                         +{total - 2} evento{total - 2 > 1 ? "s" : ""}
                       </p>
                     )}
@@ -628,13 +630,13 @@ export default function CalendarioPage() {
                   {(pendingBills.length > 0 || openTasks.length > 0) && (
                     <div className="mt-auto flex items-center gap-1.5 pt-0.5">
                       {pendingBills.length > 0 && (
-                        <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-warn">
+                        <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-warn">
                           <Wallet size={10} />
                           {pendingBills.length}
                         </span>
                       )}
                       {openTasks.length > 0 && (
-                        <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-brand-400">
+                        <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-brand-400">
                           <ListChecks size={10} />
                           {openTasks.length}
                         </span>
@@ -695,11 +697,13 @@ export default function CalendarioPage() {
         <Card className="flex flex-col">
           <CabecaDeCartao
             icone={<CalendarDays size={16} />}
-            titulo={<span className="tnum">{dateBR(selected)}</span>}
+            titulo={new Date(selected + "T12:00:00").toLocaleDateString("pt-BR", {
+              day: "numeric",
+              month: "long",
+            })}
             sub={
-              selected === today
-                ? "Hoje"
-                : DOW_FULL[new Date(selected + "T00:00:00").getDay()]
+              (selected === today ? "Hoje · " : "") +
+              new Date(selected + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long" })
             }
           >
             <Button size="sm" variant="subtle" onClick={() => startNew(selected)}>

@@ -48,7 +48,7 @@ export function CabecaDeCartao({
           <span className="min-w-0 truncate">{titulo}</span>
           {explicacao}
         </span>
-        {sub && <span className="mt-0.5 block truncate text-[12px] text-fg-mute">{sub}</span>}
+        {sub && <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-fg-mute">{sub}</span>}
       </div>
       {children}
       {href && (

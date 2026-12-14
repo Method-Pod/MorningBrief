@@ -1227,7 +1227,7 @@ export default function AulasPage() {
             </span>
 
             {duracaoExata(duracaoDaAula(l)) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-ink-800 px-2 py-0.5 text-[10px] font-semibold text-fg-mute tnum">
+              <span className="inline-flex items-center gap-1 rounded-full bg-ink-800 px-2 py-0.5 text-[11px] font-semibold text-fg-mute tnum">
                 <Clock size={9} />
                 {duracaoExata(duracaoDaAula(l))}
               </span>
@@ -1236,7 +1236,7 @@ export default function AulasPage() {
             <Etiqueta nome={nomeDoAssunto.get(l.subject_id ?? "")} />
 
             {l.feita && l.feita_em && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-pos/12 px-2 py-0.5 text-[10px] font-semibold text-pos">
+              <span className="inline-flex items-center gap-1 rounded-full bg-pos/12 px-2 py-0.5 text-[11px] font-semibold text-pos">
                 <Check size={9} strokeWidth={3} />
                 visto {dataCurta(localDay(l.feita_em))}
               </span>
@@ -1247,7 +1247,7 @@ export default function AulasPage() {
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-6 items-center gap-1 rounded-full border border-line bg-ink-900 px-2.5 text-[10.5px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8"
+                className="inline-flex h-6 items-center gap-1 rounded-full border border-line bg-ink-900 px-2.5 text-[11px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8"
               >
                 <ExternalLink size={10} />
                 abrir
@@ -1281,7 +1281,7 @@ export default function AulasPage() {
                       style={{ transform: `scaleX(${pct / 100})` }}
                     />
                   </span>
-                  <span className="text-[10.5px] font-semibold text-fg-mute tnum">
+                  <span className="text-[11px] font-semibold text-fg-mute tnum">
                     {l.em_minuto}min de{" "}
                     {duracaoExata(duracaoDaAula(l))}
                   </span>
@@ -1394,7 +1394,7 @@ export default function AulasPage() {
                   <ListVideo size={18} />
                 </span>
               )}
-              <span className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-white tnum">
+              <span className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white tnum">
                 <ListVideo size={10} />
                 {total}
               </span>
@@ -1427,7 +1427,7 @@ export default function AulasPage() {
                 </span>
                 <span
                   className={cx(
-                    "text-[10.5px] font-semibold tnum",
+                    "text-[11px] font-semibold tnum",
                     completa ? "text-pos" : "text-fg-mute"
                   )}
                 >
@@ -1698,7 +1698,7 @@ export default function AulasPage() {
                       </p>
                       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                         {c.plataforma && (
-                          <span className="text-[10.5px] text-fg-mute">
+                          <span className="text-[11px] text-fg-mute">
                             {c.plataforma}
                           </span>
                         )}
@@ -1709,7 +1709,7 @@ export default function AulasPage() {
                             href={c.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10.5px] text-brand-400 hover:underline"
+                            className="inline-flex items-center gap-1 text-[11px] text-brand-400 hover:underline"
                           >
                             <ExternalLink size={10} />
                             abrir
@@ -1750,7 +1750,7 @@ export default function AulasPage() {
                         style={{ transform: `scaleX(${pct / 100})` }}
                       />
                     </span>
-                    <span className="shrink-0 text-[10.5px] text-fg-mute tnum">
+                    <span className="shrink-0 text-[11px] text-fg-mute tnum">
                       {c.aulas_feitas}/{c.total_aulas} aulas
                     </span>
                     {/* O passo é o gesto diário: terminou uma aula, aperta o
@@ -1849,7 +1849,7 @@ export default function AulasPage() {
                     />
                   ) : (
                     c.notes && (
-                      <span className="mt-0.5 block truncate text-[10px] text-fg-mute">
+                      <span className="mt-0.5 block truncate text-[11px] text-fg-mute">
                         {c.notes}
                       </span>
                     )
@@ -1897,7 +1897,7 @@ export default function AulasPage() {
       <div className="space-y-3">
 
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
+          <div className="sem-barra -mx-1 max-w-full overflow-x-auto px-1 pb-0.5">
             <Segmented
               value={aba}
               onChange={setAba}
@@ -1912,7 +1912,7 @@ export default function AulasPage() {
           {/* Filtro só com mais de uma etiqueta em uso: com uma só, seria um
               botão que não filtra nada. */}
           {filtros.length > 1 && (
-            <div className="-mx-1 flex max-w-full gap-1.5 overflow-x-auto px-1 pb-0.5">
+            <div className="sem-barra -mx-1 flex max-w-full gap-1.5 overflow-x-auto px-1 pb-0.5">
               <button
                 type="button"
                 onClick={() => setFiltro("all")}
@@ -2407,7 +2407,7 @@ export default function AulasPage() {
               <ul {...bordas} className="max-h-[38vh] divide-y divide-line-soft overflow-y-auto">
                 {achados.map((a, i) => (
                   <li key={a.url} className="flex items-center gap-3 py-2">
-                    <span className="w-5 shrink-0 text-right text-[10.5px] text-fg-mute tnum">
+                    <span className="w-5 shrink-0 text-right text-[11px] text-fg-mute tnum">
                       {i + 1}
                     </span>
                     {a.thumb_url && (
@@ -2423,7 +2423,7 @@ export default function AulasPage() {
                       <span className="block truncate text-[12px] font-medium">
                         {a.title}
                       </span>
-                      <span className="block text-[10.5px] text-fg-mute">
+                      <span className="block text-[11px] text-fg-mute">
                         {[a.canal, duracaoExata(a.duracao_seg)]
                           .filter(Boolean)
                           .join(" · ")}

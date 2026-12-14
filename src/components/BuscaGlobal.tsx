@@ -330,7 +330,7 @@ export function BuscaGlobal() {
             placeholder="Buscar demanda, anotação, conta, referência…"
             className="h-12 w-full bg-transparent text-[14.5px] text-fg outline-none placeholder:text-fg-mute"
           />
-          <kbd className="hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] text-fg-mute sm:block">
+          <kbd className="hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[11px] text-fg-mute sm:block">
             esc
           </kbd>
         </div>

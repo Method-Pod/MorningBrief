@@ -184,14 +184,14 @@ export function GerenciarEtiquetas({
 
         {faltando.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10.5px] text-fg-mute">Sugestões:</span>
+            <span className="text-[11px] text-fg-mute">Sugestões:</span>
             {faltando.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => criar(s)}
                 disabled={ocupado}
-                className="h-6 rounded-full border border-line bg-ink-900 px-2.5 text-[10.5px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8 disabled:opacity-50"
+                className="h-6 rounded-full border border-line bg-ink-900 px-2.5 text-[11px] font-semibold text-brand-400 transition-colors hover:border-brand-400 hover:bg-brand-500/8 disabled:opacity-50"
               >
                 + {s}
               </button>
@@ -229,7 +229,7 @@ export function GerenciarEtiquetas({
                     }}
                     className="h-9 flex-1 text-[12.5px]"
                   />
-                  <span className="w-[78px] shrink-0 text-right text-[10.5px] text-fg-mute tnum">
+                  <span className="w-[78px] shrink-0 text-right text-[11px] text-fg-mute tnum">
                     {emUso ? contagem(emUso) : "vazia"}
                   </span>
                   {/* Apagar a etiqueta não apaga nada que a usa: a ligação cai

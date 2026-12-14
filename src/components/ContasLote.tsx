@@ -147,7 +147,7 @@ export function ProgressoAbatida({ conta }: { conta: Bill }) {
           style={{ transform: `scaleX(${pct / 100})` }}
         />
       </div>
-      <p className="mt-1 text-[10.5px] text-fg-mute tnum">
+      <p className="mt-1 text-[11px] text-fg-mute tnum">
         {brl(pago)} de {brl(total)}
         {falta > 0 ? (
           <>

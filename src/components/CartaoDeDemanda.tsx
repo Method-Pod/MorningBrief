@@ -78,7 +78,7 @@ export const tomDaPrioridade = (t: Pick<Task, "status" | "priority">) =>
    (15px) sem cortar letra. Com `leading-none` o "p" e o "g" dos nomes de
    projeto saiam cortados; ver `truncate-livre` no globals.css. */
 export const FATO =
-  "inline-flex items-center gap-1 rounded-md px-1 text-[10.5px] leading-[1.5]";
+  "inline-flex items-center gap-1 rounded-md px-1 text-[11px] leading-[1.5]";
 
 export function CartaoDeDemanda({
   t,
@@ -125,7 +125,7 @@ export function CartaoDeDemanda({
           ? { tom: "neg", texto: `atrasada ${-daysUntil(t.due_date)}d` }
           : isToday
             ? { tom: "warn", texto: hora ? `hoje · ${hora}` : "hoje" }
-            : { tom: "neutral", texto: hora ? `${dateBR(t.due_date).slice(0, 5)} · ${hora}` : dateBR(t.due_date) };
+            : { tom: "neutral", texto: hora ? `${diaCurto(t.due_date)} · ${hora}` : diaCurto(t.due_date) };
   /* A coluna seguinte, para o menu dizer PARA ONDE vai em vez de "avançar".
      Na última não há para onde, e o item some. */
   const proxima = COLUNAS_DO_QUADRO[COLUNAS_DO_QUADRO.indexOf(t.status) + 1] ?? null;
@@ -267,6 +267,13 @@ export function CartaoDeDemanda({
 }
 
 /** "feita hoje", "feita ontem" ou "feita 12/12". */
+/* "amanhã", "18/12" ou "03/01/2027": o ano só aparece quando não é este.
+   Antes saía "15/12/2026" sem horário e "15/12 · 14:00" com horário. */
+function diaCurto(iso: string): string {
+  if (daysUntil(iso) === 1) return "amanhã";
+  return iso.slice(0, 4) === todayISO().slice(0, 4) ? dateBR(iso).slice(0, 5) : dateBR(iso);
+}
+
 function quandoFeita(em: string | null): string {
   if (!em) return "feita";
   const dia = new Date(em).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });

@@ -265,7 +265,7 @@ export function SeletorDeData({
               {WEEKDAYS_SIGLA.map((d, i) => (
                 <span
                   key={i}
-                  className="grid h-6 place-items-center text-[10px] font-semibold uppercase tracking-wider text-fg-mute"
+                  className="grid h-6 place-items-center text-[11px] font-semibold uppercase tracking-wider text-fg-mute"
                 >
                   {d}
                 </span>

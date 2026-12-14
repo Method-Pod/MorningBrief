@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Clock,
   CreditCard,
+  Layers,
   PartyPopper,
   Pencil,
   Repeat2,
@@ -1630,18 +1631,22 @@ export default function ContasPage() {
               className="pl-9"
             />
           </div>
-          <Select
-            value={ordem}
-            onChange={(e) => setOrdem(e.target.value as Ordem)}
-            aria-label="Ordenar por"
-            className="w-[44%] shrink-0 sm:w-[196px]"
-          >
-            {ORDENS.map((o) => (
-              <option key={o.v} value={o.v}>
-                {o.label}
-              </option>
-            ))}
-          </Select>
+          {/* A largura mora num invólucro: no próprio Select ela brigava com o
+              `w-full` da base, e no celular o seletor ocupava a linha inteira,
+              escondendo a busca embaixo dele. */}
+          <div className="w-[44%] shrink-0 sm:w-[196px]">
+            <Select
+              value={ordem}
+              onChange={(e) => setOrdem(e.target.value as Ordem)}
+              aria-label="Ordenar por"
+            >
+              {ORDENS.map((o) => (
+                <option key={o.v} value={o.v}>
+                  {o.label}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
 
         {filtradas.length === 0 ? (
@@ -1687,16 +1692,11 @@ export default function ContasPage() {
                           aberto && "rotate-90"
                         )}
                       />
-                      <span
-                        className={cx(
-                          "text-[10.5px] font-bold uppercase tracking-[0.1em]",
-                          g.tom
-                        )}
-                      >
+                      <span className={cx("text-[13px] font-semibold", g.tom)}>
                         {g.titulo}
                       </span>
-                      <span className="text-[10.5px] font-bold text-fg-mute tnum">
-                        ({g.itens.length})
+                      <span className="rounded-full bg-ink-800 px-2 py-0.5 text-[11px] font-semibold text-fg-mute tnum">
+                        {g.itens.length}
                       </span>
                       <span className="ml-auto text-[12px] font-semibold text-fg-mute tnum">
                         {brl(soma)}
@@ -1763,7 +1763,7 @@ export default function ContasPage() {
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Card className={cx(cartoes.length === 0 && "lg:flex-1")}>
-            <Cabeca titulo="Calendário de pagamentos" sub="Clique num dia para filtrar" />
+            <Cabeca icone={<CalendarDays />} titulo="Calendário de pagamentos" sub="Escolha um dia para filtrar a lista" />
             <div className="px-[18px] pb-[18px] pt-3">
               <CalendarioPagamentos
                 contas={rows}
@@ -1779,7 +1779,7 @@ export default function ContasPage() {
               moldura vazia só anunciaria um recurso que ninguém pediu. */}
           {cartoes.length > 0 && (
             <Card className="flex flex-col lg:flex-1">
-              <Cabeca titulo="Cartões" sub={`Fatura de ${rotuloMes(mes)}`} />
+              <Cabeca icone={<CreditCard />} titulo="Cartões" sub={`Fatura de ${rotuloMes(mes)}`} />
               <QuadroCartoes
                 cartoes={cartoes}
                 contas={doMes}
@@ -1792,7 +1792,7 @@ export default function ContasPage() {
 
         <div className="flex min-w-0 flex-col gap-4">
           <Card>
-            <Cabeca titulo="Gastos por categoria" sub={`Vencimentos de ${nomeMes}`} />
+            <Cabeca icone={<Tag />} titulo="Gastos por categoria" sub={`Vencimentos de ${nomeMes}`} />
             <div className="px-[18px] pb-[18px] pt-3">
               <ParticipacaoCategoria
                 dados={porCategoria.map((c) => ({
@@ -1806,6 +1806,7 @@ export default function ContasPage() {
 
           <Card className="lg:flex-1">
             <Cabeca
+              icone={<Layers />}
               titulo="Pago vs pendente por categoria"
               sub={`Vencimentos de ${nomeMes}`}
             />
@@ -2332,13 +2333,10 @@ function CartaoNumero({
   );
 }
 
-function Cabeca({ titulo, sub }: { titulo: string; sub?: string }) {
-  return (
-    <div className="px-5 pt-5">
-      <h2 className="text-[15px] font-semibold text-fg">{titulo}</h2>
-      {sub && <p className="mt-0.5 text-[12px] text-fg-mute">{sub}</p>}
-    </div>
-  );
+/* O mesmo cabeçalho dos outros cartões (ícone no círculo), para os cartões
+   de baixo do Financeiro não ficarem com cara de outra tela. */
+function Cabeca({ titulo, sub, icone }: { titulo: string; sub?: string; icone?: React.ReactNode }) {
+  return <CabecaDeCartao icone={icone} titulo={titulo} sub={sub} />;
 }
 
 

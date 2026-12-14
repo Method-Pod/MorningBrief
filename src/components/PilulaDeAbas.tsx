@@ -102,7 +102,7 @@ export function PilulaDeAbas({
             <span
               aria-hidden
               className={cx(
-                "grid h-[18px] min-w-[18px] place-items-center rounded-full px-1.5 text-[10.5px] font-bold leading-none tnum",
+                "grid h-[18px] min-w-[18px] place-items-center rounded-full px-1.5 text-[11px] font-bold leading-none tnum",
                 contador.alerta
                   ? "bg-neg text-white"
                   : ativa

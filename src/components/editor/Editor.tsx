@@ -824,7 +824,7 @@ export function Editor({
                   <span className="block truncate text-[12.5px] font-semibold">
                     {item.titulo}
                   </span>
-                  <span className="block truncate text-[10.5px] text-fg-mute">
+                  <span className="block truncate text-[11px] text-fg-mute">
                     {item.dica}
                   </span>
                 </span>

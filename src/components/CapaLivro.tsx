@@ -199,7 +199,7 @@ export function EscolherCapa({
           </button>
         )}
 
-        <span className="px-0.5 text-[10.5px] text-fg-mute">
+        <span className="px-0.5 text-[11px] text-fg-mute">
           JPG, PNG ou WebP · até {LIMITE_MB} MB
         </span>
       </div>
