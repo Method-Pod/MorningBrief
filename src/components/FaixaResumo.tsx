@@ -5,8 +5,8 @@ import { cx } from "./ui";
 /**
  * A faixa de números do topo das telas de Crescimento.
  *
- * Mesmo desenho do `Kpi` (CabecalhoPagina): cartão sólido, ícone num círculo
- * e rótulo em cima, o número grande e leve embaixo. Antes era um cartão só
+ * Mesmo desenho do `Kpi` (CabecalhoPagina): uma pílula com ícone no círculo,
+ * o número e o rótulo. Antes era um cartão só
  * com rótulo e número em negrito, e Hábitos, Aulas e Leitura ficavam com
  * cara de outro app ao lado de Demandas e Calendário.
  *
@@ -32,38 +32,38 @@ export function FaixaResumo({
   className?: string;
 }) {
   return (
-    <div
-      className={cx(
-        "grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:grid-cols-[repeat(auto-fill,minmax(190px,240px))]",
-        className
-      )}
-    >
+    /* Pílulas, como os números das outras telas (`Kpi`): ícone, o número, o
+       rótulo e, mais apagado, o detalhe -- que em Aulas e Leitura carrega o
+       "mudar" da meta, então ele continua aqui dentro. */
+    <div className={cx("flex flex-wrap items-center gap-2", className)}>
       {itens.map((it) => (
-        <div key={it.rotulo} className="card flex min-w-0 flex-col gap-2.5 px-4 py-3.5">
-          <span className="flex min-w-0 items-center gap-2.5">
-            {it.icone && (
-              <span
-                aria-hidden
-                className={cx(
-                  "grid h-7 w-7 shrink-0 place-items-center rounded-full [&>svg]:h-3.5 [&>svg]:w-3.5",
-                  it.tom === "pos" ? "bg-pos/12 text-pos" : "bg-ink-800 text-fg-dim"
-                )}
-              >
-                {it.icone}
-              </span>
-            )}
-            <span className="line-clamp-2 block text-[12.5px] font-medium leading-tight text-fg-mute first-letter:uppercase">
-              {it.rotulo}
+        <div
+          key={it.rotulo}
+          className="inline-flex min-w-0 max-w-full items-center gap-2.5 rounded-full border border-[var(--vidro-borda)] bg-[var(--vidro)] py-1.5 pl-1.5 pr-4 shadow-[var(--vidro-sombra)]"
+        >
+          {it.icone && (
+            <span
+              aria-hidden
+              className={cx(
+                "grid h-7 w-7 shrink-0 place-items-center rounded-full [&>svg]:h-3.5 [&>svg]:w-3.5",
+                it.tom === "pos" ? "bg-pos/12 text-pos" : "bg-ink-800 text-fg-dim"
+              )}
+            >
+              {it.icone}
             </span>
+          )}
+          <b className={cx("numero shrink-0 text-[20px]", it.tom === "pos" ? "text-pos" : "text-fg")}>
+            {it.valor}
+          </b>
+          <span className="shrink-0 text-[13px] text-fg-mute">
+            {it.rotulo.charAt(0).toLocaleLowerCase("pt-BR") + it.rotulo.slice(1)}
           </span>
-          <span className="min-w-0">
-            <b className={cx("numero block text-[24px]", it.tom === "pos" ? "text-pos" : "text-fg")}>
-              {it.valor}
-            </b>
-            {it.detalhe && (
-              <span className="mt-1.5 block text-[12px] text-fg-mute">{it.detalhe}</span>
-            )}
-          </span>
+          {it.detalhe && (
+            <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-fg-mute/80">
+              <span aria-hidden className="opacity-50">·</span>
+              {it.detalhe}
+            </span>
+          )}
         </div>
       ))}
     </div>

@@ -172,13 +172,15 @@ export default function ContaPage() {
           icone={<ShieldCheck size={17} />}
           valor={perfil.confirmado ? "Confirmado" : "Pendente"}
           rotulo="e-mail"
+          rotuloAntes
           tom={perfil.confirmado ? undefined : "neg"}
         />
-        <Kpi icone={<CalendarDays size={17} />} valor={desde} rotulo="conta criada" />
+        <Kpi icone={<CalendarDays size={17} />} valor={desde} rotulo="conta criada" rotuloAntes />
         <Kpi
           icone={<Clock size={17} />}
           valor={perfil.ultimoAcesso ? dateTimeBR(perfil.ultimoAcesso).slice(0, 5) : "—"}
           rotulo="último acesso"
+          rotuloAntes
         />
       </TituloComNumeros>
       </div>
