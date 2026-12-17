@@ -1733,6 +1733,24 @@ textarea::placeholder {
   margin-top: 0.55em;
 }
 
+/*
+ * Linha de texto seguida de linha de texto: colada, como no WhatsApp.
+ *
+ * Cada Enter cria um parágrafo, e parágrafo ganhava o respiro de 0.55em da
+ * regra acima. Só que Shift+Enter, e todo texto colado de fora, cria uma
+ * quebra dentro do mesmo parágrafo, que não ganha nada — e as duas coisas
+ * são invisíveis para quem escreve. Resultado: umas linhas coladas, outras
+ * soltas, e uma linha vazia (parágrafo vazio) somando dois respiros e
+ * abrindo um buraco maior que uma linha.
+ *
+ * Zerado, Enter e Shift+Enter ficam iguais, a linha vazia vale exatamente
+ * uma linha, e a tela bate com o que sai na cópia (ver textoParaCopiar).
+ * Título, lista, caixa, citação e código continuam com o respiro deles.
+ */
+.nota-corpo > p + p {
+  margin-top: 0;
+}
+
 .nota-corpo h1,
 .nota-corpo h2,
 .nota-corpo h3 {
