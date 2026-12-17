@@ -299,10 +299,16 @@ export default function AnotacoesPage() {
       antes.length !== minhas.length || antes.some((c) => !minhas.includes(c));
 
     if (mudouCat) {
-      await supabase
+      /* O erro de apagar as ligações antigas também conta: ignorado, a
+         inserção seguinte somava as novas às velhas, ou batia nelas. */
+      const { error: erroApagar } = await supabase
         .from("note_in_category")
         .delete()
         .eq("note_id", editando.id);
+      if (erroApagar) {
+        setSalvando(false);
+        return setErroEdicao(`A nota foi salva, mas as categorias não: ${erroApagar.message}`);
+      }
       if (minhas.length) {
         const { error } = await supabase.from("note_in_category").insert(
           minhas.map((category_id) => ({

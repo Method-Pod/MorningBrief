@@ -4,6 +4,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { EditorContent, useEditor, type Editor as TEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import { textoParaCopiar } from "./textoParaCopiar";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Placeholder } from "@tiptap/extensions";
 import { Highlight } from "@tiptap/extension-highlight";
@@ -317,6 +318,9 @@ export function Editor({
     ],
     content: html,
     editorProps: {
+      /* Copiar sai como foi escrito: uma linha por parágrafo, sem a linha em
+         branco que o editor punha entre todos eles (ver textoParaCopiar). */
+      clipboardTextSerializer: (slice) => textoParaCopiar(slice),
       attributes: {
         class: "nota-corpo",
         /* Português para o corretor do navegador acertar. */

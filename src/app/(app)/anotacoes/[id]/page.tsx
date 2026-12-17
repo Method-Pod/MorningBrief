@@ -45,6 +45,14 @@ export default function NotaPage() {
   const confirm = useConfirm();
   const notice = useNotice();
 
+  /*
+   * Quantas vezes o texto mudou. Uma gravação que termina só diz "salvo" se
+   * nada mudou enquanto ela ia e voltava do banco: antes, digitar durante a
+   * gravação era ignorado (o estado já era "gravando") e, ao terminar, a
+   * tela dizia "salvo" com a frase nova ainda esperando a vez dela.
+   */
+  const edicoes = React.useRef(0);
+
   React.useEffect(() => {
     if (!id) return;
     let vivo = true;
@@ -85,6 +93,7 @@ export default function NotaPage() {
   const gravar = React.useCallback(
     async (mudanca: Partial<Note>) => {
       if (!id) return;
+      const marca = edicoes.current;
       setEstado("gravando");
       const tentar = () =>
         supabase
@@ -111,7 +120,7 @@ export default function NotaPage() {
         setFalta(NADA_GRAVADO);
         return;
       }
-      setEstado("limpo");
+      setEstado(edicoes.current === marca ? "limpo" : "pendente");
       setNota((n) => (n ? { ...n, ...mudanca } : n));
     },
     [supabase, id]
@@ -136,7 +145,8 @@ export default function NotaPage() {
    */
   const tituloRef = React.useRef(titulo);
   tituloRef.current = titulo;
-  const pendente = estado === "gravando" || (!!nota && titulo.trim() !== nota.title);
+  const pendente =
+    estado === "gravando" || estado === "pendente" || (!!nota && titulo.trim() !== nota.title);
   React.useEffect(() => {
     const aoEsconder = () => {
       if (document.visibilityState !== "hidden" || !nota) return;
@@ -313,9 +323,10 @@ export default function NotaPage() {
            */
           html={linkificar(paraEditor(nota.content))}
           onMudar={(content) => gravar({ content })}
-          onGravando={(pendente) =>
-            setEstado((e) => (pendente && e !== "gravando" ? "pendente" : e))
-          }
+          onGravando={(pendente) => {
+            if (pendente) edicoes.current += 1;
+            setEstado((e) => (pendente && e !== "gravando" ? "pendente" : e));
+          }}
           barraEm={lugarDaBarra}
         />
       </div>
@@ -332,7 +343,7 @@ function Aviso({ estado }: { estado: Estado }) {
     return (
       <Badge className="mr-1">
         <Loader2 size={11} className="animate-spin" />
-        salvando
+        Salvando
       </Badge>
     );
   if (estado === "pendente")
