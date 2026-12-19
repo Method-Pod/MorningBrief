@@ -33,7 +33,7 @@ type Vivo<T> = {
 
 type Estado = { de: number; para: number; dy: number; altura: number };
 
-export function useListaOrdenavel<T extends { id: string }>(
+export function useListaOrdenavel<T>(
   itens: T[],
   aoOrdenar: (ordenados: T[]) => void
 ) {

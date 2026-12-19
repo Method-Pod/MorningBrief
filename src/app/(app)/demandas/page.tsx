@@ -53,6 +53,7 @@ import {
 import { dataCurta, dateBR, daysUntil, horaCurta, todayISO } from "@/lib/format";
 import { frequencyDescription } from "@/lib/recurring";
 import { criarRecorrencia } from "@/lib/criarRecorrencia";
+import { planoDoChecklist } from "@/lib/planoDoChecklist";
 import {
   Badge,
   Button,
@@ -592,11 +593,8 @@ export default function DemandasPage() {
   };
 
   /**
-   * Grava o checklist de uma demanda, preservando o que já está marcado.
-   *
-   * Casa por posição em vez de apagar tudo e reinserir: recriar zeraria o
-   * `done` de itens já concluídos, e editar o título do item 3 apagaria o
-   * progresso dos outros quatro.
+   * Grava o checklist de uma demanda, preservando o que já está marcado e a
+   * ordem arrastada. O que mudar, criar e apagar vem de `planoDoChecklist`.
    *
    * Devolve false se falhou.
    */
@@ -605,33 +603,21 @@ export default function DemandasPage() {
     titulos: ItemEmEdicao[],
     uid: string
   ) => {
-    const atuais = itens[taskId] ?? [];
-    const limpos = titulos
-      .map((t) => ({ ...t, title: t.title.trim() }))
-      .filter((t) => t.title);
-
-    const mudados = limpos
-      .slice(0, atuais.length)
-      .map((item, i) => ({ id: atuais[i].id, item }))
-      .filter(
-        (x, i) => atuais[i].title !== x.item.title || atuais[i].done !== x.item.done
-      );
-
-    const novos = limpos.slice(atuais.length).map((item, i) => ({
+    const { mudar, criar, apagar } = planoDoChecklist(
+      itens[taskId] ?? [],
+      titulos
+    );
+    const novos = criar.map((item) => ({
       user_id: uid,
       task_id: taskId,
-      title: item.title,
-      done: item.done,
-      position: atuais.length + i,
+      ...item,
     }));
 
-    const sobrando = atuais.slice(limpos.length).map((i) => i.id);
-
     const erros = await Promise.all([
-      ...mudados.map((x) =>
+      ...mudar.map((x) =>
         supabase
           .from("task_items")
-          .update({ title: x.item.title, done: x.item.done })
+          .update({ title: x.title, done: x.done, position: x.position })
           .eq("id", x.id)
           /* `select("id")` para o item que sumiu não passar por gravado: o
              PostgREST responde 204 sem erro quando o `eq` não casa. */
@@ -645,8 +631,8 @@ export default function DemandasPage() {
       novos.length
         ? supabase.from("task_items").insert(novos)
         : Promise.resolve({ error: null }),
-      sobrando.length
-        ? supabase.from("task_items").delete().in("id", sobrando)
+      apagar.length
+        ? supabase.from("task_items").delete().in("id", apagar)
         : Promise.resolve({ error: null }),
     ]);
 

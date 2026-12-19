@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Check, ListChecks, Plus, Trash2 } from "@/components/icones";
+import { Check, GripVertical, ListChecks, Plus, Trash2 } from "@/components/icones";
 import { type TaskItem } from "@/lib/types";
 import { Button, Input, cx } from "./ui";
 import { useBordasRolagem } from "./bordasRolagem";
+import { useListaOrdenavel } from "./arrastarLista";
 
 /* ------------------------------ progresso ------------------------------ */
 
@@ -149,6 +150,54 @@ export function EditorChecklist({
   /* Esmaecido nas pontas da lista que rola, para o corte não mentir fim. */
   const bordas = useBordasRolagem<HTMLUListElement>();
 
+  /*
+   * Arrastar pelo punho para mudar a ordem. O mesmo da lista de projetos em
+   * Clientes: funciona com mouse e com o dedo, e as setas do teclado movem o
+   * item quando o punho tem foco.
+   *
+   * A ordem vai ao banco junto com o resto, no Salvar: quem grava casa linha
+   * por linha pela posição na lista, então a ordem nova é a ordem gravada.
+   */
+  /*
+   * Uma chave fixa por linha, que viaja com o item.
+   *
+   * Com a posição como chave, soltar um item arrastado fazia cada linha
+   * ficar onde estava e só trocar de conteúdo — e a caixinha marcada, que
+   * anima a cor, apagava numa linha e acendia na outra em vez de ir junto.
+   * Com a chave andando junto, o React move a linha inteira.
+   *
+   * O item novo ganha chave nova; o removido leva a dele embora. Quando a
+   * lista inteira é trocada (outra demanda aberta), as chaves por posição
+   * que sobram servem igual.
+   */
+  const chaves = React.useRef<string[]>([]);
+  const proxima = React.useRef(0);
+  while (chaves.current.length < itens.length)
+    chaves.current.push(`i${proxima.current++}`);
+  if (chaves.current.length > itens.length)
+    chaves.current.length = itens.length;
+
+  const reordenar = (ordenados: ItemEmEdicao[]) => {
+    /* O gancho devolve os mesmos objetos em outra ordem: a chave de cada um
+       é a que estava na posição antiga dele. */
+    const antigas = new Map(itens.map((x, j) => [x, chaves.current[j]]));
+    chaves.current = ordenados.map(
+      (x) => antigas.get(x) ?? `i${proxima.current++}`
+    );
+    onChange(ordenados);
+  };
+
+  const remover = (i: number) => {
+    chaves.current = chaves.current.filter((_, j) => j !== i);
+    onChange(itens.filter((_, j) => j !== i));
+  };
+
+  const { refLista, arrastando, estilo, punho } = useListaOrdenavel(
+    itens,
+    reordenar
+  );
+  const daParaArrastar = itens.length > 1;
+
   const [novo, setNovo] = React.useState("");
 
   const adicionar = () => {
@@ -167,12 +216,42 @@ export function EditorChecklist({
       )}
 
       {itens.length > 0 ? (
-        <ul {...bordas} className="flex max-h-[34vh] flex-col overflow-y-auto">
+        <ul
+          {...bordas}
+          ref={(no) => {
+            bordas.ref(no);
+            refLista.current = no;
+          }}
+          className="flex max-h-[34vh] flex-col overflow-y-auto"
+        >
           {itens.map((item, i) => (
             <li
-              key={i}
-              className="flex items-center gap-2 border-b border-line-soft py-1.5 last:border-0"
+              key={chaves.current[i]}
+              data-ordenavel
+              style={estilo(i)}
+              className={cx(
+                "flex items-center gap-2 border-b border-line-soft py-1.5 last:border-0",
+                /* A linha que viaja ganha fundo e sombra para parecer estar
+                   por cima da lista, e perde a borda, que cortaria o desenho
+                   no meio das duas vagas. */
+                arrastando === i &&
+                  "rounded-lg border-transparent bg-ink-800 shadow-[var(--elev-2)]"
+              )}
             >
+              {daParaArrastar && (
+                <button
+                  type="button"
+                  {...punho(i)}
+                  aria-label={`Mover ${item.title || `item ${i + 1}`}`}
+                  title="Arraste para mudar a ordem"
+                  className={cx(
+                    "-mr-1 grid h-8 w-5 shrink-0 cursor-grab place-items-center rounded text-fg-mute transition-colors hover:text-fg active:cursor-grabbing",
+                    arrastando === i && "cursor-grabbing text-fg"
+                  )}
+                >
+                  <GripVertical size={14} />
+                </button>
+              )}
               {/*
                 Toda linha tem caixinha, gravada ou não — precisar salvar antes
                 de poder marcar é detalhe de implementação vazando para a tela.
@@ -223,7 +302,7 @@ export function EditorChecklist({
               />
               <button
                 type="button"
-                onClick={() => onChange(itens.filter((_, j) => j !== i))}
+                onClick={() => remover(i)}
                 aria-label={`Remover item ${i + 1}`}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-fg-mute transition-colors hover:bg-neg/15 hover:text-neg"
               >
